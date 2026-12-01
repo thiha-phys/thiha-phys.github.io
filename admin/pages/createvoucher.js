@@ -93,22 +93,8 @@ function displayVoucher(order) {
     });
 
     const deliveryFee = Number(order['Delivery Fees'] || 0);
-    const totalKg = Number(order['Total KG'] || 0);
     const bookTotal = Number(order.Total || 0);
     addReceiptLine(info, 'စာအုပ်ဖိုး စုစုပေါင်း', formatKyats(bookTotal), 'customer-voucher-book-total');
-    addReceiptLine(info, 'ဝန်ဆောင်မှု', deliveryService === 'Car' ? 'ကားတင်ရန်' : 'Royal Delivery Service', 'customer-voucher-delivery-row');
-    if (Number.isFinite(totalKg) && totalKg > 0) {
-        addReceiptLine(info, 'စုစုပေါင်းအလေးချိန်', `${totalKg} kg`, 'customer-voucher-delivery-row');
-    }
-    if (deliveryService) {
-        addReceiptLine(info, 'ပို့ဆောင်ခ', deliveryService === 'Car'
-            ? 'ကားဂိတ်တွင် သီးခြားပေးချေရန်'
-            : formatKyats(deliveryFee), 'customer-voucher-delivery-total');
-    }
-    if (deliveryService === 'Royal') {
-        addReceiptLine(info, 'Royal Shipment Service Charge', order['Royal Shipment Service Charge']);
-        addReceiptLine(info, 'Royal Shipment COD Amount', order['Royal Shipment COD Amount']);
-    }
     addReceiptLine(info, 'စုစုပေါင်းကျသင့်ငွေ', formatKyats(bookTotal + deliveryFee), 'customer-voucher-grand-total');
     addReceiptLine(info, 'Cash Collection (COD)', formatKyats(order['Cash Collection']));
     if (order['Payment Method'] !== 'COD') {
