@@ -15,10 +15,10 @@ Customer and Admin remain separate Vercel projects. Create one additional Vercel
 9. Run `migrations/009_received_amount_books_only.sql` in Neon SQL Editor to remove delivery fees from legacy `admin_data.Received` values that stored books plus delivery together.
 10. Run `migrations/010_backfill_order_delivery_metadata.sql` in Neon SQL Editor to fill missing legacy `car inform` and Royal shipment fields from the existing order details and configured Royal service fee.
 11. Run `migrations/011_backfill_order_delivery_metadata.sql` in Neon SQL Editor to backfill any car information and Royal shipment charges still missing from existing orders. It only fills blank fields, so it can be safely rerun after orders created during a deployment.
-12. Run `migrations/012_correct_shipment_cod.sql` in Neon SQL Editor to correct existing Royal shipment COD amounts to `(order total + delivery fee) - shipment service charge`.
-13. Run `migrations/013_car_shipment_fields.sql` in Neon SQL Editor to backfill car delivery information and calculate shipment service/COD fields for both Royal and Car orders.
+12. Run `migrations/012_correct_shipment_cod.sql` in Neon SQL Editor to backfill older Royal COD values; migration 015 applies the final rule using delivery fee only.
+13. Run `migrations/013_car_shipment_fields.sql` in Neon SQL Editor to backfill legacy delivery metadata.
 14. Run `migrations/014_car_delivery_zero_royal_charges.sql` to keep Royal shipment charges at zero for Car orders while backfilling their car information into `admin_data`.
-15. Run `migrations/015_recalculate_royal_cod_from_delivery_fee.sql` to store Royal service charges and COD amounts using the existing delivery fee (`delivery fee - service charge`).
+15. Run `migrations/015_recalculate_royal_cod_from_delivery_fee.sql` before deploying the matching API update. It adds first-class shipment charge columns to `orders`, backfills existing rows from the current weight, configured service fee, and already calculated delivery fee, and mirrors the values into `admin_data` for legacy exports. It does not change delivery fee calculations or delete order data. For Royal orders, shipment COD is `delivery_fee - shipment_service_charge`; for Car orders, both Royal shipment fields are zero.
 16. In **Connect**, select the default database and role, turn on the pooled connection option, and copy the connection string. Keep it private.
 17. After the migrations succeed, deploy the **API Vercel project** (Root Directory = `backend`) as well as the Customer/Admin projects. Confirm `GET /api/health` reports `discussionMessaging`, `conversationMessageDeletion`, `passwordChange`, and `passwordReset` as enabled before testing those screens.
 

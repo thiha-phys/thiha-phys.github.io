@@ -371,8 +371,8 @@ export default async function handler(req, res) {
       };
       const created=await db.transaction(async(tx)=>{
         const rows=await tx`WITH next_number AS (SELECT nextval('orders_order_no_seq') AS order_no)
-          INSERT INTO orders (order_no,voucher_no,user_id,customer_name,phone,phone2,city_id,address,delivery_service,payment_method,car_details,subtotal,delivery_fee,total,total_weight_kg,cash_collection,status,admin_data)
-          SELECT order_no,lpad(order_no::text,3,'0'),${user?.id || null},${customerName},${customerPhone},${String(order.phone2 || '').trim()},${city.id},${String(order.address || '').trim()},${service},${payment},${carInfo},${subtotal},${deliveryFee},${total},${kg},${payment==='COD'?total:0},'pending',${JSON.stringify(royalOrderData)}::jsonb FROM next_number
+          INSERT INTO orders (order_no,voucher_no,user_id,customer_name,phone,phone2,city_id,address,delivery_service,payment_method,car_details,subtotal,delivery_fee,shipment_service_charge,shipment_cod_amount,total,total_weight_kg,cash_collection,status,admin_data)
+          SELECT order_no,lpad(order_no::text,3,'0'),${user?.id || null},${customerName},${customerPhone},${String(order.phone2 || '').trim()},${city.id},${String(order.address || '').trim()},${service},${payment},${carInfo},${subtotal},${deliveryFee},${royalShipmentServiceCharge},${royalShipmentCodAmount},${total},${kg},${payment==='COD'?total:0},'pending',${JSON.stringify(royalOrderData)}::jsonb FROM next_number
           RETURNING id, voucher_no,order_no`;
         for(const item of preparedItems) {
           await tx`INSERT INTO order_items(order_id,book_id,book_name,quantity,unit_price,amount,weight_kg)
@@ -716,8 +716,8 @@ export default async function handler(req, res) {
         const carInfo=[extra['car inform'],extra['car detail'],extra['car details'],extra['Car Detail'],extra['Car Details'],order.car_details,deliveryService==='Car'?legacyDeliveryNotes:'']
           .map((value)=>String(value??'').trim()).find(Boolean)||'';
         const calculatedCharges=royalShipmentCharges(deliveryService,totalWeight,Number(order.delivery_fee||0),royalServiceFee);
-        const shipmentServiceCharge=String(calculatedCharges.serviceCharge);
-        const shipmentCodAmount=String(calculatedCharges.codCharge);
+        const shipmentServiceCharge=String(order.shipment_service_charge??calculatedCharges.serviceCharge);
+        const shipmentCodAmount=String(order.shipment_cod_amount??calculatedCharges.codCharge);
         const shipmentWeight=deliveryService==='Royal'?String(order.total_weight_kg||0):'';
         const received=receivedBooksOnly(extra.Received||extra['Amount Received'],Number(order.subtotal),Number(order.delivery_fee));
         return {
@@ -820,18 +820,20 @@ export default async function handler(req, res) {
       const configuredFee=Number(settingsRows[0]?.value ?? 300);
       const serviceFee=Number.isFinite(configuredFee)&&configuredFee>=0?configuredFee:300;
       const calculatedShipment=royalShipmentCharges(service,weightValue,feeValue,serviceFee);
-      adminData['Royal Shipment Service Charge']=service==='Royal'
+      const shipmentServiceCharge=service==='Royal'
         ?String(calculatedShipment.serviceCharge)
-        :String(Number(adminData['Royal Shipment Service Charge']||0));
-      adminData['Royal Shipment COD Amount']=service==='Royal'
+        :'0';
+      const shipmentCodAmount=service==='Royal'
         ?String(calculatedShipment.codCharge)
-        :String(Number(adminData['Royal Shipment COD Amount']||0));
+        :'0';
+      adminData['Royal Shipment Service Charge']=shipmentServiceCharge;
+      adminData['Royal Shipment COD Amount']=shipmentCodAmount;
       const cashValue=Number(String(adminData['Cash Collection']??(payment==='COD'?subtotalValue+feeValue:0)).replaceAll(',',''));
       const books=await db`SELECT id,name,quantity_header,amount_header,weight FROM books ORDER BY sort_order,id`;
       const itemRows=[];
       for(const book of books){const quantity=Number(String(adminData[book.quantity_header]??'0').replaceAll(',',''));if(!Number.isSafeInteger(quantity)||quantity<0)return send(res,400,{ok:false,message:`${book.quantity_header} အချက်အလက် မမှန်ပါ။`});if(quantity<1)continue;const amountRaw=adminData[book.amount_header];const amount=amountRaw==null||amountRaw===''?0:Number(String(amountRaw).replaceAll(',',''));if(!Number.isSafeInteger(amount)||amount<0)return send(res,400,{ok:false,message:`${book.amount_header} အချက်အလက် မမှန်ပါ။`});itemRows.push({book,quantity,amount,unitPrice:Math.floor(amount/quantity)});}
       const carInfo=String(adminData['car inform']||'');
-      const rows=await db`UPDATE orders SET customer_name=${String(adminData.Name??prior.customer_name)},phone=${String(adminData['Phone 1']??prior.phone)},phone2=${String(adminData['Phone 2']??prior.phone2)},address=${dbAddress},payment_method=${payment},delivery_service=${service},car_details=${carInfo},delivery_fee=${feeValue},subtotal=${subtotalValue},total=${subtotalValue+feeValue},total_weight_kg=${weightValue},cash_collection=${Number.isSafeInteger(cashValue)&&cashValue>=0?cashValue:0},status=${status},complete=${complete},admin_note=${String(order.adminNote||prior.admin_note||'')},admin_data=${JSON.stringify(adminData)}::jsonb,updated_at=now() WHERE voucher_no=${voucher} RETURNING id,voucher_no`;
+      const rows=await db`UPDATE orders SET customer_name=${String(adminData.Name??prior.customer_name)},phone=${String(adminData['Phone 1']??prior.phone)},phone2=${String(adminData['Phone 2']??prior.phone2)},address=${dbAddress},payment_method=${payment},delivery_service=${service},car_details=${carInfo},delivery_fee=${feeValue},shipment_service_charge=${Number(shipmentServiceCharge)},shipment_cod_amount=${Number(shipmentCodAmount)},subtotal=${subtotalValue},total=${subtotalValue+feeValue},total_weight_kg=${weightValue},cash_collection=${Number.isSafeInteger(cashValue)&&cashValue>=0?cashValue:0},status=${status},complete=${complete},admin_note=${String(order.adminNote||prior.admin_note||'')},admin_data=${JSON.stringify(adminData)}::jsonb,updated_at=now() WHERE voucher_no=${voucher} RETURNING id,voucher_no`;
       await db`DELETE FROM order_items WHERE order_id=${rows[0].id}`;
       for(const item of itemRows) await db`INSERT INTO order_items(order_id,book_id,book_name,quantity,unit_price,amount,weight_kg) VALUES (${rows[0].id},${item.book.id},${item.book.name},${item.quantity},${item.unitPrice},${item.amount},${Number(item.book.weight)})`;
       return send(res,200,{ok:true,order:{...order,status,Complete:complete?'Yes':''}});

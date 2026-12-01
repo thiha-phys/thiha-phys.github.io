@@ -87,6 +87,8 @@ CREATE TABLE IF NOT EXISTS orders (
   car_details text NOT NULL DEFAULT '',
   subtotal integer NOT NULL DEFAULT 0,
   delivery_fee integer NOT NULL DEFAULT 0,
+  shipment_service_charge integer NOT NULL DEFAULT 0,
+  shipment_cod_amount integer NOT NULL DEFAULT 0,
   total integer NOT NULL DEFAULT 0,
   total_weight_kg numeric(10,3) NOT NULL DEFAULT 0,
   cash_collection integer NOT NULL DEFAULT 0,
