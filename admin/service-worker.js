@@ -1,6 +1,6 @@
 // Bump the shell cache whenever a cached app file changes. Cache-first fetches
 // can otherwise keep older scripts after deployment.
-const CACHE_NAME = 'uthk-admin-shell-v66';
+const CACHE_NAME = 'uthk-admin-shell-v67';
 const APP_FILES = [
     './index.html',
     './style.css',
@@ -33,6 +33,7 @@ const APP_FILES = [
     './pages/historyorder.js',
     './pages/createorder.html',
     './pages/createorder.js',
+    './pages/createorder-voucher.css',
     './pages/receipt-actions.js',
     './pages/chnagerequest.html',
     './pages/chnagerequest.js',

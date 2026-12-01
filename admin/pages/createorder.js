@@ -149,9 +149,9 @@ function renderBookInputs() {
     });
 }
 
-function receiptRow(label, value) {
+function receiptRow(label, value, className = '') {
     const row = document.createElement('div');
-    row.className = 'receipt-line';
+    row.className = `customer-voucher-row ${className}`.trim();
     const name = document.createElement('span');
     name.textContent = label;
     const text = document.createElement('strong');
@@ -161,33 +161,59 @@ function receiptRow(label, value) {
 }
 
 function showReceipt(order) {
-    document.getElementById('receipt-voucher').textContent = `Voucher No. ${order.voucherNo}`;
+    document.getElementById('receipt-voucher').textContent = String(order.voucherNo || '');
+    const orderedAt = new Date(order.orderDate || Date.now());
+    const validOrderDate = !Number.isNaN(orderedAt.getTime());
+    document.getElementById('receipt-date').textContent = validOrderDate
+        ? new Intl.DateTimeFormat('en-GB', {
+            day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Yangon'
+        }).format(orderedAt)
+        : '';
+    document.getElementById('receipt-time').textContent = validOrderDate
+        ? new Intl.DateTimeFormat('en-US', {
+            hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Yangon'
+        }).format(orderedAt)
+        : '';
     const content = document.getElementById('receipt-content');
     content.replaceChildren();
-    const receiptRows = [
-        ['Name', order.name],
-        ['Phone (Personal)', order.phone],
-        ['Phone (Work)', order.phone2],
-        ['Address', order.address],
-        ['Order Date', order.orderDate],
-        ['Delivery', order.deliveryService === 'Car' ? 'Bus Gate Delivery' : 'Royal Delivery Service'],
-        ['Payment Method', order.paymentMethod]
-    ];
+    const generalInfo = document.createElement('div');
+    generalInfo.className = 'customer-voucher-general-info';
+    content.append(generalInfo);
+    generalInfo.append(receiptRow('အမည်', order.name));
+    generalInfo.append(receiptRow('ဖုန်းနံပါတ် ၁', order.phone));
+    if (order.phone2) generalInfo.append(receiptRow('ဖုန်းနံပါတ် ၂', order.phone2));
+    generalInfo.append(receiptRow('လိပ်စာ', order.address));
     if (order.deliveryService === 'Car') {
-        receiptRows.push(['Bus Gate / Bus Name', order.carInfo || order.deliveryNotes]);
+        generalInfo.append(receiptRow(
+            'ကားဂိတ် / ကားအမည်',
+            order.carInfo || order.carDetails || order['car inform'] || ''
+        ));
     }
-    receiptRows.forEach(([label, value]) => content.append(receiptRow(label, value)));
-    order.items.filter((item) => item.quantity > 0).forEach((item) =>
-        content.append(receiptRow(`${item.name} × ${item.quantity}`, formatKyats(item.amount))));
-    const totals = document.getElementById('receipt-totals');
-    totals.replaceChildren();
-    totals.append(receiptRow('Total Weight', `${order.totalKg} kg`));
-    totals.append(receiptRow('Books Subtotal', formatKyats(order.total)));
-    totals.append(receiptRow('Delivery Fee', order.deliveryService === 'Car'
-        ? 'Pay separately at the bus gate'
-        : formatKyats(order.deliveryFees)));
-    totals.append(receiptRow('Cash Collection', formatKyats(order.cashCollection)));
-    document.getElementById('receipt-total').textContent = formatKyats(order.payableTotal);
+
+    order.items.filter((item) => item.quantity > 0).forEach((item) => content.append(
+        receiptRow(`${item.name} × ${item.quantity}`, formatKyats(item.amount), 'customer-voucher-book-row')
+    ));
+    content.append(receiptRow('စာအုပ်ဖိုး စုစုပေါင်း', formatKyats(order.total), 'customer-voucher-book-total'));
+    content.append(receiptRow(
+        'ဝန်ဆောင်မှု',
+        order.deliveryService === 'Car' ? 'ကားတင်ရန်' : 'Royal Delivery Service',
+        'customer-voucher-delivery-row'
+    ));
+    content.append(receiptRow('စုစုပေါင်းအလေးချိန်', `${order.totalKg} kg`, 'customer-voucher-delivery-row'));
+    content.append(receiptRow(
+        'ပို့ဆောင်ခ',
+        order.deliveryService === 'Car'
+            ? Number(order.deliveryFees) > 0
+                ? `${formatKyats(order.deliveryFees)} + ကားဂိတ်ခ သီးခြား`
+                : 'ကားဂိတ်တွင် သီးခြားပေးချေရန်'
+            : formatKyats(order.deliveryFees),
+        'customer-voucher-delivery-total'
+    ));
+    content.append(receiptRow('စုစုပေါင်းကျသင့်ငွေ', formatKyats(order.payableTotal), 'customer-voucher-grand-total'));
+    if (order.paymentMethod !== 'COD') {
+        content.append(receiptRow('KBZ Pay သို့ လွှဲရန်', '09-258 554 839 - U Thiha Kyaw'));
+    }
+    content.append(receiptRow('ငွေပေးချေမှု', order.paymentMethod));
     document.getElementById('created-receipt').hidden = false;
     document.getElementById('created-receipt').scrollIntoView({ behavior: 'smooth' });
 }

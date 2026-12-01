@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>New Order | UTHK Admin</title>
-    <link rel="icon" type="image/png" href="../logo.png"><link rel="apple-touch-icon" href="../icons/app-icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/png" href="../logo.png"><link rel="apple-touch-icon" href="../icons/app-icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="createorder-voucher.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body><main class="page-shell">
@@ -60,16 +60,19 @@
         </section>
         <section class="panel no-print"><div class="button-row"><button class="primary-button" id="submit-order" type="submit"><i class="fa-solid fa-circle-check"></i> Confirm Order</button></div><p id="order-status" class="status-message" role="status"></p></section>
     </form>
-    <section id="created-receipt" class="receipt" hidden>
-        <div class="receipt-head"><div class="receipt-heading"><p class="eyebrow">PHYSICS LEARNING HUB</p><h2>Order Voucher</h2><strong id="receipt-voucher"></strong></div><img class="receipt-logo" src="../logo.png" alt="UTHK logo"></div>
-        <div id="receipt-content" class="receipt-grid"></div>
-        <div id="receipt-totals"></div>
-        <div class="receipt-total"><span>Total Amount Due</span><strong id="receipt-total"></strong></div>
-        <div class="button-row no-print">
-            <button id="share-created-receipt" class="secondary-button" type="button"><i class="fa-solid fa-share-nodes"></i> Share</button>
-            <button id="print-created-receipt" class="primary-button" type="button"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
+    <section id="created-receipt" class="receipt customer-order-voucher" hidden>
+        <div class="customer-voucher-header">
+            <img class="customer-voucher-logo" src="../logo.png" alt="Physics Learning Hub logo">
+            <span class="customer-voucher-eyebrow">PHYSICS LEARNING HUB</span>
+            <h2 id="receipt-title" class="customer-voucher-title"><span>Voucher No.</span><strong id="receipt-voucher"></strong></h2>
+            <div class="customer-voucher-date"><span id="receipt-date"></span><span id="receipt-time"></span></div>
         </div>
-        <p id="created-receipt-action-status" class="status-message no-print" role="status"></p>
+        <div id="receipt-content" class="customer-voucher-details"></div>
+        <div class="customer-voucher-actions no-print">
+            <button id="print-created-receipt" class="primary-button customer-voucher-print" type="button"><i class="fa-solid fa-print" aria-hidden="true"></i> ဘောက်ချာ Print / Save PDF</button>
+            <button id="share-created-receipt" class="primary-button customer-voucher-share" type="button"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> ဘောက်ချာပုံ Share</button>
+        </div>
+        <p id="created-receipt-action-status" class="customer-voucher-status no-print" role="status" aria-live="polite"></p>
     </section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>

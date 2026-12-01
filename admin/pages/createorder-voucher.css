@@ -1,0 +1,234 @@
+.customer-order-voucher {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 960px;
+    margin: 16px auto;
+    padding: 16px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    color: #172033;
+    font-family: 'Pyidaungsu', Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.customer-voucher-header {
+    position: relative;
+    padding: 0 58px 10px;
+    text-align: center;
+}
+
+.customer-voucher-eyebrow {
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.customer-voucher-logo {
+    position: absolute;
+    top: -2px;
+    right: 0;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.customer-voucher-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 4px 0;
+    font-size: 18px;
+}
+
+.customer-voucher-title > strong {
+    display: inline-block;
+    padding: 2px 9px;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    color: #1d4ed8;
+}
+
+.customer-voucher-date {
+    display: flex;
+    width: calc(100% + 116px);
+    justify-content: space-between;
+    gap: 12px;
+    margin: 8px 0 0 -58px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.customer-voucher-details {
+    padding: 6px 0 8px;
+}
+
+.customer-voucher-general-info {
+    margin-bottom: 18px;
+}
+
+.customer-voucher-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.customer-voucher-row > span {
+    flex: 0 0 auto;
+    color: #64748b;
+}
+
+.customer-voucher-row > strong {
+    max-width: 62%;
+    color: #475569;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.customer-voucher-book-total {
+    border-top: 1px solid #60a5fa;
+    border-bottom: 1px solid #60a5fa;
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.customer-voucher-delivery-row,
+.customer-voucher-delivery-total {
+    font-weight: 700;
+}
+
+.customer-voucher-delivery-total {
+    border-bottom: 0;
+}
+
+.customer-voucher-grand-total {
+    margin-top: 4px;
+    padding: 7px 0;
+    border-top: 1px solid #60a5fa;
+    border-bottom: 1px solid #60a5fa;
+    color: #2563eb;
+    font-weight: 800;
+}
+
+.customer-voucher-grand-total > strong {
+    color: #2563eb;
+    font-size: 14px;
+}
+
+.customer-voucher-actions {
+    display: grid;
+    gap: 8px;
+}
+
+.customer-voucher-actions button {
+    display: inline-flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 8px;
+    border: 0;
+    border-radius: 13px;
+    background: #2563eb;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.customer-voucher-actions .customer-voucher-share {
+    background: #0f766e;
+}
+
+.customer-voucher-status {
+    margin: 8px 0 0;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 560px) {
+    .customer-order-voucher {
+        width: calc(100% + 4px);
+        margin-right: -2px;
+        margin-left: -2px;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .customer-order-voucher {
+        padding: 12px;
+    }
+
+    .customer-voucher-header {
+        padding-right: 48px;
+        padding-left: 48px;
+    }
+
+    .customer-voucher-date {
+        width: calc(100% + 96px);
+        margin-left: -48px;
+    }
+
+    .customer-voucher-logo {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media print {
+    #created-receipt.customer-order-voucher {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: #fff;
+        box-shadow: none;
+    }
+
+    .customer-voucher-eyebrow,
+    .customer-voucher-title,
+    .customer-voucher-title > strong,
+    .customer-voucher-row > span,
+    .customer-voucher-row > strong,
+    .customer-voucher-book-total,
+    .customer-voucher-grand-total,
+    .customer-voucher-grand-total > strong {
+        color: #111;
+    }
+
+    .customer-voucher-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .customer-voucher-row {
+        padding: 6px 0;
+        font-size: 11px;
+    }
+
+    .customer-voucher-grand-total > strong {
+        font-size: 11px;
+    }
+
+    .customer-voucher-actions,
+    .customer-voucher-status {
+        display: none !important;
+    }
+}
