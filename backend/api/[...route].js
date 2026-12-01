@@ -363,6 +363,8 @@ export default async function handler(req, res) {
       if(!String(order.address||'').trim() || !customerName || !customerPhone) return send(res,400,{ok:false,code:'MISSING_ORDER_DETAILS',message:'အမည်၊ ဖုန်းနှင့် လိပ်စာ ဖြည့်ပါ။'});
       const royalOrderData={
         'car inform':carInfo,
+        'Original Delivery Service':service,
+        'Original Payment Method':payment,
         'Royal Shipment Service Charge':'',
         'Royal Voucher':'',
         'Royal Shipment Weight':''
@@ -799,6 +801,8 @@ export default async function handler(req, res) {
       };
       const editAliases={'Amount Received':'Received','Delivered Date':'Deliver Date','Phone':'Phone 1','Order Date':'Ordered Date','Old Questions Qty':'OQ Qty','Old Questions Amount':'OQ Amount','Grade 11 Handbook Qty':'G11 Handbook Qty','Grade 11 Handbook Amount':'G11 Handbook Amount','Grade 11 Objective Qty':'G11 Objective Qty','Grade 11 Objective Amount':'G11 Objective Amount','Grade 10 Handbook Qty':'G10 Handbook Qty','Grade 10 Handbook Amount':'G10 Handbook Amount','Royal VOC No':'Royal Voucher',Delivery:'Delivery Service','Facebook Account Name':'Facebook Name'};
       for(const [alias,canonical] of Object.entries(editAliases)) if(Object.prototype.hasOwnProperty.call(order,alias)) adminData[canonical]=order[alias];
+      if(!String(adminData['Original Delivery Service']||'').trim())adminData['Original Delivery Service']=String(prior.delivery_service||'');
+      if(!String(adminData['Original Payment Method']||'').trim())adminData['Original Payment Method']=String(prior.payment_method||'');
       const delivered=String(order['Deliver Date']||order['Delivered Date']||'').trim();
       const wasComplete=prior.complete===true||['complete','received'].includes(String(prior.status));
       const complete=Object.prototype.hasOwnProperty.call(order,'Complete')

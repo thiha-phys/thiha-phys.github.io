@@ -16,7 +16,7 @@ const fieldGroups = [
     {
         title: 'Payment and Delivery Status',
         fields: [
-            'Delivery', 'car inform',
+            'Delivery', 'Delivered Date', 'car inform',
             'Royal VOC No', 'Royal Shipment Weight', 'Royal Shipment Service Charge',
             'Payment Method', 'Amount Received', 'KPay Account', 'Pay Date',
             'Royal Statement COD Charge', 'Royal Statement Paid Charge', 'Royal Statement Paid Date'
@@ -138,7 +138,44 @@ function openOrder(order, { scroll = true } = {}) {
         heading.textContent = group.title;
         const grid = document.createElement('div');
         grid.className = `edit-grid${group.title === 'Books and Amounts' ? ' edit-grid--books' : ''}`;
+        const isDeliveryPaymentGroup = group.title === 'Payment and Delivery Status';
+        let deliveryGrid = grid;
+        let paymentGrid = grid;
+        let paymentCard = null;
+        if (isDeliveryPaymentGroup) {
+            const statusCards = document.createElement('div');
+            statusCards.className = 'edit-status-cards';
+            const makeStatusCard = (title, originalValue, originalLabel) => {
+                const card = document.createElement('section');
+                card.className = 'edit-status-card';
+                const cardHeader = document.createElement('div');
+                cardHeader.className = 'edit-status-card-header';
+                const cardTitle = document.createElement('h4');
+                cardTitle.textContent = title;
+                const original = document.createElement('span');
+                original.className = 'edit-status-origin';
+                original.textContent = `${originalLabel}: ${originalValue || '-'}`;
+                cardHeader.append(cardTitle, original);
+                const cardGrid = document.createElement('div');
+                cardGrid.className = 'edit-grid';
+                card.append(cardHeader, cardGrid);
+                statusCards.append(card);
+                return { card, grid: cardGrid };
+            };
+            const originalDelivery = String(order['Original Delivery Service'] || orderField(order, 'Delivery')).trim() || 'Royal';
+            const originalPayment = String(order['Original Payment Method'] || orderField(order, 'Payment Method')).trim() || 'KBZ Pay';
+            const delivery = makeStatusCard('Delivery Status', originalPayment, 'Order-time payment');
+            const payment = makeStatusCard('Payment', originalDelivery, 'Order-time delivery');
+            paymentCard = payment.card;
+            deliveryGrid = delivery.grid;
+            paymentGrid = payment.grid;
+            section.append(statusCards);
+        }
         group.fields.forEach((field) => {
+            const targetGrid = isDeliveryPaymentGroup && [
+                'Payment Method', 'Amount Received', 'KPay Account', 'Pay Date',
+                'Royal Statement COD Charge', 'Royal Statement Paid Charge', 'Royal Statement Paid Date'
+            ].includes(field) ? paymentGrid : deliveryGrid;
             if (field === 'Payment Method' || field === 'Delivery') {
                 const radioGroup = document.createElement('div');
                 radioGroup.className = 'edit-radio-group';
@@ -174,7 +211,7 @@ function openOrder(order, { scroll = true } = {}) {
                     option.append(radio, document.createTextNode(text));
                     radioGroup.append(option);
                 });
-                grid.append(radioGroup);
+                targetGrid.append(radioGroup);
                 if (field === 'Delivery') syncPaymentForDelivery();
                 return;
             }
@@ -204,7 +241,7 @@ function openOrder(order, { scroll = true } = {}) {
                 input.autocomplete = 'off';
             }
             label.append(input);
-            grid.append(label);
+            targetGrid.append(label);
             if (['car inform', 'Royal VOC No', 'Royal Shipment Weight',
                 'Royal Shipment Service Charge', 'Amount Received', 'KPay Account', 'Pay Date',
                 'Royal Statement COD Charge', 'Royal Statement Paid Charge',
@@ -212,8 +249,8 @@ function openOrder(order, { scroll = true } = {}) {
                 conditionalFields[field] = label;
             }
         });
-        section.append(heading, grid);
-        if (group.title === 'Payment and Delivery Status') {
+        if (!isDeliveryPaymentGroup) section.append(heading, grid);
+        if (isDeliveryPaymentGroup) {
             const paymentStatus = document.createElement('div');
             paymentStatus.className = 'payment-status-preview';
             const paymentLabel = document.createElement('span');
@@ -222,18 +259,7 @@ function openOrder(order, { scroll = true } = {}) {
             paymentValue.id = 'payment-status-preview';
             paymentValue.setAttribute('aria-live', 'polite');
             paymentStatus.append(paymentLabel, paymentValue);
-            section.append(paymentStatus);
-            const deliveredDateLabel = document.createElement('label');
-            deliveredDateLabel.className = 'edit-field delivered-date-field';
-            const deliveredDateTitle = document.createElement('span');
-            deliveredDateTitle.className = 'edit-field-label';
-            deliveredDateTitle.textContent = 'Delivered Date';
-            const deliveredDateInput = document.createElement('input');
-            deliveredDateInput.type = 'date';
-            deliveredDateInput.name = 'Delivered Date';
-            deliveredDateInput.value = dateInputValue(orderField(order, 'Delivered Date'));
-            deliveredDateLabel.append(deliveredDateTitle, deliveredDateInput);
-            section.append(deliveredDateLabel);
+            paymentCard.append(paymentStatus);
             const completeLabel = document.createElement('label');
             completeLabel.className = 'edit-complete-checkbox';
             const completeCheckbox = document.createElement('input');

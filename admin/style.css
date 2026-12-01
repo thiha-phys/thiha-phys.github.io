@@ -743,9 +743,15 @@ body.feedback-chat-open .feedback-reply-composer textarea { resize: none; }
     line-height: 1.4;
 }
 .edit-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; align-items: start; }
-.edit-field { display: grid; grid-template-rows: 2.6em 44px; align-content: start; gap: 5px; font-size: 11px; color: var(--muted); }
+.edit-field { display: grid; grid-template-rows: auto 44px; align-content: start; gap: 2px; font-size: 11px; color: var(--muted); }
 .edit-field[hidden] { display: none; }
 .edit-field-label { display: -webkit-box; overflow: hidden; line-height: 1.3; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.edit-status-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.edit-status-card { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.edit-status-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+.edit-status-card-header h4 { margin: 0; color: #315eaa; font-size: 13px; }
+.edit-status-origin { flex: 0 1 auto; padding: 4px 8px; border-radius: 999px; color: #47648e; background: #edf3fc; font-size: 9px; text-align: right; }
+.edit-status-card .edit-grid { gap: 8px; }
 .edit-radio-group { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
 .edit-radio-group .payment-option { min-width: 0; min-height: 44px; padding: 6px 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; }
 .edit-complete-checkbox { display: flex; align-items: center; gap: 9px; margin-top: 12px; color: #c62828; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -851,6 +857,7 @@ body.feedback-chat-open .feedback-reply-composer textarea { resize: none; }
     .panel { padding: 16px; border-radius: 14px; }
     .form-grid { grid-template-columns: 1fr; }
     .edit-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+    .edit-status-cards { grid-template-columns: 1fr; }
     .edit-field input, .edit-field select { min-width: 0; padding: 7px; font-size: 11px; }
     .edit-tabs { gap: 4px; }
     .edit-tab { min-height: 50px; flex-direction: column; gap: 2px; padding: 5px 2px; font-size: 9px; line-height: 1.25; text-align: center; }
