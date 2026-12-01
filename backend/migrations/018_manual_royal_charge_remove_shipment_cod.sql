@@ -1,5 +1,9 @@
 BEGIN;
 
+-- The current trigger declares shipment_cod_amount in its UPDATE OF list,
+-- so remove it before dropping the column it depends on.
+DROP TRIGGER IF EXISTS orders_delivery_fields_on_write ON orders;
+
 ALTER TABLE orders
   ALTER COLUMN shipment_service_charge DROP NOT NULL,
   ALTER COLUMN shipment_service_charge DROP DEFAULT;
@@ -55,7 +59,6 @@ BEGIN
 END;
 $$;
 
-DROP TRIGGER IF EXISTS orders_delivery_fields_on_write ON orders;
 CREATE TRIGGER orders_delivery_fields_on_write
 BEFORE INSERT OR UPDATE OF delivery_service, car_details, delivery_fee,
   total_weight_kg, shipment_service_charge, admin_data
