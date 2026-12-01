@@ -16,9 +16,9 @@ const fieldGroups = [
     {
         title: 'Payment and Delivery Status',
         fields: [
-            'Payment Method', 'Amount Received', 'KPay Account', 'Pay Date',
-            'Delivered Date', 'Delivery', 'car inform',
+            'Delivery', 'car inform',
             'Royal VOC No', 'Royal Shipment Weight', 'Royal Shipment Service Charge',
+            'Payment Method', 'Amount Received', 'KPay Account', 'Pay Date',
             'Royal Statement COD Charge', 'Royal Statement Paid Charge', 'Royal Statement Paid Date'
         ]
     },
@@ -77,11 +77,32 @@ function openOrder(order, { scroll = true } = {}) {
     let codPaymentRadio = null;
     let kbzPaymentRadio = null;
     let carDeliveryRadio = null;
+    let royalDeliveryRadio = null;
+    const conditionalFields = {};
+    const syncConditionalFields = () => {
+        const isCar = Boolean(carDeliveryRadio?.checked);
+        const isRoyal = Boolean(royalDeliveryRadio?.checked);
+        const isKbz = Boolean(kbzPaymentRadio?.checked);
+        const isCod = Boolean(codPaymentRadio?.checked);
+        ['car inform'].forEach((field) => {
+            if (conditionalFields[field]) conditionalFields[field].hidden = !isCar;
+        });
+        ['Royal VOC No', 'Royal Shipment Weight', 'Royal Shipment Service Charge'].forEach((field) => {
+            if (conditionalFields[field]) conditionalFields[field].hidden = !isRoyal;
+        });
+        ['Amount Received', 'KPay Account', 'Pay Date'].forEach((field) => {
+            if (conditionalFields[field]) conditionalFields[field].hidden = !isKbz;
+        });
+        ['Royal Statement COD Charge', 'Royal Statement Paid Charge', 'Royal Statement Paid Date'].forEach((field) => {
+            if (conditionalFields[field]) conditionalFields[field].hidden = !(isRoyal && isCod);
+        });
+    };
     const syncPaymentForDelivery = () => {
         const isCarDelivery = Boolean(carDeliveryRadio?.checked);
         if (!codPaymentRadio) return;
         codPaymentRadio.disabled = isCarDelivery;
         if (isCarDelivery && codPaymentRadio.checked && kbzPaymentRadio) kbzPaymentRadio.checked = true;
+        syncConditionalFields();
     };
     document.getElementById('edit-panel').hidden = false;
     const container = document.getElementById('edit-fields');
@@ -145,6 +166,11 @@ function openOrder(order, { scroll = true } = {}) {
                         carDeliveryRadio = radio;
                         radio.addEventListener('change', syncPaymentForDelivery);
                     }
+                    if (field === 'Delivery' && value === 'Royal') {
+                        royalDeliveryRadio = radio;
+                        radio.addEventListener('change', syncPaymentForDelivery);
+                    }
+                    if (field === 'Payment Method') radio.addEventListener('change', syncConditionalFields);
                     option.append(radio, document.createTextNode(text));
                     radioGroup.append(option);
                 });
@@ -179,6 +205,12 @@ function openOrder(order, { scroll = true } = {}) {
             }
             label.append(input);
             grid.append(label);
+            if (['car inform', 'Royal VOC No', 'Royal Shipment Weight',
+                'Royal Shipment Service Charge', 'Amount Received', 'KPay Account', 'Pay Date',
+                'Royal Statement COD Charge', 'Royal Statement Paid Charge',
+                'Royal Statement Paid Date'].includes(field)) {
+                conditionalFields[field] = label;
+            }
         });
         section.append(heading, grid);
         if (group.title === 'Payment and Delivery Status') {
@@ -191,6 +223,17 @@ function openOrder(order, { scroll = true } = {}) {
             paymentValue.setAttribute('aria-live', 'polite');
             paymentStatus.append(paymentLabel, paymentValue);
             section.append(paymentStatus);
+            const deliveredDateLabel = document.createElement('label');
+            deliveredDateLabel.className = 'edit-field delivered-date-field';
+            const deliveredDateTitle = document.createElement('span');
+            deliveredDateTitle.className = 'edit-field-label';
+            deliveredDateTitle.textContent = 'Delivered Date';
+            const deliveredDateInput = document.createElement('input');
+            deliveredDateInput.type = 'date';
+            deliveredDateInput.name = 'Delivered Date';
+            deliveredDateInput.value = dateInputValue(orderField(order, 'Delivered Date'));
+            deliveredDateLabel.append(deliveredDateTitle, deliveredDateInput);
+            section.append(deliveredDateLabel);
             const completeLabel = document.createElement('label');
             completeLabel.className = 'edit-complete-checkbox';
             const completeCheckbox = document.createElement('input');
@@ -204,6 +247,7 @@ function openOrder(order, { scroll = true } = {}) {
         }
         container.append(section);
     });
+    syncPaymentForDelivery();
     setActiveEditTab(0);
     document.getElementById('edit-form').elements.namedItem('Total').addEventListener('input', paymentReceivedStatus);
     document.getElementById('edit-form').elements.namedItem('Amount Received').addEventListener('input', paymentReceivedStatus);
