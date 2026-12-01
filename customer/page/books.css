@@ -505,7 +505,7 @@
 
 .receipt-card {
     box-sizing: border-box;
-    width: min(100%, 760px);
+    width: min(calc(100% - 32px), 728px);
     margin: 16px auto;
     padding: 16px;
 }
@@ -548,12 +548,14 @@
 }
 
 .receipt-date-line {
+    width: calc(100% + 116px);
     display: flex;
     justify-content: space-between;
     gap: 12px;
+    margin-left: -58px;
     margin-top: 8px;
     color: #64748b;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -765,6 +767,11 @@
     .receipt-header {
         padding-right: 48px;
         padding-left: 48px;
+    }
+
+    .receipt-date-line {
+        width: calc(100% + 96px);
+        margin-left: -48px;
     }
 
     .receipt-logo {
