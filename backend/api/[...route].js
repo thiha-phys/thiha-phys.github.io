@@ -353,11 +353,11 @@ export default async function handler(req, res) {
       const packages=Math.max(1,Math.ceil(kg/5-0.000000001));
       const lastPackageWeight=kg-5*(packages-1);
       const extraKg=Math.ceil(Math.max(0,lastPackageWeight-2)-0.000000001);
-      const {serviceCharge:royalShipmentServiceCharge}=royalShipmentCharges(service,kg,0,serviceFee);
+      const {serviceCharge:royalShipmentServiceCharge}=royalShipmentCharges(service,kg,0,0,serviceFee);
       const baseFee=service==='Royal'?(packages-1)*(Number(city.up_to_2kg)+3*Number(city.next_kg))+Number(city.up_to_2kg)+extraKg*Number(city.next_kg)+royalShipmentServiceCharge:0;
       const deliveryFee=service==='Royal'?Math.ceil(baseFee/500-0.000000001)*500:0;
       const total=subtotal+deliveryFee;
-      const {codCharge:royalShipmentCodAmount}=royalShipmentCharges(service,kg,deliveryFee,serviceFee);
+      const {codCharge:royalShipmentCodAmount}=royalShipmentCharges(service,kg,subtotal,deliveryFee,serviceFee);
       const royalShipmentWeight=service==='Royal'?kg:0;
       if(payment==='COD' && total>=Number(settings.codMaxTotal ?? 150000)) return send(res,400,{ok:false,code:'COD_LIMIT',message:'စုစုပေါင်းပမာဏအတွက် KBZ Pay ကိုသာ ရွေးချယ်နိုင်ပါသည်။'});
       const customerName=String(order.name||user?.name||'').trim(), customerPhone=String(order.phone||user?.phone||'').trim();
@@ -714,11 +714,12 @@ export default async function handler(req, res) {
         const deliveryStatus=complete?'complete':['delivered','on_the_way'].includes(String(order.status))?'delivered':'pending';
         const carInfo=[extra['car inform'],order.car_details,deliveryService==='Car'?legacyDeliveryNotes:'']
           .map((value)=>String(value??'').trim()).find(Boolean)||'';
-        const calculatedCharges=royalShipmentCharges(deliveryService,totalWeight,Number(order.delivery_fee||0),royalServiceFee);
+        const calculatedCharges=royalShipmentCharges(deliveryService,totalWeight,Number(order.subtotal||0),Number(order.delivery_fee||0),royalServiceFee);
         const shipmentServiceStored=String(extra['Royal Shipment Service Charge']??'').trim();
         const shipmentServiceCharge=shipmentServiceStored||String(calculatedCharges.serviceCharge);
-        const shipmentCodStored=String(extra['Royal Shipment COD Amount']??'').trim();
-        const shipmentCodAmount=shipmentCodStored||String(calculatedCharges.codCharge);
+        const shipmentCodAmount=deliveryService==='Royal'
+          ?String(Math.max(0,Number(order.subtotal||0)+Number(order.delivery_fee||0)-Number(shipmentServiceCharge)))
+          :'0';
         const shipmentWeight=String(extra['Royal Shipment Weight']??'').trim()||
           (deliveryService==='Royal'?String(order.total_weight_kg||0):'');
         const received=receivedBooksOnly(extra.Received||extra['Amount Received'],Number(order.subtotal),Number(order.delivery_fee));
@@ -818,6 +819,16 @@ export default async function handler(req, res) {
         if(value!==''&&(!Number.isSafeInteger(Number(value))||Number(value)<0))return send(res,400,{ok:false,message:`${field} အချက်အလက်ကို စစ်ဆေးပါ။`});
         if(value!=='')adminData[field]=String(Number(value));
       }
+      const settingsRows=await db`SELECT value FROM app_settings WHERE key='royalServiceFee' LIMIT 1`;
+      const configuredFee=Number(settingsRows[0]?.value ?? 300);
+      const serviceFee=Number.isFinite(configuredFee)&&configuredFee>=0?configuredFee:300;
+      const calculatedShipment=royalShipmentCharges(service,weightValue,subtotalValue,feeValue,serviceFee);
+      adminData['Royal Shipment Service Charge']=service==='Royal'
+        ?String(calculatedShipment.serviceCharge)
+        :String(Number(adminData['Royal Shipment Service Charge']||0));
+      adminData['Royal Shipment COD Amount']=service==='Royal'
+        ?String(calculatedShipment.codCharge)
+        :String(Number(adminData['Royal Shipment COD Amount']||0));
       const cashValue=Number(String(adminData['Cash Collection']??(payment==='COD'?subtotalValue+feeValue:0)).replaceAll(',',''));
       const books=await db`SELECT id,name,quantity_header,amount_header,weight FROM books ORDER BY sort_order,id`;
       const itemRows=[];
