@@ -129,6 +129,9 @@ function renderOrderDetails(order) {
     const deliveryService = order['Delivery Service'] || order.Delivery;
     const carInfo = order['car inform'];
     const deliveryFee = orderDeliveryFee(order);
+    const totalWeight = deliveryService === 'Royal'
+        ? Number(order['Royal Shipment Weight'] || order['Total KG'] || 0)
+        : Number(order['Total KG'] || 0);
     const deliveredDate = order['Delivered Date'] || order['Deliver Date'];
     const completedDate = order['Confirm Date'] || order['Completed Date'];
     const itemDetails = orderItems.map(([quantityField, amountField, bookName]) => {
@@ -147,20 +150,24 @@ function renderOrderDetails(order) {
             : formatKyats(order['Cash Collection'])],
         ['KPay Account', order['KPay Account']],
         ['Pay Date', order['Pay Date']],
-        ['ပို့ခ', formatKyats(deliveryFee)],
+        ['Facebook Account Name', order['Facebook Account Name']]
+    ].filter(([, value]) => value);
+    const deliveryDetails = [
+        ['Delivery', deliveryService],
+        ...(deliveryService === 'Car' && carInfo ? [['ကားဂိတ် / ကားအမည်', carInfo]] : []),
+        ...(Number.isFinite(totalWeight) && totalWeight > 0
+            ? [['Weight', `${totalWeight.toFixed(1)} kg`]]
+            : []),
         ...(deliveryService === 'Royal' ? [
-            ['Royal VOC No', order['Royal VOC No']],
             ['Royal Shipment Service Charge', order['Royal Shipment Service Charge']],
             ['Royal Shipment COD Amount', order['Royal Shipment COD Amount']],
-            ['Royal Shipment Weight', order['Royal Shipment Weight']],
+            ['Royal VOC No', order['Royal VOC No']],
+            ['Royal Shipment State', order['Royal Shipment State']],
             ['Royal Statement COD Charge', order['Royal Statement COD Charge']],
             ['Royal Statement Paid Charge', order['Royal Statement Paid Charge']],
             ['Royal Statement Paid Date', order['Royal Statement Paid Date']]
         ] : []),
-        ...(carInfo ? [['ကားဂိတ် / ကားအမည်', carInfo]] : []),
-        ['Delivery', order.Delivery],
-        ['Facebook Account Name', order['Facebook Account Name']],
-        ['Royal Shipment State', order['Royal Shipment State']]
+        ['ပို့ခ', formatKyats(deliveryFee)]
     ].filter(([, value]) => value);
 
     return `<div class="order-details">
@@ -175,6 +182,12 @@ function renderOrderDetails(order) {
                 ${renderDetailLine('Delivered Date', deliveredDate ? formatOrderDateEnglish(deliveredDate) : 'မပို့ရသေး')}
                 ${renderDetailLine('Completed Date', completedDate ? formatOrderDateEnglish(completedDate) : 'မရောက်သေး')}
                 ${extraDetails.map(([label, value]) => renderDetailLine(label, value)).join('')}
+            </div>
+        </div>
+        <div class="order-details-section">
+            <h4>ပို့ဆောင်မှု</h4>
+            <div class="order-detail-list">
+                ${deliveryDetails.map(([label, value]) => renderDetailLine(label, value)).join('')}
             </div>
         </div>
     </div>`;
