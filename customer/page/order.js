@@ -352,13 +352,16 @@ function displayReceipt(order) {
         : '';
     const details = document.getElementById('receipt-details');
     details.replaceChildren();
-    addReceiptRow(details, 'အမည်', order.name);
-    addReceiptRow(details, 'ဖုန်းနံပါတ် ၁', order.phone);
-    if (order.phone2) addReceiptRow(details, 'ဖုန်းနံပါတ် ၂', order.phone2);
-    addReceiptRow(details, 'လိပ်စာ', order.address);
+    const generalInfo = document.createElement('div');
+    generalInfo.className = 'receipt-general-info';
+    details.append(generalInfo);
+    addReceiptRow(generalInfo, 'အမည်', order.name);
+    addReceiptRow(generalInfo, 'ဖုန်းနံပါတ် ၁', order.phone);
+    if (order.phone2) addReceiptRow(generalInfo, 'ဖုန်းနံပါတ် ၂', order.phone2);
+    addReceiptRow(generalInfo, 'လိပ်စာ', order.address);
     if (order.deliveryService === 'Car') {
         addReceiptRow(
-            details,
+            generalInfo,
             'ကားဂိတ် / ကားအမည်',
             order.carInfo || order.carDetails || order['car inform'] || '',
             'receipt-car-info'

@@ -560,12 +560,15 @@
     font-weight: 700;
 }
 
-.receipt-car-info {
-    margin-bottom: 20px;
-}
-
 .receipt-details {
     padding: 6px 0 8px;
+}
+
+.receipt-general-info {
+    margin-bottom: 18px;
+    padding: 6px 10px;
+    border: 2px dashed #1e3a8a;
+    border-radius: 12px;
 }
 
 .receipt-row {
