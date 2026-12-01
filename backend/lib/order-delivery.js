@@ -1,6 +1,11 @@
 export function normalizeCarInfo(order) {
   const directValues = [
     order?.carDetails,
+    order?.carDetail,
+    order?.['Car Detail'],
+    order?.['Car Details'],
+    order?.['car details'],
+    order?.['car detail'],
     order?.carInfo,
     order?.['car inform'],
     order?.car_details,
@@ -19,7 +24,7 @@ export function normalizeCarInfo(order) {
 }
 
 export function royalShipmentCharges(deliveryService, weightKg, orderTotal, deliveryFee, serviceFee) {
-  if (deliveryService !== 'Royal') {
+  if (!['Royal', 'Car'].includes(deliveryService)) {
     return { serviceCharge: 0, codCharge: 0 };
   }
 

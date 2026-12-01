@@ -56,7 +56,8 @@ function displayVoucher(order) {
     ];
     if (deliveryService === 'Car') {
         infoRows.push(['Bus Gate / Bus Name', order['car inform']]);
-    } else if (deliveryService === 'Royal') {
+    }
+    if (deliveryService === 'Royal' || deliveryService === 'Car') {
         infoRows.push(
             ['Royal Shipment Service Charge', order['Royal Shipment Service Charge']],
             ['Royal Shipment COD Amount', order['Royal Shipment COD Amount']]
