@@ -134,6 +134,12 @@ function renderOrderDetails(order) {
         : Number(order['Total KG'] || 0);
     const deliveredDate = order['Delivered Date'] || order['Deliver Date'];
     const completedDate = order['Confirm Date'] || order['Completed Date'];
+    const paymentMethod = String(order['Payment Method'] || '').trim();
+    const normalizedPaymentMethod = paymentMethod.toLocaleLowerCase();
+    const payDate = order['Pay Date'] || order['pay date'];
+    const paymentReceived = String(order['Received'] || order['Amount Received'] || '').trim();
+    const paymentIsSettled = Boolean(payDate) || /^yes$/i.test(paymentReceived) || orderAmount(paymentReceived) > 0;
+    const statementPaidDate = order['Royal Statement Paid Date'];
     const itemDetails = orderItems.map(([quantityField, amountField, bookName]) => {
         const quantity = Number(order[quantityField] || 0);
         if (quantity <= 0) return '';
@@ -144,14 +150,26 @@ function renderOrderDetails(order) {
     }).filter(Boolean).join('');
 
     const extraDetails = [
-        ['ငွေပေးချေမှု', order['Payment Method']],
-        ['ငွေကောက်', order['Cash Collection'] == null || order['Cash Collection'] === ''
-            ? ''
-            : formatKyats(order['Cash Collection'])],
-        ['KPay Account', order['KPay Account']],
-        ['Pay Date', order['Pay Date']],
         ['Facebook Account Name', order['Facebook Account Name']]
     ].filter(([, value]) => value);
+    const paymentDetails = [
+        ['ငွေပေးချေမှု', paymentMethod],
+        ...(normalizedPaymentMethod === 'kbz pay' ? [
+            ['Account', paymentIsSettled ? (order['KPay Account'] || '-') : '-'],
+            ['Pay Date', payDate ? formatOrderDateEnglish(payDate) : 'မရှင်းရသေး']
+        ] : []),
+        ...(normalizedPaymentMethod === 'cod' ? [
+            ['Royal Statement COD Charge', statementPaidDate ? (order['Royal Statement COD Charge'] || '-') : '-'],
+            ['Royal Statement Paid Charge', statementPaidDate ? (order['Royal Statement Paid Charge'] || '-') : '-'],
+            ['Royal Statement Paid Date', statementPaidDate ? formatOrderDateEnglish(statementPaidDate) : 'မရှင်းရသေး']
+        ] : []),
+        ...(normalizedPaymentMethod === 'cash' ? [
+            ['Paid Date', payDate ? formatOrderDateEnglish(payDate) : 'မရှင်းရသေး']
+        ] : []),
+        ['ငွေကောက်', order['Cash Collection'] == null || order['Cash Collection'] === ''
+            ? ''
+            : formatKyats(order['Cash Collection'])]
+    ].filter(([, value]) => value !== '');
     const deliveryDetails = [
         ['Delivery', deliveryService],
         ...(deliveryService === 'Car' && carInfo ? [['ကားဂိတ် / ကားအမည်', carInfo]] : []),
@@ -162,10 +180,7 @@ function renderOrderDetails(order) {
             ['Royal Shipment Service Charge', order['Royal Shipment Service Charge']],
             ['Royal Shipment COD Amount', order['Royal Shipment COD Amount']],
             ['Royal VOC No', order['Royal VOC No']],
-            ['Royal Shipment State', order['Royal Shipment State']],
-            ['Royal Statement COD Charge', order['Royal Statement COD Charge']],
-            ['Royal Statement Paid Charge', order['Royal Statement Paid Charge']],
-            ['Royal Statement Paid Date', order['Royal Statement Paid Date']]
+            ['Royal Shipment State', order['Royal Shipment State']]
         ] : []),
         ['ပို့ခ', formatKyats(deliveryFee)]
     ].filter(([, value]) => value);
@@ -182,6 +197,12 @@ function renderOrderDetails(order) {
                 ${renderDetailLine('Delivered Date', deliveredDate ? formatOrderDateEnglish(deliveredDate) : 'မပို့ရသေး')}
                 ${renderDetailLine('Completed Date', completedDate ? formatOrderDateEnglish(completedDate) : 'မရောက်သေး')}
                 ${extraDetails.map(([label, value]) => renderDetailLine(label, value)).join('')}
+            </div>
+        </div>
+        <div class="order-details-section">
+            <h4>ပေးချေမှု</h4>
+            <div class="order-detail-list">
+                ${paymentDetails.map(([label, value]) => renderDetailLine(label, value)).join('')}
             </div>
         </div>
         <div class="order-details-section">
