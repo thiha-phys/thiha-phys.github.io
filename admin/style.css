@@ -665,6 +665,7 @@ body.feedback-chat-open .feedback-reply-composer textarea { resize: none; }
 .order-card-statuses { flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
 .order-card-divider { height: 1px; background: linear-gradient(90deg, #a9c7fb, #e2eaf8); }
 .order-card-info { color: #596780; font-size: 12px; }
+.order-card-date-spacer { min-height: 1.65em; }
 .order-customer { overflow-wrap: anywhere; }
 .order-phone-link { color: #2f6ed8; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(47, 110, 216, .35); text-underline-offset: 2px; }
 .order-phone-link:hover, .order-phone-link:focus-visible { color: #174da9; text-decoration-color: currentColor; }

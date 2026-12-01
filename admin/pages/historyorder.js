@@ -145,9 +145,6 @@ function renderOrderDetails(order) {
         <div class="order-details-section">
             <h4>မှာယူမှုအသေးစိတ်</h4>
             <div class="order-detail-list">
-                ${renderDetailLine('မှာယူသူ', order.Name)}
-                <div class="order-detail-line"><span>ဖုန်းနံပါတ်</span><strong>${renderPhoneLink(order.Phone)}</strong></div>
-                ${renderDetailLine('လိပ်စာ', order.Address)}
                 ${renderDetailLine('Ordered Date', formatOrderDateEnglish(order['Ordered Date'] || order['Order Date']))}
                 ${renderDetailLine('Delivered Date', deliveredDate ? formatOrderDateEnglish(deliveredDate) : 'မပို့ရသေး')}
                 ${extraDetails.map(([label, value]) => renderDetailLine(label, value)).join('')}
@@ -200,7 +197,7 @@ function renderOrders() {
                     </span>
                 </span>
                 <span class="order-card-divider"></span>
-                <span class="order-card-info">${escapeText(formatOrderDateEnglish(order['Order Date']))}</span>
+                <span class="order-card-info order-card-date-spacer" aria-hidden="true"></span>
                 <span class="order-card-info order-customer">${escapeText(order.Name || '—')} · ${renderPhoneLink(order.Phone)} · ${escapeText(order.Address || '—')}</span>
                 <span class="order-card-totals">
                     <span>စုစုပေါင်း <strong>${formatKyats(orderTotalWithDelivery(order))}</strong></span>
