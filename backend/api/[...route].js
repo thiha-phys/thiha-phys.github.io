@@ -358,14 +358,13 @@ export default async function handler(req, res) {
       const baseFee=service==='Royal'?(packages-1)*(Number(city.up_to_2kg)+3*Number(city.next_kg))+Number(city.up_to_2kg)+extraKg*Number(city.next_kg)+royalShipmentServiceCharge:0;
       const deliveryFee=service==='Royal'?Math.ceil(baseFee/500-0.000000001)*500:0;
       const total=subtotal+deliveryFee;
-      const {codCharge:royalShipmentCodAmount}=royalShipmentCharges(service,kg,deliveryFee,serviceFee);
       if(payment==='COD' && total>=Number(settings.codMaxTotal ?? 150000)) return send(res,400,{ok:false,code:'COD_LIMIT',message:'စုစုပေါင်းပမာဏအတွက် KBZ Pay ကိုသာ ရွေးချယ်နိုင်ပါသည်။'});
       const customerName=String(order.name||user?.name||'').trim(), customerPhone=String(order.phone||user?.phone||'').trim();
       if(!String(order.address||'').trim() || !customerName || !customerPhone) return send(res,400,{ok:false,code:'MISSING_ORDER_DETAILS',message:'အမည်၊ ဖုန်းနှင့် လိပ်စာ ဖြည့်ပါ။'});
       const royalOrderData={
         'car inform':carInfo,
-        'Royal Shipment Service Charge':String(royalShipmentServiceCharge),
-        'Royal Shipment COD Amount':String(royalShipmentCodAmount),
+        'Royal Shipment Service Charge':'',
+        'Royal Voucher':'',
         'Royal Shipment Weight':''
       };
       const orderItemsJson=JSON.stringify(preparedItems.map((item)=>({
@@ -388,8 +387,8 @@ export default async function handler(req, res) {
           ),1) AS order_no
           FROM allocation_lock
         ), created_order AS (
-          INSERT INTO orders (order_no,voucher_no,user_id,customer_name,phone,phone2,city_id,address,delivery_service,payment_method,car_details,subtotal,delivery_fee,shipment_service_charge,shipment_cod_amount,total,total_weight_kg,cash_collection,status,admin_data)
-          SELECT order_no,lpad(order_no::text,3,'0'),${user?.id || null},${customerName},${customerPhone},${String(order.phone2 || '').trim()},${city.id},${String(order.address || '').trim()},${service},${payment},${carInfo},${subtotal},${deliveryFee},${royalShipmentServiceCharge},${royalShipmentCodAmount},${total},${kg},${payment==='COD'?total:0},'pending',${JSON.stringify(royalOrderData)}::jsonb
+          INSERT INTO orders (order_no,voucher_no,user_id,customer_name,phone,phone2,city_id,address,delivery_service,payment_method,car_details,subtotal,delivery_fee,shipment_service_charge,total,total_weight_kg,cash_collection,status,admin_data)
+          SELECT order_no,lpad(order_no::text,3,'0'),${user?.id || null},${customerName},${customerPhone},${String(order.phone2 || '').trim()},${city.id},${String(order.address || '').trim()},${service},${payment},${carInfo},${subtotal},${deliveryFee},NULL,${total},${kg},${payment==='COD'?total:0},'pending',${JSON.stringify(royalOrderData)}::jsonb
           FROM next_number
           RETURNING id, voucher_no, order_no
         ), inserted_items AS (
@@ -400,7 +399,7 @@ export default async function handler(req, res) {
           RETURNING order_id
         )
         SELECT id, voucher_no, order_no FROM created_order`;
-      const resultOrder={voucherNo:created[0].voucher_no,name:customerName,phone:customerPhone,phone2:String(order.phone2 || ''),city:city.label,address:`${city.label}, ${String(order.address || '').trim()}`,orderDate:new Date().toISOString(),paymentMethod:payment,total:subtotal,deliveryService:service,deliveryFees:deliveryFee,payableTotal:total,totalKg:kg,cashCollection:payment==='COD'?total:0,'Royal Shipment Service Charge':royalOrderData['Royal Shipment Service Charge'],'Royal Shipment COD Amount':royalOrderData['Royal Shipment COD Amount'],'Royal Shipment Weight':royalOrderData['Royal Shipment Weight'],'car inform':carInfo,carDetails:carInfo,carInfo,items:preparedItems.map((item)=>({id:item.book.id,name:item.book.name,quantity:item.quantity,unitPrice:item.unitPrice,amount:item.amount}))};
+      const resultOrder={voucherNo:created[0].voucher_no,name:customerName,phone:customerPhone,phone2:String(order.phone2 || ''),city:city.label,address:`${city.label}, ${String(order.address || '').trim()}`,orderDate:new Date().toISOString(),paymentMethod:payment,total:subtotal,deliveryService:service,deliveryFees:deliveryFee,payableTotal:total,totalKg:kg,cashCollection:payment==='COD'?total:0,'Royal Shipment Service Charge':'','Royal VOC No':'','Royal Shipment Weight':'','car inform':carInfo,carDetails:carInfo,carInfo,items:preparedItems.map((item)=>({id:item.book.id,name:item.book.name,quantity:item.quantity,unitPrice:item.unitPrice,amount:item.amount}))};
       const telegramNotified=await notifyTelegram(resultOrder);
       return send(res, 201, { ok:true, orderId:created[0].voucher_no, order:resultOrder,telegramNotified });
     }
@@ -717,9 +716,6 @@ export default async function handler(req, res) {
     }
     if (route === '/admin/orders' && req.method === 'GET') {
       const orders=await db`SELECT o.*,c.english AS city_english,c.label AS city_label FROM orders o JOIN delivery_cities c ON c.id=o.city_id ORDER BY o.created_at DESC`;
-      const serviceFeeRows=await db`SELECT value FROM app_settings WHERE key='royalServiceFee' LIMIT 1`;
-      const configuredServiceFee=Number(serviceFeeRows[0]?.value ?? 300);
-      const royalServiceFee=Number.isFinite(configuredServiceFee)&&configuredServiceFee>=0?configuredServiceFee:300;
       const paymentNotices=await db`SELECT user_id,body FROM discussion_messages WHERE sender_role='admin' AND body LIKE '%အတွက် ငွေလက်ခံရရှိပါပြီ၊%'`;
       const paymentNoticeKeys=new Set(paymentNotices.map((message)=>`${message.user_id}:${message.body.split(' အတွက် ငွေလက်ခံရရှိပါပြီ၊')[0]}`));
       const items=await db`SELECT oi.order_id,oi.book_id,oi.quantity,oi.amount,b.quantity_header,b.amount_header FROM order_items oi LEFT JOIN books b ON b.id=oi.book_id ORDER BY oi.book_name`;
@@ -728,6 +724,8 @@ export default async function handler(req, res) {
         const legacyDeliveryNotes=merged['Delivery Notes'];
         const extra={...merged};
         delete extra['Delivery Notes'];
+        delete extra['Royal Shipment COD Amount'];
+        delete extra['Confirm Service COD'];
         const orderItems=items.filter((item)=>item.order_id===order.id);
         const deliveryService=String(order.delivery_service||'');
         const totalWeight=Number(order.total_weight_kg||0);
@@ -735,9 +733,9 @@ export default async function handler(req, res) {
         const deliveryStatus=complete?'complete':['delivered','on_the_way'].includes(String(order.status))?'delivered':'pending';
         const carInfo=[extra['car inform'],extra['car detail'],extra['car details'],extra['Car Detail'],extra['Car Details'],order.car_details,deliveryService==='Car'?legacyDeliveryNotes:'']
           .map((value)=>String(value??'').trim()).find(Boolean)||'';
-        const calculatedCharges=royalShipmentCharges(deliveryService,totalWeight,Number(order.delivery_fee||0),royalServiceFee);
-        const shipmentServiceCharge=String(order.shipment_service_charge??calculatedCharges.serviceCharge);
-        const shipmentCodAmount=String(order.shipment_cod_amount??calculatedCharges.codCharge);
+        const shipmentServiceCharge=deliveryService==='Royal'
+          ?String(order.shipment_service_charge??extra['Royal Shipment Service Charge']??'')
+          :'';
         const received=receivedBooksOnly(extra.Received||extra['Amount Received'],Number(order.subtotal),Number(order.delivery_fee));
         return {
           ...extra,
@@ -765,7 +763,7 @@ export default async function handler(req, res) {
           carInfo,
           carDetails:carInfo,
           'Royal Shipment Service Charge':shipmentServiceCharge,
-          'Royal Shipment COD Amount':shipmentCodAmount,
+          'Royal Voucher':String(extra['Royal Voucher']??''),
           'Royal Shipment Weight':String(extra['Royal Shipment Weight']??''),
           'Royal Shipment State':extra['Royal Shipment State']||(deliveryService!=='Car'?legacyDeliveryNotes||'':''),
           ...Object.fromEntries(orderItems.flatMap((item)=>[
@@ -816,7 +814,6 @@ export default async function handler(req, res) {
       adminData.Received=String(receivedValue);
       const priorNotes=String(adminData['Delivery Notes']||'');
       if(!adminData['car inform']&&prior.delivery_service==='Car')adminData['car inform']=priorNotes||prior.car_details;
-      if(priorNotes&&prior.delivery_service!=='Car'&&!adminData['Royal Shipment State'])adminData['Royal Shipment State']=priorNotes;
       delete adminData['Delivery Notes'];
       adminData['car inform']=String(adminData['car inform']||'');
       if(complete&&!wasComplete)adminData['Confirm Date']=yangonDateOnly();
@@ -830,32 +827,23 @@ export default async function handler(req, res) {
       const payment=String(adminData['Payment Method']||prior.payment_method);
       const service=String(adminData['Delivery Service']||prior.delivery_service);
       if(service==='Car'&&payment!=='KBZ Pay')return send(res,400,{ok:false,code:'CAR_REQUIRES_KBZ',message:'ကားတင်ရန်အတွက် KBZ Pay ကိုသာ ရွေးနိုင်ပါသည်။'});
-      for(const field of ['Royal Shipment Service Charge','Royal Shipment COD Amount']){
-        const value=String(adminData[field]??'').trim();
-        if(value!==''&&(!Number.isSafeInteger(Number(value))||Number(value)<0))return send(res,400,{ok:false,message:`${field} အချက်အလက်ကို စစ်ဆေးပါ။`});
-        if(value!=='')adminData[field]=String(Number(value));
-      }
+      const serviceChargeValue=String(adminData['Royal Shipment Service Charge']??'').trim();
+      if(serviceChargeValue!==''&&(!Number.isSafeInteger(Number(serviceChargeValue))||Number(serviceChargeValue)<0))return send(res,400,{ok:false,message:'Royal Shipment Service Charge အချက်အလက်ကို စစ်ဆေးပါ။'});
+      adminData['Royal Shipment Service Charge']=service==='Royal'&&serviceChargeValue!==''?String(Number(serviceChargeValue)):'';
+      delete adminData['Royal Shipment COD Amount'];
+      delete adminData['Confirm Service COD'];
+      delete adminData['Royal Shipment State'];
+      const royalVoucher=String(adminData['Royal Voucher']||'').trim();
+      adminData['Royal Voucher']=service==='Royal'?royalVoucher:'';
       const shipmentWeightValue=String(adminData['Royal Shipment Weight']??'').trim();
       if(shipmentWeightValue!==''&&(!Number.isFinite(Number(shipmentWeightValue))||Number(shipmentWeightValue)<0))return send(res,400,{ok:false,message:'Royal Shipment Weight အချက်အလက်ကို စစ်ဆေးပါ။'});
       adminData['Royal Shipment Weight']=service==='Royal'&&shipmentWeightValue!==''?String(Number(shipmentWeightValue)):'';
-      const settingsRows=await db`SELECT value FROM app_settings WHERE key='royalServiceFee' LIMIT 1`;
-      const configuredFee=Number(settingsRows[0]?.value ?? 300);
-      const serviceFee=Number.isFinite(configuredFee)&&configuredFee>=0?configuredFee:300;
-      const calculatedShipment=royalShipmentCharges(service,weightValue,feeValue,serviceFee);
-      const shipmentServiceCharge=service==='Royal'
-        ?String(calculatedShipment.serviceCharge)
-        :'0';
-      const shipmentCodAmount=service==='Royal'
-        ?String(calculatedShipment.codCharge)
-        :'0';
-      adminData['Royal Shipment Service Charge']=shipmentServiceCharge;
-      adminData['Royal Shipment COD Amount']=shipmentCodAmount;
       const cashValue=Number(String(adminData['Cash Collection']??(payment==='COD'?subtotalValue+feeValue:0)).replaceAll(',',''));
       const books=await db`SELECT id,name,quantity_header,amount_header,weight FROM books ORDER BY sort_order,id`;
       const itemRows=[];
       for(const book of books){const quantity=Number(String(adminData[book.quantity_header]??'0').replaceAll(',',''));if(!Number.isSafeInteger(quantity)||quantity<0)return send(res,400,{ok:false,message:`${book.quantity_header} အချက်အလက် မမှန်ပါ။`});if(quantity<1)continue;const amountRaw=adminData[book.amount_header];const amount=amountRaw==null||amountRaw===''?0:Number(String(amountRaw).replaceAll(',',''));if(!Number.isSafeInteger(amount)||amount<0)return send(res,400,{ok:false,message:`${book.amount_header} အချက်အလက် မမှန်ပါ။`});itemRows.push({book,quantity,amount,unitPrice:Math.floor(amount/quantity)});}
       const carInfo=String(adminData['car inform']||'');
-      const rows=await db`UPDATE orders SET customer_name=${String(adminData.Name??prior.customer_name)},phone=${String(adminData['Phone 1']??prior.phone)},phone2=${String(adminData['Phone 2']??prior.phone2)},address=${dbAddress},payment_method=${payment},delivery_service=${service},car_details=${carInfo},delivery_fee=${feeValue},shipment_service_charge=${Number(shipmentServiceCharge)},shipment_cod_amount=${Number(shipmentCodAmount)},subtotal=${subtotalValue},total=${subtotalValue+feeValue},total_weight_kg=${weightValue},cash_collection=${Number.isSafeInteger(cashValue)&&cashValue>=0?cashValue:0},status=${status},complete=${complete},admin_note=${String(order.adminNote||prior.admin_note||'')},admin_data=${JSON.stringify(adminData)}::jsonb,updated_at=now() WHERE voucher_no=${voucher} RETURNING id,voucher_no`;
+      const rows=await db`UPDATE orders SET customer_name=${String(adminData.Name??prior.customer_name)},phone=${String(adminData['Phone 1']??prior.phone)},phone2=${String(adminData['Phone 2']??prior.phone2)},address=${dbAddress},payment_method=${payment},delivery_service=${service},car_details=${carInfo},delivery_fee=${feeValue},shipment_service_charge=${service==='Royal'&&serviceChargeValue!==''?Number(serviceChargeValue):null},subtotal=${subtotalValue},total=${subtotalValue+feeValue},total_weight_kg=${weightValue},cash_collection=${Number.isSafeInteger(cashValue)&&cashValue>=0?cashValue:0},status=${status},complete=${complete},admin_note=${String(order.adminNote||prior.admin_note||'')},admin_data=${JSON.stringify(adminData)}::jsonb,updated_at=now() WHERE voucher_no=${voucher} RETURNING id,voucher_no`;
       await db`DELETE FROM order_items WHERE order_id=${rows[0].id}`;
       for(const item of itemRows) await db`INSERT INTO order_items(order_id,book_id,book_name,quantity,unit_price,amount,weight_kg) VALUES (${rows[0].id},${item.book.id},${item.book.name},${item.quantity},${item.unitPrice},${item.amount},${Number(item.book.weight)})`;
       return send(res,200,{ok:true,order:{...order,status,Complete:complete?'Yes':''}});
@@ -1045,16 +1033,21 @@ export default async function handler(req, res) {
       const body=await readBody(req),entries=body.entries||body.waybills;
       if(!Array.isArray(entries)||entries.length<1||entries.length>1000)return send(res,400,{ok:false,message:'Royal waybill ၁ မှ ၁,၀၀၀ ခုအထိ ထည့်ပါ။'});
       const seen=new Set();
-      for(const entry of entries){const key=String(entry.waybillNo||'').trim().toUpperCase();if(!key||seen.has(key))return send(res,400,{ok:false,message:'Waybill နံပါတ် မရှိခြင်း သို့မဟုတ် ထပ်နေခြင်းရှိသည်။'});seen.add(key);if(!Number.isSafeInteger(Number(entry.serviceCharge))||Number(entry.serviceCharge)<0||!Number.isSafeInteger(Number(entry.cod))||Number(entry.cod)<0||!Number.isFinite(Number(entry.weight))||Number(entry.weight)<0)return send(res,400,{ok:false,message:'Royal အလေးချိန်/ခ/ငွေကို စစ်ဆေးပါ။'});}
+      for(const entry of entries){const key=String(entry.waybillNo||'').trim().toUpperCase();if(!key||seen.has(key))return send(res,400,{ok:false,message:'Waybill နံပါတ် မရှိခြင်း သို့မဟုတ် ထပ်နေခြင်းရှိသည်။'});seen.add(key);}
       const orders=await db`SELECT id,phone,phone2,delivery_service,created_at,royal_data,admin_data FROM orders WHERE lower(delivery_service) LIKE 'royal%' ORDER BY created_at`;
       const results=[];
       for(const entry of entries){const waybillNo=String(entry.waybillNo).trim(),key=waybillNo.toUpperCase(),phones=royalPhoneCandidates(entry.receiver);let order=orders.find((candidate)=>String(candidate.royal_data?.waybillNo||'').toUpperCase()===key);let outcome='already-linked';
         if(order){const orderPhones=[...royalPhoneCandidates(order.phone),...royalPhoneCandidates(order.phone2)];if(phones.length&&!phones.some((phone)=>orderPhones.includes(phone))){results.push({waybillNo,result:'phone-mismatch',message:'ဖုန်းနံပါတ် မကိုက်ညီပါ။'});continue;}}
         else{const candidates=orders.filter((candidate)=>!candidate.royal_data?.waybillNo&&phones.some((phone)=>[...royalPhoneCandidates(candidate.phone),...royalPhoneCandidates(candidate.phone2)].includes(phone)));order=candidates[0];outcome=order?'linked':'unmatched';if(!order){results.push({waybillNo,result:outcome,message:phones.length?'ကိုက်ညီသော Royal order မတွေ့ပါ။':'Receiver ထဲတွင် Myanmar mobile ဖုန်းမတွေ့ပါ။'});continue;}}
-        const royal={...(order.royal_data||{}),waybillNo,serviceCharge:Number(entry.serviceCharge),cod:Number(entry.cod),weight:Number(entry.weight),state:String(entry.state||''),waybillDate:String(entry.waybillDate||'')};
-        const extra={...(order.admin_data||{}),'Royal Voucher':waybillNo,'Royal Shipment Service Charge':String(entry.serviceCharge),'Royal Shipment COD Amount':String(entry.cod),'Royal Shipment Weight':String(entry.weight),'Delivery Notes':String(entry.state||'')};
+        const royal={...(order.royal_data||{}),waybillNo,state:String(entry.state||''),waybillDate:String(entry.waybillDate||'')};
+        delete royal.serviceCharge;
+        delete royal.cod;
+        delete royal.weight;
+        const extra={...(order.admin_data||{})};
+        delete extra['Royal Shipment COD Amount'];
+        delete extra['Confirm Service COD'];
         await db`UPDATE orders SET royal_data=${JSON.stringify(royal)}::jsonb,admin_data=${JSON.stringify(extra)}::jsonb,updated_at=now() WHERE id=${order.id}`;
-        results.push({waybillNo,phone:phones[0]||'',result:outcome,orderVoucher:order.admin_data?.['Voucher No']||'',message:outcome==='linked'?'ဖုန်းနံပါတ်ဖြင့် ချိတ်ဆက်ပြီးပါပြီ။':'ရှိပြီးသား Royal voucher အချက်အလက်ကို ပြန်လည်ပြင်ဆင်ပြီးပါပြီ။',serviceCharge:String(entry.serviceCharge),cod:String(entry.cod),weight:Number(entry.weight)});
+        results.push({waybillNo,phone:phones[0]||'',result:outcome,orderVoucher:order.admin_data?.['Voucher No']||'',message:outcome==='linked'?'Royal reference ကို ဖုန်းနံပါတ်ဖြင့် ချိတ်ဆက်ပြီးပါပြီ။':'ရှိပြီးသား Royal reference ကို ပြန်လည်ချိတ်ဆက်ပြီးပါပြီ။'});
       }
       return send(res,200,{ok:true,results,updatedCount:results.filter((r)=>['linked','already-linked'].includes(r.result)).length,unmatchedCount:results.filter((r)=>r.result==='unmatched'||r.result==='phone-mismatch').length,duplicateCount:0});
     }

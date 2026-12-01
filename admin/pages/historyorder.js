@@ -8,9 +8,9 @@ const ORDER_EXPORT_COLUMNS = [
     'Total', 'Received', 'KPay Account', 'Pay Date', 'Payment Method', 'Delivery Service',
     'Delivery Fees', 'Total KG', 'Cash Collection', 'Facebook Name', 'Facebook Link',
     'car inform', 'Royal Voucher', 'Royal Shipment Service Charge',
-    'Royal Shipment COD Amount', 'Royal Shipment Weight', 'Royal Statement COD Charge',
+    'Royal Shipment Weight', 'Royal Statement COD Charge',
     'Royal Statement Paid Charge', 'Royal Statement Paid Date',
-    'Complete', 'Delivery Status', 'Confirm Date', 'Royal Shipment State'
+    'Complete', 'Delivery Status', 'Confirm Date'
 ];
 let orderItems = [];
 let allOrders = [];
@@ -177,13 +177,11 @@ function renderOrderDetails(order) {
             ? [['Weight', `${totalWeight.toFixed(1)} kg`]]
             : []),
         ...(deliveryService === 'Royal' ? [
+            ['Royal VOC No', order['Royal VOC No'] || order['Royal Voucher']],
             ['Royal Shipment Weight', royalShipmentWeight == null || royalShipmentWeight === ''
                 ? '-'
                 : `${Number(royalShipmentWeight).toFixed(1)} kg`],
-            ['Royal Shipment Service Charge', order['Royal Shipment Service Charge'] == null || order['Royal Shipment Service Charge'] === '' ? '' : formatKyats(order['Royal Shipment Service Charge'])],
-            ['Royal Shipment COD Amount', order['Royal Shipment COD Amount'] == null || order['Royal Shipment COD Amount'] === '' ? '' : formatKyats(order['Royal Shipment COD Amount'])],
-            ['Royal VOC No', order['Royal VOC No']],
-            ['Royal Shipment State', order['Royal Shipment State']]
+            ['Royal Shipment Service Charge', order['Royal Shipment Service Charge'] == null || order['Royal Shipment Service Charge'] === '' ? '' : formatKyats(order['Royal Shipment Service Charge'])]
         ] : []),
         ['ပို့ခ', formatKyats(deliveryFee)]
     ].filter(([, value]) => value);

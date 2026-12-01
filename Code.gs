@@ -53,7 +53,7 @@ const ORDER_HEADERS = [
   'Total', 'Received', 'KPay Account', 'Pay Date', 'Payment Method',
   'Delivery Service', 'Delivery Fees', 'Total KG', 'Cash Collection',
   'Facebook Name', 'Facebook Link', 'car inform', 'Delivery Notes',
-  'Royal Voucher', 'Royal Shipment Service Charge', 'Royal Shipment COD Amount',
+  'Royal Voucher', 'Royal Shipment Service Charge',
   'Royal Shipment Weight', 'Royal Statement COD Charge',
   'Royal Statement Paid Charge', 'Royal Statement Paid Date'
 ];
@@ -61,7 +61,7 @@ const ORDER_CURRENCY_HEADERS = [
   'Special Amount', 'Practice Amount', 'OQ Amount', 'Solution Amount',
   'G11 Handbook Amount', 'G11 Objective Amount', 'G10 Handbook Amount',
   'Total', 'Received', 'Delivery Fees', 'Cash Collection',
-  'Royal Shipment Service Charge', 'Royal Shipment COD Amount',
+  'Royal Shipment Service Charge',
   'Royal Statement COD Charge', 'Royal Statement Paid Charge'
 ];
 const ORDER_HEADER_ALIASES = {
@@ -80,7 +80,6 @@ const ORDER_HEADER_ALIASES = {
   'Amount Received': 'Received',
   'Royal VOC No': 'Royal Voucher',
   'Confirm Service Charge': 'Royal Shipment Service Charge',
-  'Confirm Service COD': 'Royal Shipment COD Amount',
   'Royal Statement COD Charges': 'Royal Statement COD Charge',
   'Royal Statement Paid Charges': 'Royal Statement Paid Charge',
   'Delivery': 'Delivery Service',
@@ -523,10 +522,6 @@ function syncRoyalShipments_(waybills) {
     const results = planRoyalImport_(sheet, entries);
     const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getDisplayValues()[0];
     const columns = {
-      voucher: headers.indexOf('Royal Voucher'),
-      serviceCharge: headers.indexOf('Royal Shipment Service Charge'),
-      cod: headers.indexOf('Royal Shipment COD Amount'),
-      weight: headers.indexOf('Royal Shipment Weight'),
       notes: headers.indexOf('Delivery Notes')
     };
     const updatedRows = {};
@@ -538,12 +533,8 @@ function syncRoyalShipments_(waybills) {
         row = sheet.getRange(rowNumber, 1, 1, headers.length).getDisplayValues()[0];
         updatedRows[rowNumber] = row;
       }
-      if (result.result === 'linked') {
-        row[columns.voucher] = sheetSafeText_(result.waybillNo);
-      }
-      row[columns.serviceCharge] = currencySheetValue_(result.serviceCharge);
-      row[columns.cod] = currencySheetValue_(result.cod);
-      row[columns.weight] = result.weight;
+      // A Royal export is only used to match the shipment; shipment VOC,
+      // actual weight and service charge are entered manually in order edit.
       row[columns.notes] = sheetSafeText_(result.state);
     });
     Object.keys(updatedRows).forEach(function (rowNumber) {
@@ -582,17 +573,6 @@ function normalizeRoyalWaybills_(waybills) {
       throw new Error('The Royal export contains a duplicate waybill number: ' + waybillNo);
     }
     seen[duplicateKey] = true;
-    if (String(entry.serviceCharge == null ? '' : entry.serviceCharge).trim() === '' ||
-        String(entry.cod == null ? '' : entry.cod).trim() === '') {
-      throw new Error('Service Charges and COD are required in every Royal row.');
-    }
-    const serviceCharge = Number(entry.serviceCharge);
-    const cod = Number(entry.cod);
-    const weight = Number(entry.weight);
-    if (!Number.isSafeInteger(serviceCharge) || serviceCharge < 0 ||
-        !Number.isSafeInteger(cod) || cod < 0 || !Number.isFinite(weight) || weight < 0) {
-      throw new Error('Weight, Service Charges, or COD is invalid.');
-    }
     const receiver = requiredText_(entry.receiver, 'Receiver');
     const state = requiredText_(entry.state, 'State');
     const waybillDate = entry.waybillDate == null ? '' : String(entry.waybillDate);
@@ -603,9 +583,6 @@ function normalizeRoyalWaybills_(waybills) {
     return {
       waybillNo: waybillNo,
       receiver: receiver,
-      serviceCharge: String(serviceCharge),
-      cod: String(cod),
-      weight: weight,
       state: normalizeRoyalState_(state),
       waybillDate: waybillDate,
       sourceIndex: index
@@ -711,9 +688,6 @@ function planRoyalImport_(sheet, entries) {
     if (order) usedRows[order.rowNumber] = true;
     results[entry.sourceIndex] = {
       waybillNo: entry.waybillNo,
-      serviceCharge: entry.serviceCharge,
-      cod: entry.cod,
-      weight: entry.weight,
       state: entry.state,
       phone: receiverPhones[0] || '',
       rowNumber: order ? order.rowNumber : 0,
@@ -737,9 +711,6 @@ function publicRoyalImportResult_(result) {
     state: result.state,
     result: result.result,
     message: result.message,
-    serviceCharge: result.serviceCharge,
-    cod: result.cod,
-    weight: result.weight,
     rowNumber: result.rowNumber
   };
 }

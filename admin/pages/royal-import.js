@@ -173,16 +173,12 @@
 
     function parseShipmentRows(rows) {
         const required = [
-            'waybillno', 'receiver', 'weightkg', 'servicechargesmmk',
-            'codmmk', 'waybilldate', 'state'
+            'waybillno', 'receiver', 'waybilldate', 'state'
         ];
         const { rowIndex, headers } = findHeaderRow(rows, required);
         const entries = rows.slice(rowIndex + 1).map((row) => ({
             waybillNo: field(row, headers, 'waybillno'),
             receiver: field(row, headers, 'receiver'),
-            weight: field(row, headers, 'weightkg'),
-            serviceCharge: field(row, headers, 'servicechargesmmk'),
-            cod: field(row, headers, 'codmmk'),
             waybillDate: field(row, headers, 'waybilldate'),
             state: field(row, headers, 'state')
         })).filter((entry) => entry.waybillNo);
@@ -269,7 +265,7 @@
             ? window.AdminApi.importRoyalShipmentExport
             : window.AdminApi.importRoyalStatementExport;
         if (!entries) return;
-        if (!window.confirm(`${entries.length} rows ကို Royal Voucher/Waybill အလိုက် Book Orders ထဲ import လုပ်မလား? မကိုက်သော row များကို မရေးပါ။`)) {
+        if (!window.confirm(`${entries.length} rows ကို Royal Waybill ဖြင့် Book Orders နှင့် ချိတ်ဆက်မလား? Royal VOC၊ weight နှင့် service charge ကို Order Edit မှ သီးခြားဖြည့်ပါမည်။`)) {
             return;
         }
         button.disabled = true;

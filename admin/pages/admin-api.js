@@ -30,7 +30,6 @@
         Delivery: 'Delivery Service',
         'Facebook Account Name': 'Facebook Name',
         'Confirm Service Charge': 'Royal Shipment Service Charge',
-        'Confirm Service COD': 'Royal Shipment COD Amount',
         'Royal Statement COD Charges': 'Royal Statement COD Charge',
         'Royal Statement Paid Charges': 'Royal Statement Paid Charge'
     };
@@ -42,14 +41,8 @@
             normalized.car_details, normalized.car_info
         ].map((value) => String(value ?? '').trim()).find(Boolean) || '';
         if (carInfo) normalized['car inform'] = carInfo;
-        if ((normalized['Delivery Service'] || normalized.Delivery) === 'Car') {
-            if (!String(normalized['Royal Shipment Service Charge'] ?? '').trim()) {
-                normalized['Royal Shipment Service Charge'] = '0';
-            }
-            if (!String(normalized['Royal Shipment COD Amount'] ?? '').trim()) {
-                normalized['Royal Shipment COD Amount'] = '0';
-            }
-        }
+        delete normalized['Royal Shipment COD Amount'];
+        delete normalized['Confirm Service COD'];
         Object.entries(ORDER_FIELD_ALIASES).forEach(([alias, canonical]) => {
             if (!Object.prototype.hasOwnProperty.call(normalized, canonical) &&
                 Object.prototype.hasOwnProperty.call(normalized, alias)) {
@@ -315,7 +308,6 @@
             'Total KG': String(resultOrder.totalKg || 0),
             'Cash Collection': String(resultOrder.cashCollection || 0),
             'Royal Shipment Service Charge': resultOrder['Royal Shipment Service Charge'] || '',
-            'Royal Shipment COD Amount': resultOrder['Royal Shipment COD Amount'] || '',
             'Royal Shipment Weight': resultOrder['Royal Shipment Weight'] || '',
             'car inform': resultOrder.carInfo || resultOrder.carDetails || resultOrder['car inform'] || ''
         };
