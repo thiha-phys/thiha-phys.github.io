@@ -505,7 +505,8 @@
 
 .receipt-card {
     box-sizing: border-box;
-    width: min(calc(100% - 32px), 728px);
+    width: 100%;
+    max-width: 960px;
     margin: 16px auto;
     padding: 16px;
 }
@@ -555,8 +556,12 @@
     margin-left: -58px;
     margin-top: 8px;
     color: #64748b;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 700;
+}
+
+.receipt-car-info {
+    margin-bottom: 20px;
 }
 
 .receipt-details {

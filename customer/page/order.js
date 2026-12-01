@@ -360,7 +360,8 @@ function displayReceipt(order) {
         addReceiptRow(
             details,
             'ကားဂိတ် / ကားအမည်',
-            order.carInfo || order.carDetails || order['car inform'] || ''
+            order.carInfo || order.carDetails || order['car inform'] || '',
+            'receipt-car-info'
         );
     }
 
