@@ -53,7 +53,7 @@ BEGIN
     'Royal Shipment Service Charge', service_charge::text,
     'Royal Shipment COD Amount', cod_amount::text,
     'Royal Shipment Weight', CASE
-      WHEN NEW.delivery_service = 'Royal' THEN COALESCE(NEW.total_weight_kg, 0)::text
+      WHEN NEW.delivery_service = 'Royal' THEN COALESCE(NULLIF(BTRIM(NEW.admin_data->>'Royal Shipment Weight'), ''), '')
       ELSE ''
     END
   );

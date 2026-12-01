@@ -359,7 +359,6 @@ export default async function handler(req, res) {
       const deliveryFee=service==='Royal'?Math.ceil(baseFee/500-0.000000001)*500:0;
       const total=subtotal+deliveryFee;
       const {codCharge:royalShipmentCodAmount}=royalShipmentCharges(service,kg,deliveryFee,serviceFee);
-      const royalShipmentWeight=service==='Royal'?kg:0;
       if(payment==='COD' && total>=Number(settings.codMaxTotal ?? 150000)) return send(res,400,{ok:false,code:'COD_LIMIT',message:'စုစုပေါင်းပမာဏအတွက် KBZ Pay ကိုသာ ရွေးချယ်နိုင်ပါသည်။'});
       const customerName=String(order.name||user?.name||'').trim(), customerPhone=String(order.phone||user?.phone||'').trim();
       if(!String(order.address||'').trim() || !customerName || !customerPhone) return send(res,400,{ok:false,code:'MISSING_ORDER_DETAILS',message:'အမည်၊ ဖုန်းနှင့် လိပ်စာ ဖြည့်ပါ။'});
@@ -367,7 +366,7 @@ export default async function handler(req, res) {
         'car inform':carInfo,
         'Royal Shipment Service Charge':String(royalShipmentServiceCharge),
         'Royal Shipment COD Amount':String(royalShipmentCodAmount),
-        'Royal Shipment Weight':service==='Royal'?String(kg):''
+        'Royal Shipment Weight':''
       };
       const orderItemsJson=JSON.stringify(preparedItems.map((item)=>({
         book_id:item.book.id,
@@ -739,7 +738,6 @@ export default async function handler(req, res) {
         const calculatedCharges=royalShipmentCharges(deliveryService,totalWeight,Number(order.delivery_fee||0),royalServiceFee);
         const shipmentServiceCharge=String(order.shipment_service_charge??calculatedCharges.serviceCharge);
         const shipmentCodAmount=String(order.shipment_cod_amount??calculatedCharges.codCharge);
-        const shipmentWeight=deliveryService==='Royal'?String(order.total_weight_kg||0):'';
         const received=receivedBooksOnly(extra.Received||extra['Amount Received'],Number(order.subtotal),Number(order.delivery_fee));
         return {
           ...extra,
@@ -768,7 +766,7 @@ export default async function handler(req, res) {
           carDetails:carInfo,
           'Royal Shipment Service Charge':shipmentServiceCharge,
           'Royal Shipment COD Amount':shipmentCodAmount,
-          'Royal Shipment Weight':shipmentWeight,
+          'Royal Shipment Weight':String(extra['Royal Shipment Weight']??''),
           'Royal Shipment State':extra['Royal Shipment State']||(deliveryService!=='Car'?legacyDeliveryNotes||'':''),
           ...Object.fromEntries(orderItems.flatMap((item)=>[
             [item.quantity_header||`${item.book_id} Qty`,String(item.quantity)],
@@ -837,6 +835,9 @@ export default async function handler(req, res) {
         if(value!==''&&(!Number.isSafeInteger(Number(value))||Number(value)<0))return send(res,400,{ok:false,message:`${field} အချက်အလက်ကို စစ်ဆေးပါ။`});
         if(value!=='')adminData[field]=String(Number(value));
       }
+      const shipmentWeightValue=String(adminData['Royal Shipment Weight']??'').trim();
+      if(shipmentWeightValue!==''&&(!Number.isFinite(Number(shipmentWeightValue))||Number(shipmentWeightValue)<0))return send(res,400,{ok:false,message:'Royal Shipment Weight အချက်အလက်ကို စစ်ဆေးပါ။'});
+      adminData['Royal Shipment Weight']=service==='Royal'&&shipmentWeightValue!==''?String(Number(shipmentWeightValue)):'';
       const settingsRows=await db`SELECT value FROM app_settings WHERE key='royalServiceFee' LIMIT 1`;
       const configuredFee=Number(settingsRows[0]?.value ?? 300);
       const serviceFee=Number.isFinite(configuredFee)&&configuredFee>=0?configuredFee:300;
