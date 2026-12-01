@@ -395,7 +395,7 @@ export default async function handler(req, res) {
           RETURNING id, voucher_no, order_no
         ), inserted_items AS (
           INSERT INTO order_items(order_id,book_id,book_name,quantity,unit_price,amount,weight_kg)
-          SELECT created_order.id, item.book_id::uuid, item.book_name, item.quantity, item.unit_price, item.amount, item.weight_kg
+          SELECT created_order.id, item.book_id, item.book_name, item.quantity, item.unit_price, item.amount, item.weight_kg
           FROM created_order
           CROSS JOIN LATERAL jsonb_to_recordset(${orderItemsJson}::jsonb) AS item(book_id text,book_name text,quantity integer,unit_price numeric,amount numeric,weight_kg numeric)
           RETURNING order_id
