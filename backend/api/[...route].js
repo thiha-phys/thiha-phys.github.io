@@ -369,10 +369,17 @@ export default async function handler(req, res) {
         'Royal Shipment COD Amount':String(royalShipmentCodAmount),
         'Royal Shipment Weight':service==='Royal'?String(kg):''
       };
-      const created=await db.transaction(async(tx)=>{
-        // Serialize voucher allocation so concurrent orders cannot claim the same deleted number.
-        await tx`LOCK TABLE orders IN EXCLUSIVE MODE`;
-        const rows=await tx`WITH next_number AS (
+      const orderItemsJson=JSON.stringify(preparedItems.map((item)=>({
+        book_id:item.book.id,
+        book_name:item.book.name,
+        quantity:item.quantity,
+        unit_price:item.unitPrice,
+        amount:item.amount,
+        weight_kg:Number(item.book.weight)
+      })));
+      const created=await db`WITH allocation_lock AS MATERIALIZED (
+          SELECT pg_advisory_xact_lock(687194767)
+        ), next_number AS (
           SELECT COALESCE((
             SELECT candidate
             FROM generate_series(1::bigint, (SELECT COALESCE(MAX(order_no),0)+1 FROM orders)) AS candidates(candidate)
@@ -380,16 +387,20 @@ export default async function handler(req, res) {
             ORDER BY candidate
             LIMIT 1
           ),1) AS order_no
-        )
+          FROM allocation_lock
+        ), created_order AS (
           INSERT INTO orders (order_no,voucher_no,user_id,customer_name,phone,phone2,city_id,address,delivery_service,payment_method,car_details,subtotal,delivery_fee,shipment_service_charge,shipment_cod_amount,total,total_weight_kg,cash_collection,status,admin_data)
-          SELECT order_no,lpad(order_no::text,3,'0'),${user?.id || null},${customerName},${customerPhone},${String(order.phone2 || '').trim()},${city.id},${String(order.address || '').trim()},${service},${payment},${carInfo},${subtotal},${deliveryFee},${royalShipmentServiceCharge},${royalShipmentCodAmount},${total},${kg},${payment==='COD'?total:0},'pending',${JSON.stringify(royalOrderData)}::jsonb FROM next_number
-          RETURNING id, voucher_no,order_no`;
-        for(const item of preparedItems) {
-          await tx`INSERT INTO order_items(order_id,book_id,book_name,quantity,unit_price,amount,weight_kg)
-            VALUES (${rows[0].id},${item.book.id},${item.book.name},${item.quantity},${item.unitPrice},${item.amount},${Number(item.book.weight)})`;
-        }
-        return rows;
-      });
+          SELECT order_no,lpad(order_no::text,3,'0'),${user?.id || null},${customerName},${customerPhone},${String(order.phone2 || '').trim()},${city.id},${String(order.address || '').trim()},${service},${payment},${carInfo},${subtotal},${deliveryFee},${royalShipmentServiceCharge},${royalShipmentCodAmount},${total},${kg},${payment==='COD'?total:0},'pending',${JSON.stringify(royalOrderData)}::jsonb
+          FROM next_number
+          RETURNING id, voucher_no, order_no
+        ), inserted_items AS (
+          INSERT INTO order_items(order_id,book_id,book_name,quantity,unit_price,amount,weight_kg)
+          SELECT created_order.id, item.book_id::uuid, item.book_name, item.quantity, item.unit_price, item.amount, item.weight_kg
+          FROM created_order
+          CROSS JOIN LATERAL jsonb_to_recordset(${orderItemsJson}::jsonb) AS item(book_id text,book_name text,quantity integer,unit_price numeric,amount numeric,weight_kg numeric)
+          RETURNING order_id
+        )
+        SELECT id, voucher_no, order_no FROM created_order`;
       const resultOrder={voucherNo:created[0].voucher_no,name:customerName,phone:customerPhone,phone2:String(order.phone2 || ''),city:city.label,address:`${city.label}, ${String(order.address || '').trim()}`,orderDate:new Date().toISOString(),paymentMethod:payment,total:subtotal,deliveryService:service,deliveryFees:deliveryFee,payableTotal:total,totalKg:kg,cashCollection:payment==='COD'?total:0,'Royal Shipment Service Charge':royalOrderData['Royal Shipment Service Charge'],'Royal Shipment COD Amount':royalOrderData['Royal Shipment COD Amount'],'Royal Shipment Weight':royalOrderData['Royal Shipment Weight'],'car inform':carInfo,carDetails:carInfo,carInfo,items:preparedItems.map((item)=>({id:item.book.id,name:item.book.name,quantity:item.quantity,unitPrice:item.unitPrice,amount:item.amount}))};
       const telegramNotified=await notifyTelegram(resultOrder);
       return send(res, 201, { ok:true, orderId:created[0].voucher_no, order:resultOrder,telegramNotified });
