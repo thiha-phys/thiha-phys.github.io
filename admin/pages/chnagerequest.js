@@ -62,7 +62,9 @@ function setActiveEditTab(index, focus = false) {
 function paymentReceivedStatus() {
     const form = document.getElementById('edit-form');
     const total = Number(String(form.elements.namedItem('Total')?.value || '0').replaceAll(',', ''));
-    const amountReceived = Number(String(form.elements.namedItem('Amount Received')?.value || '0').replaceAll(',', ''));
+    const payment = form.querySelector('input[name="Payment Method"]:checked')?.value;
+    const receivedField = payment === 'COD' ? 'Royal Statement Paid Charge' : 'Amount Received';
+    const amountReceived = Number(String(form.elements.namedItem(receivedField)?.value || '0').replaceAll(',', ''));
     const deliveryFee = Number(String(selectedOrder?.['Delivery Fees'] || '0').replaceAll(',', ''));
     const paid = Number.isFinite(total) && Number.isFinite(amountReceived) &&
         Number.isFinite(deliveryFee) && total + deliveryFee <= amountReceived + deliveryFee;
@@ -131,6 +133,7 @@ function openOrder(order, { scroll = true } = {}) {
 
         const section = document.createElement('section');
         section.className = 'edit-group';
+        if (group.title === 'Payment and Delivery Status') section.classList.add('edit-group--status');
         section.id = `edit-panel-${groupIndex}`;
         section.setAttribute('role', 'tabpanel');
         section.setAttribute('aria-labelledby', tab.id);
@@ -164,8 +167,8 @@ function openOrder(order, { scroll = true } = {}) {
             };
             const originalDelivery = String(order['Original Delivery Service'] || orderField(order, 'Delivery')).trim() || 'Royal';
             const originalPayment = String(order['Original Payment Method'] || orderField(order, 'Payment Method')).trim() || 'KBZ Pay';
-            const delivery = makeStatusCard('Delivery Status', originalPayment, 'Order-time payment');
-            const payment = makeStatusCard('Payment', originalDelivery, 'Order-time delivery');
+            const delivery = makeStatusCard('Delivery Status', originalDelivery, 'Order-time delivery');
+            const payment = makeStatusCard('Payment', originalPayment, 'Order-time payment');
             paymentCard = payment.card;
             deliveryGrid = delivery.grid;
             paymentGrid = payment.grid;
@@ -277,6 +280,7 @@ function openOrder(order, { scroll = true } = {}) {
     setActiveEditTab(0);
     document.getElementById('edit-form').elements.namedItem('Total').addEventListener('input', paymentReceivedStatus);
     document.getElementById('edit-form').elements.namedItem('Amount Received').addEventListener('input', paymentReceivedStatus);
+    document.getElementById('edit-form').elements.namedItem('Royal Statement Paid Charge').addEventListener('input', paymentReceivedStatus);
     paymentReceivedStatus();
     document.getElementById('edit-status').textContent = '';
     if (scroll) document.getElementById('edit-panel').scrollIntoView({ behavior: 'smooth' });

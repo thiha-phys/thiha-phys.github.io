@@ -808,13 +808,20 @@ export default async function handler(req, res) {
       const complete=Object.prototype.hasOwnProperty.call(order,'Complete')
         ? order.Complete===true||['yes','true','1'].includes(String(order.Complete).trim().toLowerCase())
         : wasComplete;
-      const enteredReceived=Number(String(adminData.Received??'0').replaceAll(',',''));
+      const selectedPayment=String(adminData['Payment Method']||prior.payment_method);
+      const paidCharge=Number(String(adminData['Royal Statement Paid Charge']??'0').replaceAll(',',''));
+      if(selectedPayment==='COD'&&(!Number.isSafeInteger(paidCharge)||paidCharge<0))return send(res,400,{ok:false,message:'Royal Statement Paid Charge အချက်အလက်ကို စစ်ဆေးပါ။'});
+      const enteredReceived=selectedPayment==='COD'
+        ?paidCharge
+        :Number(String(adminData.Received??'0').replaceAll(',',''));
       const subtotalValue=Number(String(adminData.Total??prior.subtotal).replaceAll(',',''));
       const feeValue=Number(String(adminData['Delivery Fees']??prior.delivery_fee).replaceAll(',',''));
       const weightValue=Number(String(adminData['Total KG']??prior.total_weight_kg).replaceAll(',',''));
       if(!Number.isSafeInteger(enteredReceived)||enteredReceived<0||!Number.isSafeInteger(subtotalValue)||subtotalValue<0||!Number.isSafeInteger(feeValue)||feeValue<0||!Number.isFinite(weightValue)||weightValue<0) return send(res,400,{ok:false,message:'ငွေပမာဏနှင့် အလေးချိန် အချက်အလက်ကို စစ်ဆေးပါ။'});
       if(enteredReceived>subtotalValue+feeValue)return send(res,400,{ok:false,code:'RECEIVED_AMOUNT_INVALID',message:'Received ပမာဏသည် စာအုပ်ဖိုးနှင့် ပို့ခပေါင်းထက် မကျော်ရပါ။'});
-      const receivedValue=enteredReceived===subtotalValue+feeValue&&feeValue>0?subtotalValue:enteredReceived;
+      const receivedValue=selectedPayment==='COD'
+        ?enteredReceived
+        :enteredReceived===subtotalValue+feeValue&&feeValue>0?subtotalValue:enteredReceived;
       adminData.Received=String(receivedValue);
       const priorNotes=String(adminData['Delivery Notes']||'');
       if(!adminData['car inform']&&prior.delivery_service==='Car')adminData['car inform']=priorNotes||prior.car_details;
