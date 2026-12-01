@@ -85,6 +85,8 @@
         function render(order){
             const card=document.createElement('details');
             card.className='order-card';
+            const carInfo=[order.carInfo,order.carDetails,order.car_details,order['car inform'],order.adminData?.['car inform'],order.admin_data?.['car inform']]
+                .map(value=>String(value??'').trim()).find(Boolean)||'';
             const deliveryFee=Number(order.deliveryFee||0);
             const bookTotal=Number(order.subtotal??order.total??0);
             const totalWithDelivery=bookTotal+deliveryFee;
@@ -129,7 +131,7 @@
                         ${detailLine('Confirm Date',order.confirmDate?date(order.confirmDate):'')}
                         ${detailLine('ငွေပေးချေမှု',order.paymentMethod)}
                         ${detailLine('ပို့ဆောင်ရေး',order.deliveryService)}
-                        ${order.deliveryService==='Car'?detailLine('ကားဂိတ် / ကားအမည်',order.carInfo):''}
+                        ${order.deliveryService==='Car'?detailLine('ကားဂိတ် / ကားအမည်',carInfo):''}
                         ${detailLine('ပို့ခ',money(deliveryFee))}
                         ${detailLine('စုစုပေါင်း',money(totalWithDelivery))}
                     </section>

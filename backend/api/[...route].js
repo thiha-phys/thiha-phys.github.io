@@ -567,7 +567,7 @@ export default async function handler(req, res) {
         const confirmDate=adminData['Confirm Date']?dateOnlyInYangon(adminData['Confirm Date']):'';
         const carInfo=[adminData['car inform'],order.car_details,order.delivery_service==='Car'?adminData['Delivery Notes']:'']
           .map((value)=>String(value??'').trim()).find(Boolean)||'';
-        return {voucherNo:order.voucher_no,name:order.customer_name,phone:order.phone,city:order.city_label,address:order.address,deliveryService:order.delivery_service,carInfo,paymentMethod:order.payment_method,subtotal:order.subtotal,deliveryFee:order.delivery_fee,total:order.total,totalWeightKg:order.total_weight_kg,amountReceived,cashCollection:complete?order.cash_collection:0,status:deliveryStatus,complete,createdAt:orderedDate,deliveredDate,confirmDate,items};
+        return {voucherNo:order.voucher_no,name:order.customer_name,phone:order.phone,city:order.city_label,address:order.address,deliveryService:order.delivery_service,carInfo,carDetails:carInfo,car_details:carInfo,'car inform':carInfo,paymentMethod:order.payment_method,subtotal:order.subtotal,deliveryFee:order.delivery_fee,total:order.total,totalWeightKg:order.total_weight_kg,amountReceived,cashCollection:complete?order.cash_collection:0,status:deliveryStatus,complete,createdAt:orderedDate,deliveredDate,confirmDate,items};
       }));
       return send(res,200,{ok:true,orders});
     }
