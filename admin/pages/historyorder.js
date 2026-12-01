@@ -43,19 +43,45 @@ function orderReceivedWithDelivery(order) {
     return orderAmount(order['Received'] || order['Amount Received']) + orderDeliveryFee(order);
 }
 
-function formatOrderDateEnglish(value) {
+function parseHistoryDate(value) {
     const text = String(value || '').trim();
-    const isoDate = /^(\d{4})-(\d{2})-(\d{2})/.exec(text);
-    if (isoDate) return `${isoDate[3]}/${isoDate[2]}/${isoDate[1]} ${text.length > 10 ? text.slice(11,16) : ''}`.trim();
+    if (!text) return null;
+
+    const displayDate = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?:[ T](\d{1,2}:\d{2}(?::\d{2})?)\s*(AM|PM)?)?$/i.exec(text);
+    if (displayDate) {
+        let time = displayDate[4] || '00:00';
+        if (displayDate[5]) {
+            const [hourText, minuteText] = time.split(':');
+            let hour = Number(hourText);
+            if (displayDate[5].toUpperCase() === 'PM' && hour < 12) hour += 12;
+            if (displayDate[5].toUpperCase() === 'AM' && hour === 12) hour = 0;
+            time = `${String(hour).padStart(2, '0')}:${minuteText}`;
+        }
+        return new Date(`${displayDate[3]}-${displayDate[2].padStart(2, '0')}-${displayDate[1].padStart(2, '0')}T${time}+06:30`);
+    }
+
+    const isoDateOnly = /^(\d{4}-\d{2}-\d{2})$/.exec(text);
+    if (isoDateOnly) return new Date(`${text}T00:00:00+06:30`);
+
+    const localIso = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)(?:\s*(Z|[+-]\d{2}:?\d{2}))?$/i.exec(text);
+    if (localIso) return new Date(`${localIso[1]}T${localIso[2]}${localIso[3] || '+06:30'}`);
 
     const parsed = new Date(text);
-    return Number.isNaN(parsed.getTime())
-        ? text || '—'
-        : new Intl.DateTimeFormat('en-GB', {
-            day: '2-digit',
-            month: '2-digit',
-            year: 'numeric'
-        }).format(parsed);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+function formatOrderDateEnglish(value, includeTime = false) {
+    const date = parseHistoryDate(value);
+    if (!date) return String(value || '—');
+    const formattedDate = new Intl.DateTimeFormat('en-GB', {
+        day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Yangon'
+    }).format(date);
+    const hasTime = /(?:T|\s)\d{1,2}:\d{2}/.test(String(value || ''));
+    if (!includeTime || !hasTime) return formattedDate;
+    const formattedTime = new Intl.DateTimeFormat('en-US', {
+        hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Yangon'
+    }).format(date);
+    return `${formattedDate} (${formattedTime})`;
 }
 
 function formatHistoryCacheTime(updatedAt) {
@@ -104,6 +130,7 @@ function renderOrderDetails(order) {
     const carInfo = order['car inform'];
     const deliveryFee = orderDeliveryFee(order);
     const deliveredDate = order['Delivered Date'] || order['Deliver Date'];
+    const completedDate = order['Confirm Date'] || order['Completed Date'];
     const itemDetails = orderItems.map(([quantityField, amountField, bookName]) => {
         const quantity = Number(order[quantityField] || 0);
         if (quantity <= 0) return '';
@@ -120,7 +147,6 @@ function renderOrderDetails(order) {
             : formatKyats(order['Cash Collection'])],
         ['KPay Account', order['KPay Account']],
         ['Pay Date', order['Pay Date']],
-        ['Confirm Date', order['Confirm Date'] ? formatOrderDateEnglish(order['Confirm Date']) : ''],
         ['ပို့ခ', formatKyats(deliveryFee)],
         ...(deliveryService === 'Royal' ? [
             ['Royal VOC No', order['Royal VOC No']],
@@ -145,8 +171,9 @@ function renderOrderDetails(order) {
         <div class="order-details-section">
             <h4>မှာယူမှုအသေးစိတ်</h4>
             <div class="order-detail-list">
-                ${renderDetailLine('Ordered Date', formatOrderDateEnglish(order['Ordered Date'] || order['Order Date']))}
+                ${renderDetailLine('Ordered Date', formatOrderDateEnglish(order['Ordered Date'] || order['Order Date'], true))}
                 ${renderDetailLine('Delivered Date', deliveredDate ? formatOrderDateEnglish(deliveredDate) : 'မပို့ရသေး')}
+                ${renderDetailLine('Completed Date', completedDate ? formatOrderDateEnglish(completedDate) : 'မရောက်သေး')}
                 ${extraDetails.map(([label, value]) => renderDetailLine(label, value)).join('')}
             </div>
         </div>
