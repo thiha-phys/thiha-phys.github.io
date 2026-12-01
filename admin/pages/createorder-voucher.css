@@ -64,6 +64,13 @@
     font-weight: 700;
 }
 
+.customer-voucher-dates {
+    display: grid;
+    width: calc(100% + 116px);
+    gap: 4px;
+    margin: 8px 0 18px -58px;
+}
+
 .customer-voucher-details {
     padding: 6px 0 8px;
 }
@@ -182,6 +189,11 @@
         margin-left: -48px;
     }
 
+    .customer-voucher-dates {
+        width: calc(100% + 96px);
+        margin-left: -48px;
+    }
+
     .customer-voucher-logo {
         width: 44px;
         height: 44px;
@@ -189,7 +201,8 @@
 }
 
 @media print {
-    #created-receipt.customer-order-voucher {
+    #created-receipt.customer-order-voucher,
+    #receipt.customer-order-voucher {
         position: absolute;
         inset: 0;
         width: 100%;
