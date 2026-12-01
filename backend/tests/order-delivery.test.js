@@ -28,13 +28,13 @@ test('Royal service charge increases by 300 for each 5 kg package', () => {
   });
 });
 
-test('shipment COD never goes below zero and applies to Car delivery', () => {
+test('Royal COD charge never goes below zero and Car delivery has no Royal charges', () => {
   assert.deepEqual(royalShipmentCharges('Royal', 5, 0, 200, 300), {
     serviceCharge: 300,
     codCharge: 0
   });
   assert.deepEqual(royalShipmentCharges('Car', 5, 1000, 0, 300), {
-    serviceCharge: 300,
-    codCharge: 700
+    serviceCharge: 0,
+    codCharge: 0
   });
 });

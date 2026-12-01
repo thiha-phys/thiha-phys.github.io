@@ -358,7 +358,7 @@ export default async function handler(req, res) {
       const deliveryFee=service==='Royal'?Math.ceil(baseFee/500-0.000000001)*500:0;
       const total=subtotal+deliveryFee;
       const {codCharge:royalShipmentCodAmount}=royalShipmentCharges(service,kg,subtotal,deliveryFee,serviceFee);
-      const royalShipmentWeight=kg;
+      const royalShipmentWeight=service==='Royal'?kg:0;
       if(payment==='COD' && total>=Number(settings.codMaxTotal ?? 150000)) return send(res,400,{ok:false,code:'COD_LIMIT',message:'စုစုပေါင်းပမာဏအတွက် KBZ Pay ကိုသာ ရွေးချယ်နိုင်ပါသည်။'});
       const customerName=String(order.name||user?.name||'').trim(), customerPhone=String(order.phone||user?.phone||'').trim();
       if(!String(order.address||'').trim() || !customerName || !customerPhone) return send(res,400,{ok:false,code:'MISSING_ORDER_DETAILS',message:'အမည်၊ ဖုန်းနှင့် လိပ်စာ ဖြည့်ပါ။'});
@@ -366,7 +366,7 @@ export default async function handler(req, res) {
         'car inform':carInfo,
         'Royal Shipment Service Charge':String(royalShipmentServiceCharge),
         'Royal Shipment COD Amount':String(royalShipmentCodAmount),
-        'Royal Shipment Weight':String(kg)
+        'Royal Shipment Weight':service==='Royal'?String(kg):''
       };
       const created=await db.transaction(async(tx)=>{
         const rows=await tx`WITH next_number AS (SELECT nextval('orders_order_no_seq') AS order_no)
@@ -717,7 +717,7 @@ export default async function handler(req, res) {
         const calculatedCharges=royalShipmentCharges(deliveryService,totalWeight,Number(order.subtotal||0),Number(order.delivery_fee||0),royalServiceFee);
         const shipmentServiceCharge=String(calculatedCharges.serviceCharge);
         const shipmentCodAmount=String(calculatedCharges.codCharge);
-        const shipmentWeight=String(order.total_weight_kg||0);
+        const shipmentWeight=deliveryService==='Royal'?String(order.total_weight_kg||0):'';
         const received=receivedBooksOnly(extra.Received||extra['Amount Received'],Number(order.subtotal),Number(order.delivery_fee));
         return {
           ...extra,
@@ -819,10 +819,10 @@ export default async function handler(req, res) {
       const configuredFee=Number(settingsRows[0]?.value ?? 300);
       const serviceFee=Number.isFinite(configuredFee)&&configuredFee>=0?configuredFee:300;
       const calculatedShipment=royalShipmentCharges(service,weightValue,subtotalValue,feeValue,serviceFee);
-      adminData['Royal Shipment Service Charge']=['Royal','Car'].includes(service)
+      adminData['Royal Shipment Service Charge']=service==='Royal'
         ?String(calculatedShipment.serviceCharge)
         :String(Number(adminData['Royal Shipment Service Charge']||0));
-      adminData['Royal Shipment COD Amount']=['Royal','Car'].includes(service)
+      adminData['Royal Shipment COD Amount']=service==='Royal'
         ?String(calculatedShipment.codCharge)
         :String(Number(adminData['Royal Shipment COD Amount']||0));
       const cashValue=Number(String(adminData['Cash Collection']??(payment==='COD'?subtotalValue+feeValue:0)).replaceAll(',',''));

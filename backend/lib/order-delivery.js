@@ -24,7 +24,7 @@ export function normalizeCarInfo(order) {
 }
 
 export function royalShipmentCharges(deliveryService, weightKg, orderTotal, deliveryFee, serviceFee) {
-  if (!['Royal', 'Car'].includes(deliveryService)) {
+  if (deliveryService !== 'Royal') {
     return { serviceCharge: 0, codCharge: 0 };
   }
 
