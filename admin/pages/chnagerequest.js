@@ -18,7 +18,7 @@ const fieldGroups = [
         fields: [
             'Payment Method', 'Amount Received', 'KPay Account', 'Pay Date',
             'Delivered Date', 'Delivery', 'car inform',
-            'Royal Shipment Service Charge', 'Royal Shipment COD Amount', 'Royal VOC No',
+            'Royal Shipment Weight', 'Royal Shipment Service Charge', 'Royal Shipment COD Amount', 'Royal VOC No',
             'Royal Statement COD Charge', 'Royal Statement Paid Charge', 'Royal Statement Paid Date'
         ]
     },
@@ -165,12 +165,13 @@ function openOrder(order, { scroll = true } = {}) {
                 input.value = dateInputValue(orderField(order, field));
             } else if (field.endsWith('Qty') || field === 'Total' ||
                 field === 'Amount Received' || field.endsWith('Amount') ||
+                field === 'Royal Shipment Weight' ||
                 ['Royal Shipment Service Charge', 'Royal Shipment COD Amount',
                     'Royal Statement COD Charge', 'Royal Statement Paid Charge'].includes(field)) {
                 input.type = 'number';
                 input.min = '0';
-                input.step = '1';
-                input.inputMode = 'numeric';
+                input.step = field === 'Royal Shipment Weight' ? '0.1' : '1';
+                input.inputMode = field === 'Royal Shipment Weight' ? 'decimal' : 'numeric';
                 input.value = orderField(order, field);
             } else {
                 input.value = orderField(order, field);

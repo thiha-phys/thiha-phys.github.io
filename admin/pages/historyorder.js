@@ -129,9 +129,8 @@ function renderOrderDetails(order) {
     const deliveryService = order['Delivery Service'] || order.Delivery;
     const carInfo = order['car inform'];
     const deliveryFee = orderDeliveryFee(order);
-    const totalWeight = deliveryService === 'Royal'
-        ? Number(order['Royal Shipment Weight'] || order['Total KG'] || 0)
-        : Number(order['Total KG'] || 0);
+    const totalWeight = Number(order['Total KG'] || 0);
+    const royalShipmentWeight = order['Royal Shipment Weight'];
     const deliveredDate = order['Delivered Date'] || order['Deliver Date'];
     const completedDate = order['Confirm Date'] || order['Completed Date'];
     const paymentMethod = String(order['Payment Method'] || '').trim();
@@ -140,6 +139,7 @@ function renderOrderDetails(order) {
     const paymentReceived = String(order['Received'] || order['Amount Received'] || '').trim();
     const paymentIsSettled = Boolean(payDate) || /^yes$/i.test(paymentReceived) || orderAmount(paymentReceived) > 0;
     const statementPaidDate = order['Royal Statement Paid Date'];
+    const formatMoneyOrDash = (value) => value == null || value === '' ? '-' : formatKyats(value);
     const itemDetails = orderItems.map(([quantityField, amountField, bookName]) => {
         const quantity = Number(order[quantityField] || 0);
         if (quantity <= 0) return '';
@@ -159,8 +159,8 @@ function renderOrderDetails(order) {
             ['Pay Date', payDate ? formatOrderDateEnglish(payDate) : 'မရှင်းရသေး']
         ] : []),
         ...(normalizedPaymentMethod === 'cod' ? [
-            ['Royal Statement COD Charge', statementPaidDate ? (order['Royal Statement COD Charge'] || '-') : '-'],
-            ['Royal Statement Paid Charge', statementPaidDate ? (order['Royal Statement Paid Charge'] || '-') : '-'],
+            ['Royal Statement COD Charge', statementPaidDate ? formatMoneyOrDash(order['Royal Statement COD Charge']) : '-'],
+            ['Royal Statement Paid Charge', statementPaidDate ? formatMoneyOrDash(order['Royal Statement Paid Charge']) : '-'],
             ['Royal Statement Paid Date', statementPaidDate ? formatOrderDateEnglish(statementPaidDate) : 'မရှင်းရသေး']
         ] : []),
         ...(normalizedPaymentMethod === 'cash' ? [
@@ -177,8 +177,11 @@ function renderOrderDetails(order) {
             ? [['Weight', `${totalWeight.toFixed(1)} kg`]]
             : []),
         ...(deliveryService === 'Royal' ? [
-            ['Royal Shipment Service Charge', order['Royal Shipment Service Charge']],
-            ['Royal Shipment COD Amount', order['Royal Shipment COD Amount']],
+            ['Royal Shipment Weight', royalShipmentWeight == null || royalShipmentWeight === ''
+                ? '-'
+                : `${Number(royalShipmentWeight).toFixed(1)} kg`],
+            ['Royal Shipment Service Charge', order['Royal Shipment Service Charge'] == null || order['Royal Shipment Service Charge'] === '' ? '' : formatKyats(order['Royal Shipment Service Charge'])],
+            ['Royal Shipment COD Amount', order['Royal Shipment COD Amount'] == null || order['Royal Shipment COD Amount'] === '' ? '' : formatKyats(order['Royal Shipment COD Amount'])],
             ['Royal VOC No', order['Royal VOC No']],
             ['Royal Shipment State', order['Royal Shipment State']]
         ] : []),
