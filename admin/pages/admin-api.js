@@ -69,7 +69,7 @@
         let lastError;
         for (const delay of delays) {
             if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
-            try { return await fetch(url, options); }
+            try { return await fetch(url, { ...options, cache: 'no-store' }); }
             catch (error) { lastError = error; }
         }
         const error = new Error('Database သို့ ချိတ်ဆက်မရပါ။ အင်တာနက်/VPN ကို စစ်ဆေးပြီး ထပ်စမ်းပါ။');

@@ -23,7 +23,7 @@ export function normalizeCarInfo(order) {
     .join(' / ');
 }
 
-export function royalShipmentCharges(deliveryService, weightKg, orderTotal, deliveryFee, serviceFee) {
+export function royalShipmentCharges(deliveryService, weightKg, deliveryFee, serviceFee) {
   if (deliveryService !== 'Royal') {
     return { serviceCharge: 0, codCharge: 0 };
   }
@@ -32,6 +32,6 @@ export function royalShipmentCharges(deliveryService, weightKg, orderTotal, deli
   const serviceCharge = packageCount * Number(serviceFee);
   return {
     serviceCharge,
-    codCharge: Math.max(0, Number(orderTotal) + Number(deliveryFee) - serviceCharge)
+    codCharge: Math.max(0, Number(deliveryFee) - serviceCharge)
   };
 }

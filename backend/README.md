@@ -18,8 +18,9 @@ Customer and Admin remain separate Vercel projects. Create one additional Vercel
 12. Run `migrations/012_correct_shipment_cod.sql` in Neon SQL Editor to correct existing Royal shipment COD amounts to `(order total + delivery fee) - shipment service charge`.
 13. Run `migrations/013_car_shipment_fields.sql` in Neon SQL Editor to backfill car delivery information and calculate shipment service/COD fields for both Royal and Car orders.
 14. Run `migrations/014_car_delivery_zero_royal_charges.sql` to keep Royal shipment charges at zero for Car orders while backfilling their car information into `admin_data`.
-15. In **Connect**, select the default database and role, turn on the pooled connection option, and copy the connection string. Keep it private.
-16. After the migrations succeed, deploy the **API Vercel project** (Root Directory = `backend`) as well as the Customer/Admin projects. Confirm `GET /api/health` reports `discussionMessaging`, `conversationMessageDeletion`, `passwordChange`, and `passwordReset` as enabled before testing those screens.
+15. Run `migrations/015_recalculate_royal_cod_from_delivery_fee.sql` to store Royal service charges and COD amounts using the existing delivery fee (`delivery fee - service charge`).
+16. In **Connect**, select the default database and role, turn on the pooled connection option, and copy the connection string. Keep it private.
+17. After the migrations succeed, deploy the **API Vercel project** (Root Directory = `backend`) as well as the Customer/Admin projects. Confirm `GET /api/health` reports `discussionMessaging`, `conversationMessageDeletion`, `passwordChange`, and `passwordReset` as enabled before testing those screens.
 
 ## Vercel API environment variables
 
