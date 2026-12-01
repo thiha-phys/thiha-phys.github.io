@@ -9,7 +9,6 @@ const kbzPayRadio = orderForm.querySelector('input[value="KBZ Pay"]');
 const paymentNote = document.getElementById('payment-note');
 const receiptCard = document.getElementById('receipt-card');
 const receiptShareStatus = document.getElementById('receipt-share-status');
-const orderSuccessDialog = document.getElementById('order-success-dialog');
 const citySearch = document.getElementById('city-search');
 const citySelect = document.getElementById('delivery-city');
 const cityOptions = document.getElementById('city-options');
@@ -339,6 +338,18 @@ function addReceiptRow(container, label, value, className = '') {
 function displayReceipt(order) {
     receiptShareStatus.textContent = '';
     document.getElementById('receipt-number').textContent = `${order.voucherNo}`;
+    const orderedAt = new Date(order.orderDate || Date.now());
+    const validOrderDate = !Number.isNaN(orderedAt.getTime());
+    document.getElementById('receipt-date').textContent = validOrderDate
+        ? new Intl.DateTimeFormat('en-GB', {
+            day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Yangon'
+        }).format(orderedAt)
+        : '';
+    document.getElementById('receipt-time').textContent = validOrderDate
+        ? new Intl.DateTimeFormat('en-US', {
+            hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Yangon'
+        }).format(orderedAt)
+        : '';
     const details = document.getElementById('receipt-details');
     details.replaceChildren();
     addReceiptRow(details, 'အမည်', order.name);
@@ -678,10 +689,8 @@ orderForm.addEventListener('submit', async (event) => {
         };
         orderSubmitted = true;
         receiptRevealed = false;
-        orderSuccessDialog.showModal();
-        orderStatus.textContent = 'မှာယူမှု အောင်မြင်ပါပြီ။';
-        const animationDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 1300;
-        window.setTimeout(revealReceipt, animationDelay);
+        orderStatus.textContent = '';
+        revealReceipt();
     } catch (error) {
         console.error('Unable to submit the book order.', error);
         orderStatus.textContent = `မှာယူမှု မအောင်မြင်ပါ။ ${error.message}`;
@@ -694,16 +703,9 @@ orderForm.addEventListener('submit', async (event) => {
 function revealReceipt() {
     if (!lastReceipt || receiptRevealed) return;
     receiptRevealed = true;
-    if (orderSuccessDialog.open) orderSuccessDialog.close();
     displayReceipt(lastReceipt);
     receiptCard.focus({ preventScroll: true });
 }
-
-document.getElementById('close-order-success').addEventListener('click', revealReceipt);
-orderSuccessDialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    revealReceipt();
-});
 
 document.getElementById('print-receipt').addEventListener('click', () => {
     if (lastReceipt) window.print();
