@@ -370,7 +370,17 @@ export default async function handler(req, res) {
         'Royal Shipment Weight':service==='Royal'?String(kg):''
       };
       const created=await db.transaction(async(tx)=>{
-        const rows=await tx`WITH next_number AS (SELECT nextval('orders_order_no_seq') AS order_no)
+        // Serialize voucher allocation so concurrent orders cannot claim the same deleted number.
+        await tx`LOCK TABLE orders IN EXCLUSIVE MODE`;
+        const rows=await tx`WITH next_number AS (
+          SELECT COALESCE((
+            SELECT candidate
+            FROM generate_series(1::bigint, (SELECT COALESCE(MAX(order_no),0)+1 FROM orders)) AS candidates(candidate)
+            WHERE NOT EXISTS (SELECT 1 FROM orders WHERE order_no=candidate)
+            ORDER BY candidate
+            LIMIT 1
+          ),1) AS order_no
+        )
           INSERT INTO orders (order_no,voucher_no,user_id,customer_name,phone,phone2,city_id,address,delivery_service,payment_method,car_details,subtotal,delivery_fee,shipment_service_charge,shipment_cod_amount,total,total_weight_kg,cash_collection,status,admin_data)
           SELECT order_no,lpad(order_no::text,3,'0'),${user?.id || null},${customerName},${customerPhone},${String(order.phone2 || '').trim()},${city.id},${String(order.address || '').trim()},${service},${payment},${carInfo},${subtotal},${deliveryFee},${royalShipmentServiceCharge},${royalShipmentCodAmount},${total},${kg},${payment==='COD'?total:0},'pending',${JSON.stringify(royalOrderData)}::jsonb FROM next_number
           RETURNING id, voucher_no,order_no`;
