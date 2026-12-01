@@ -105,10 +105,6 @@ function displayVoucher(order) {
             ? 'ကားဂိတ်တွင် သီးခြားပေးချေရန်'
             : formatKyats(deliveryFee), 'customer-voucher-delivery-total');
     }
-    if (deliveryService === 'Royal') {
-        addReceiptLine(info, 'Royal Shipment Service Charge', order['Royal Shipment Service Charge']);
-        addReceiptLine(info, 'Royal Shipment COD Amount', order['Royal Shipment COD Amount']);
-    }
     addReceiptLine(info, 'စုစုပေါင်းကျသင့်ငွေ', formatKyats(bookTotal + deliveryFee), 'customer-voucher-grand-total');
     addReceiptLine(info, 'Cash Collection (COD)', formatKyats(order['Cash Collection']));
     if (order['Payment Method'] !== 'COD') {
