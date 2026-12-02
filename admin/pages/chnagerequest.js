@@ -18,7 +18,7 @@ const fieldGroups = [
         fields: [
             'Delivery', 'Delivered Date', 'car inform',
             'Royal VOC No', 'Royal Shipment Weight', 'Royal Shipment Service Charge',
-            'Payment Method', 'Amount Received', 'KPay Account', 'Pay Date',
+            'Payment Method', 'KPay Account', 'Amount Received', 'Pay Date',
             'Royal Statement COD Charge', 'Royal Statement Paid Charge', 'Royal Statement Paid Date'
         ]
     },
