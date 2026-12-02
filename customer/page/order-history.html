@@ -25,6 +25,7 @@
         .order-card-statuses{flex-wrap:wrap;justify-content:flex-end;gap:7px}
         .order-card-divider{height:1px;background:linear-gradient(90deg,#a9c7fb,#e2eaf8)}
         .order-card-info{color:#596780;font-size:12px}
+        .order-card-date-spacer{min-height:1.65em}
         .order-customer{overflow-wrap:anywhere}
         .order-phone-link{color:#2f6ed8;font-weight:700;text-decoration:underline;text-decoration-color:rgba(47,110,216,.35);text-underline-offset:2px}
         .order-phone-link:hover,.order-phone-link:focus-visible{color:#174da9;text-decoration-color:currentColor}
@@ -140,7 +141,8 @@
             const deliveryFee = amount(order.deliveryFee);
             const bookTotal = amount(order.subtotal ?? order.total);
             const totalWithDelivery = bookTotal + deliveryFee;
-            const receivedWithDelivery = amount(order.amountReceived) + deliveryFee;
+            const storedReceived = amount(order.amountReceived);
+            const receivedWithDelivery = storedReceived > 0 ? storedReceived + deliveryFee : 0;
             const deliveryStatus = order.complete || ['complete', 'received'].includes(order.status)
                 ? 'complete'
                 : ['delivered', 'on_the_way'].includes(order.status) ? 'delivered' : 'pending';
@@ -195,10 +197,10 @@
                 ] : []),
                 ['ပို့ခ', money(deliveryFee)]
             ].filter(([, value]) => value);
-            const customerAddress = [order.city, order.address].filter(Boolean).join(', ') || '—';
-            const summaryPaymentMethod = ['kbz pay', 'kpay'].includes(normalizedPaymentMethod)
-                ? 'KPay'
-                : paymentMethod || '—';
+            const customerAddress = String(order.address || '').trim() || '—';
+            const summaryPaymentMethod = normalizedPaymentMethod === 'cod'
+                ? 'COD'
+                : ['kbz pay', 'kpay'].includes(normalizedPaymentMethod) ? 'KPay' : '';
 
             card.innerHTML = `
                 <summary class="order-card-summary">
@@ -211,11 +213,11 @@
                         </span>
                     </span>
                     <span class="order-card-divider"></span>
-                    <span class="order-card-info">${escape(date(order.createdAt, true))}</span>
+                    <span class="order-card-info order-card-date-spacer" aria-hidden="true"></span>
                     <span class="order-card-info order-customer">${escape(order.name || '—')} · ${phoneLink(order.phone)} · ${escape(customerAddress)}</span>
                     <span class="order-card-totals">
                         <span>စုစုပေါင်း <strong>${money(totalWithDelivery)}</strong></span>
-                        <span>လက်ခံရရှိ <strong>${money(receivedWithDelivery)}</strong></span>
+                        <span>လက်ခံရရှိ <strong>${money(order.receivedForSummary)}</strong></span>
                     </span>
                     <span class="order-card-expand"><span>အသေးစိတ်ကြည့်ရန်</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
                 </summary>

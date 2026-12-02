@@ -1,4 +1,4 @@
-const CACHE_NAME = 'physics-learning-hub-v68';
+const CACHE_NAME = 'physics-learning-hub-v69';
 const APP_SHELL = [
     './',
     './index.html',

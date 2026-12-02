@@ -2,7 +2,7 @@ import { neon } from '@neondatabase/serverless';
 import { randomBytes, scrypt as scryptCallback, timingSafeEqual, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import { normalizeCarInfo, royalShipmentCharges } from '../lib/order-delivery.js';
-import { receivedAmountToStore } from '../lib/order-payment.js';
+import { receivedAmountForSummary, receivedAmountToStore } from '../lib/order-payment.js';
 
 const scrypt = promisify(scryptCallback);
 const MAX_DISCUSSION_MESSAGE_LENGTH = 4000;
@@ -586,6 +586,13 @@ export default async function handler(req, res) {
         const complete=order.complete===true||['complete','received'].includes(String(order.status));
         const deliveryStatus=complete?'complete':['delivered','on_the_way'].includes(String(order.status))?'delivered':'pending';
         const amountReceived=receivedBooksOnly(adminData.Received||adminData['Amount Received'],Number(order.subtotal),Number(order.delivery_fee));
+        const receivedForSummary=receivedAmountForSummary({
+          paymentMethod:order.payment_method,
+          storedReceived:amountReceived,
+          deliveryFee:order.delivery_fee,
+          enteredReceived:adminData['Received Amount Entered'],
+          codStatementCharge:adminData['Royal Statement COD Charge']
+        });
         const confirmDate=adminData['Confirm Date']?dateOnlyInYangon(adminData['Confirm Date']):'';
         const carInfo=[adminData['car inform'],order.car_details,order.delivery_service==='Car'?adminData['Delivery Notes']:'']
           .map((value)=>String(value??'').trim()).find(Boolean)||'';
@@ -594,10 +601,11 @@ export default async function handler(req, res) {
         const royalVocNo=adminData['Royal VOC No']||adminData['Royal Voucher']||'';
         const facebookAccountName=adminData['Facebook Account Name']||adminData['Facebook Name']||'';
         return {
-          voucherNo:order.voucher_no,name:order.customer_name,phone:order.phone,city:order.city_label,address:order.address,
+          voucherNo:order.voucher_no,name:order.customer_name,phone:order.phone,city:order.city_label,
+          address:adminData.Address||`${order.city_label}, ${order.address}`,
           deliveryService:order.delivery_service,carInfo,carDetails:carInfo,car_details:carInfo,'car inform':carInfo,
           paymentMethod:order.payment_method,subtotal:order.subtotal,deliveryFee:order.delivery_fee,total:order.total,
-          totalWeightKg:order.total_weight_kg,amountReceived,cashCollection:complete?order.cash_collection:0,
+          totalWeightKg:order.total_weight_kg,amountReceived,receivedForSummary,cashCollection:complete?order.cash_collection:0,
           payDate,kpayAccount,royalVocNo,facebookAccountName,
           royalShipmentWeight:adminData['Royal Shipment Weight']||'',
           royalShipmentServiceCharge:adminData['Royal Shipment Service Charge']??'',
