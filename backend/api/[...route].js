@@ -2,6 +2,7 @@ import { neon } from '@neondatabase/serverless';
 import { randomBytes, scrypt as scryptCallback, timingSafeEqual, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import { normalizeCarInfo, royalShipmentCharges } from '../lib/order-delivery.js';
+import { receivedAmountToStore } from '../lib/order-payment.js';
 
 const scrypt = promisify(scryptCallback);
 const MAX_DISCUSSION_MESSAGE_LENGTH = 4000;
@@ -835,9 +836,8 @@ export default async function handler(req, res) {
       const weightValue=Number(String(adminData['Total KG']??prior.total_weight_kg).replaceAll(',',''));
       if(!Number.isSafeInteger(enteredReceived)||enteredReceived<0||!Number.isSafeInteger(subtotalValue)||subtotalValue<0||!Number.isSafeInteger(feeValue)||feeValue<0||!Number.isFinite(weightValue)||weightValue<0) return send(res,400,{ok:false,message:'ငွေပမာဏနှင့် အလေးချိန် အချက်အလက်ကို စစ်ဆေးပါ။'});
       if(enteredReceived>subtotalValue+feeValue)return send(res,400,{ok:false,code:'RECEIVED_AMOUNT_INVALID',message:'Received ပမာဏသည် စာအုပ်ဖိုးနှင့် ပို့ခပေါင်းထက် မကျော်ရပါ။'});
-      const receivedValue=selectedPayment==='COD'
-        ?enteredReceived
-        :enteredReceived===subtotalValue+feeValue&&feeValue>0?subtotalValue:enteredReceived;
+      if(selectedPayment!=='COD'&&enteredReceived<feeValue)return send(res,400,{ok:false,code:'RECEIVED_AMOUNT_INVALID',message:'Received ပမာဏသည် ပို့ခထက် မနည်းရပါ။'});
+      const receivedValue=receivedAmountToStore(selectedPayment,enteredReceived,feeValue);
       adminData.Received=String(receivedValue);
       const priorNotes=String(adminData['Delivery Notes']||'');
       if(!adminData['car inform']&&prior.delivery_service==='Car')adminData['car inform']=priorNotes||prior.car_details;

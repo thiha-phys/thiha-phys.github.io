@@ -43,6 +43,12 @@ function orderReceivedWithDelivery(order) {
     return orderAmount(order['Received'] || order['Amount Received']) + orderDeliveryFee(order);
 }
 
+function orderReceivedForSummary(order) {
+    return String(order['Payment Method'] || '').trim().toLocaleLowerCase() === 'cod'
+        ? orderAmount(order['Royal Statement COD Charge'])
+        : orderReceivedWithDelivery(order);
+}
+
 function parseHistoryDate(value) {
     const text = String(value || '').trim();
     if (!text) return null;
@@ -258,6 +264,7 @@ function renderOrders() {
                 ? 'delivered'
                 : 'pending';
         const paid = orderReceivedWithDelivery(order) >= orderTotalWithDelivery(order);
+        const receivedForSummary = orderReceivedForSummary(order);
         const paymentMethod = paymentMethodLabel(order['Payment Method']);
         card.innerHTML = `
             <summary class="order-card-summary">
@@ -274,7 +281,7 @@ function renderOrders() {
                 <span class="order-card-info order-customer">${escapeText(order.Name || '—')} · ${renderPhoneLink(order.Phone)} · ${escapeText(order.Address || '—')}</span>
                 <span class="order-card-totals">
                     <span>စုစုပေါင်း <strong>${formatKyats(orderTotalWithDelivery(order))}</strong></span>
-                    <span>လက်ခံရရှိ <strong>${formatKyats(orderReceivedWithDelivery(order))}</strong></span>
+                    <span>လက်ခံရရှိ <strong>${formatKyats(receivedForSummary)}</strong></span>
                 </span>
                 <span class="order-card-expand"><span>အသေးစိတ်ကြည့်ရန်</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </summary>

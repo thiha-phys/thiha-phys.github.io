@@ -66,9 +66,17 @@ function paymentReceivedStatus() {
     const receivedField = payment === 'COD' ? 'Royal Statement Paid Charge' : 'Amount Received';
     const amountReceived = Number(String(form.elements.namedItem(receivedField)?.value || '0').replaceAll(',', ''));
     const deliveryFee = Number(String(selectedOrder?.['Delivery Fees'] || '0').replaceAll(',', ''));
-    const paid = Number.isFinite(total) && Number.isFinite(amountReceived) &&
-        Number.isFinite(deliveryFee) && total + deliveryFee <= amountReceived + deliveryFee;
+    const payableAmount = payment === 'COD' ? total : total + deliveryFee;
+    const label = document.getElementById('payment-status-label');
+    if (label) {
+        label.textContent = payment === 'COD'
+            ? 'Total နှင့် Royal Statement Paid Charge အရ ငွေလက်ခံမှု'
+            : 'Total + Delivery Fees နှင့် Received အရ ငွေလက်ခံမှု';
+    }
     const result = document.getElementById('payment-status-preview');
+    if (!result) return;
+    const paid = Number.isFinite(payableAmount) && Number.isFinite(amountReceived) &&
+        Number.isFinite(deliveryFee) && payableAmount <= amountReceived;
     result.textContent = paid ? 'ငွေလက်ခံရရှိပြီး' : 'ငွေမရှင်းရသေး';
     result.classList.toggle('is-paid', paid);
     result.classList.toggle('is-unpaid', !paid);
@@ -105,6 +113,7 @@ function openOrder(order, { scroll = true } = {}) {
         codPaymentRadio.disabled = isCarDelivery;
         if (isCarDelivery && codPaymentRadio.checked && kbzPaymentRadio) kbzPaymentRadio.checked = true;
         syncConditionalFields();
+        paymentReceivedStatus();
     };
     document.getElementById('edit-panel').hidden = false;
     const container = document.getElementById('edit-fields');
@@ -210,7 +219,10 @@ function openOrder(order, { scroll = true } = {}) {
                         royalDeliveryRadio = radio;
                         radio.addEventListener('change', syncPaymentForDelivery);
                     }
-                    if (field === 'Payment Method') radio.addEventListener('change', syncConditionalFields);
+                    if (field === 'Payment Method') radio.addEventListener('change', () => {
+                        syncConditionalFields();
+                        paymentReceivedStatus();
+                    });
                     option.append(radio, document.createTextNode(text));
                     radioGroup.append(option);
                 });
@@ -222,13 +234,18 @@ function openOrder(order, { scroll = true } = {}) {
             label.className = 'edit-field';
             const fieldLabel = document.createElement('span');
             fieldLabel.className = 'edit-field-label';
-            fieldLabel.textContent = field === 'Amount Received' ? 'Received (Books only)' : field;
+            fieldLabel.textContent = field === 'Amount Received' ? 'Received (incl. delivery fee)' : field;
             label.append(fieldLabel);
             const input = document.createElement('input');
             input.name = field;
+            const fieldValue = orderField(order, field);
+            const deliveryFee = Number(String(order['Delivery Fees'] || '0').replaceAll(',', ''));
+            const displayValue = field === 'Amount Received'
+                ? String(Number(String(fieldValue || '0').replaceAll(',', '')) + deliveryFee)
+                : fieldValue;
             if (['Pay Date', 'Delivered Date', 'Royal Statement Paid Date'].includes(field)) {
                 input.type = 'date';
-                input.value = dateInputValue(orderField(order, field));
+                input.value = dateInputValue(fieldValue);
             } else if (field.endsWith('Qty') || field === 'Total' ||
                 field === 'Amount Received' || field.endsWith('Amount') ||
                 field === 'Royal Shipment Weight' ||
@@ -238,9 +255,9 @@ function openOrder(order, { scroll = true } = {}) {
                 input.min = '0';
                 input.step = field === 'Royal Shipment Weight' ? '0.1' : '1';
                 input.inputMode = field === 'Royal Shipment Weight' ? 'decimal' : 'numeric';
-                input.value = orderField(order, field);
+                input.value = displayValue;
             } else {
-                input.value = orderField(order, field);
+                input.value = displayValue;
                 input.autocomplete = 'off';
             }
             label.append(input);
@@ -257,7 +274,7 @@ function openOrder(order, { scroll = true } = {}) {
             const paymentStatus = document.createElement('div');
             paymentStatus.className = 'payment-status-preview';
             const paymentLabel = document.createElement('span');
-            paymentLabel.textContent = 'Total + Delivery Fees နှင့် Received + Delivery Fees အရ ငွေလက်ခံမှု';
+            paymentLabel.id = 'payment-status-label';
             const paymentValue = document.createElement('strong');
             paymentValue.id = 'payment-status-preview';
             paymentValue.setAttribute('aria-live', 'polite');
