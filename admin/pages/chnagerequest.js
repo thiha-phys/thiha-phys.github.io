@@ -240,8 +240,12 @@ function openOrder(order, { scroll = true } = {}) {
             input.name = field;
             const fieldValue = orderField(order, field);
             const deliveryFee = Number(String(order['Delivery Fees'] || '0').replaceAll(',', ''));
+            const storedReceived = Number(String(fieldValue || '0').replaceAll(',', ''));
+            const enteredReceived = order['Received Amount Entered'];
             const displayValue = field === 'Amount Received'
-                ? String(Number(String(fieldValue || '0').replaceAll(',', '')) + deliveryFee)
+                ? String(enteredReceived !== undefined && enteredReceived !== ''
+                    ? Number(String(enteredReceived).replaceAll(',', ''))
+                    : storedReceived > 0 ? storedReceived + deliveryFee : 0)
                 : fieldValue;
             if (['Pay Date', 'Delivered Date', 'Royal Statement Paid Date'].includes(field)) {
                 input.type = 'date';

@@ -40,13 +40,18 @@ function orderTotalWithDelivery(order) {
 }
 
 function orderReceivedWithDelivery(order) {
-    return orderAmount(order['Received'] || order['Amount Received']) + orderDeliveryFee(order);
+    const received = orderAmount(order['Received'] ?? order['Amount Received']);
+    return received > 0 ? received + orderDeliveryFee(order) : 0;
 }
 
 function orderReceivedForSummary(order) {
-    return String(order['Payment Method'] || '').trim().toLocaleLowerCase() === 'cod'
-        ? orderAmount(order['Royal Statement COD Charge'])
-        : orderReceivedWithDelivery(order);
+    if (String(order['Payment Method'] || '').trim().toLocaleLowerCase() === 'cod') {
+        return orderAmount(order['Royal Statement COD Charge']);
+    }
+    if (Object.prototype.hasOwnProperty.call(order, 'Received Amount Entered')) {
+        return orderAmount(order['Received Amount Entered']);
+    }
+    return orderReceivedWithDelivery(order);
 }
 
 function parseHistoryDate(value) {
