@@ -747,7 +747,7 @@ body.feedback-chat-open .feedback-reply-composer textarea { resize: none; }
 .edit-field[hidden] { display: none; }
 .edit-field-label { display: -webkit-box; overflow: hidden; line-height: 1.3; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .edit-group--status { padding: 0; border: 0; background: transparent; }
-.edit-status-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.edit-status-cards { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
 .edit-status-card { min-width: 0; padding: 12px; border: 1px solid #9bbcf1; border-radius: 12px; background: #fff; }
 .edit-status-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
 .edit-status-card-header h4 { margin: 0; color: #315eaa; font-size: 13px; }
