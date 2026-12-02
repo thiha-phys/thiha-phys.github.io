@@ -172,12 +172,14 @@ function renderOrderDetails(order) {
     ].filter(([, value]) => value !== '');
     const deliveryDetails = [
         ['Delivery', deliveryService],
+        ...(deliveryService === 'Royal' ? [[
+            'Royal VOC No', order['Royal VOC No'] || order['Royal Voucher']
+        ]] : []),
         ...(deliveryService === 'Car' && carInfo ? [['ကားဂိတ် / ကားအမည်', carInfo]] : []),
         ...(Number.isFinite(totalWeight) && totalWeight > 0
             ? [['Weight', `${totalWeight.toFixed(1)} kg`]]
             : []),
         ...(deliveryService === 'Royal' ? [
-            ['Royal VOC No', order['Royal VOC No'] || order['Royal Voucher']],
             ['Royal Shipment Weight', royalShipmentWeight == null || royalShipmentWeight === ''
                 ? '-'
                 : `${Number(royalShipmentWeight).toFixed(1)} kg`],
