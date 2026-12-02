@@ -148,13 +148,15 @@
                 : ['delivered', 'on_the_way'].includes(order.status) ? 'delivered' : 'pending';
             const paymentMethod = String(order.paymentMethod || '').trim();
             const normalizedPaymentMethod = paymentMethod.toLocaleLowerCase();
+            const cashCollection = normalizedPaymentMethod === 'cod'
+                ? money(0)
+                : order.cashCollection == null || order.cashCollection === ''
+                    ? ''
+                    : money(order.cashCollection);
             const paymentReceived = String(order.amountReceived ?? '').trim();
             const paymentIsSettled = Boolean(order.payDate) || /^yes$/i.test(paymentReceived) || amount(paymentReceived) > 0;
-            const statementPaidDate = order.royalStatementPaidDate;
             const royalVocNo = String(order.royalVocNo || '').trim() || '-';
             const totalWeight = amount(order.totalWeightKg);
-            const shipmentWeight = Number(order.royalShipmentWeight);
-            const formatMoneyOrDash = (value) => value == null || value === '' ? '-' : money(value);
             const visibleItems = (Array.isArray(order.items) ? order.items : [])
                 .filter((item) => Number(item.quantity) > 0);
             const itemTotal = visibleItems.reduce((sum, item) => sum + amount(item.amount), 0);
@@ -170,31 +172,16 @@
                     ['Account', paymentIsSettled ? (order.kpayAccount || '-') : '-'],
                     ['Pay Date', order.payDate ? date(order.payDate) : 'မရှင်းရသေး']
                 ] : []),
-                ...(normalizedPaymentMethod === 'cod' ? [
-                    ['Royal Statement COD Charge', statementPaidDate ? formatMoneyOrDash(order.royalStatementCODCharge) : '-'],
-                    ['Royal Statement Paid Charge', statementPaidDate ? formatMoneyOrDash(order.royalStatementPaidCharge) : '-'],
-                    ['Royal Statement Paid Date', statementPaidDate ? date(statementPaidDate) : 'မရှင်းရသေး']
-                ] : []),
                 ...(normalizedPaymentMethod === 'cash' ? [
                     ['Paid Date', order.payDate ? date(order.payDate) : 'မရှင်းရသေး']
                 ] : []),
-                ['ငွေကောက်', order.cashCollection == null || order.cashCollection === ''
-                    ? ''
-                    : money(order.cashCollection)]
+                ['ငွေကောက်', cashCollection]
             ].filter(([, value]) => value !== '');
             const deliveryDetails = [
                 ['Delivery', deliveryService],
                 ...(deliveryService === 'Royal' ? [['Royal VOC No', royalVocNo]] : []),
                 ...(deliveryService === 'Car' && carInfo ? [['ကားဂိတ် / ကားအမည်', carInfo]] : []),
                 ...(totalWeight > 0 ? [['Weight', `${totalWeight.toFixed(1)} kg`]] : []),
-                ...(deliveryService === 'Royal' ? [
-                    ['Royal Shipment Weight', order.royalShipmentWeight == null || order.royalShipmentWeight === '' ||
-                        !Number.isFinite(shipmentWeight)
-                        ? '-'
-                        : `${shipmentWeight.toFixed(1)} kg`],
-                    ['Royal Shipment Service Charge', order.royalShipmentServiceCharge == null ||
-                        order.royalShipmentServiceCharge === '' ? '' : money(order.royalShipmentServiceCharge)]
-                ] : []),
                 ['ပို့ခ', money(deliveryFee)]
             ].filter(([, value]) => value);
             const customerAddress = String(order.address || '').trim() || '—';

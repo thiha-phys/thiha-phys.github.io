@@ -607,11 +607,6 @@ export default async function handler(req, res) {
           paymentMethod:order.payment_method,subtotal:order.subtotal,deliveryFee:order.delivery_fee,total:order.total,
           totalWeightKg:order.total_weight_kg,amountReceived,receivedForSummary,cashCollection:complete?order.cash_collection:0,
           payDate,kpayAccount,royalVocNo,facebookAccountName,
-          royalShipmentWeight:adminData['Royal Shipment Weight']||'',
-          royalShipmentServiceCharge:adminData['Royal Shipment Service Charge']??'',
-          royalStatementCODCharge:adminData['Royal Statement COD Charge']??'',
-          royalStatementPaidCharge:adminData['Royal Statement Paid Charge']??'',
-          royalStatementPaidDate:adminData['Royal Statement Paid Date']||'',
           status:deliveryStatus,complete,createdAt:orderedDate,deliveredDate,confirmDate,items
         };
       }));
