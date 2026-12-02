@@ -2,7 +2,7 @@ import { neon } from '@neondatabase/serverless';
 import { randomBytes, scrypt as scryptCallback, timingSafeEqual, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import { normalizeCarInfo, royalShipmentCharges } from '../lib/order-delivery.js';
-import { receivedAmountForSummary, receivedAmountToStore } from '../lib/order-payment.js';
+import { customerCashCollection, receivedAmountForSummary, receivedAmountToStore } from '../lib/order-payment.js';
 
 const scrypt = promisify(scryptCallback);
 const MAX_DISCUSSION_MESSAGE_LENGTH = 4000;
@@ -605,7 +605,8 @@ export default async function handler(req, res) {
           address:adminData.Address||`${order.city_label}, ${order.address}`,
           deliveryService:order.delivery_service,carInfo,carDetails:carInfo,car_details:carInfo,'car inform':carInfo,
           paymentMethod:order.payment_method,subtotal:order.subtotal,deliveryFee:order.delivery_fee,total:order.total,
-          totalWeightKg:order.total_weight_kg,amountReceived,receivedForSummary,cashCollection:complete?order.cash_collection:0,
+          totalWeightKg:order.total_weight_kg,amountReceived,receivedForSummary,
+          cashCollection:customerCashCollection(order.payment_method,order.cash_collection),
           payDate,kpayAccount,royalVocNo,facebookAccountName,
           status:deliveryStatus,complete,createdAt:orderedDate,deliveredDate,confirmDate,items
         };

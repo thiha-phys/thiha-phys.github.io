@@ -4,6 +4,12 @@ export function receivedAmountToStore(paymentMethod, receivedAmount, deliveryFee
     : receivedAmount - deliveryFee;
 }
 
+export function customerCashCollection(paymentMethod, cashCollection) {
+  if (String(paymentMethod).trim().toLocaleLowerCase() !== 'cod') return 0;
+  const amount = Number(String(cashCollection ?? '0').replaceAll(',', ''));
+  return Number.isFinite(amount) ? amount : 0;
+}
+
 export function receivedAmountForSummary({
   paymentMethod,
   storedReceived,

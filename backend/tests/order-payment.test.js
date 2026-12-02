@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { receivedAmountForSummary, receivedAmountToStore } from '../lib/order-payment.js';
+import { customerCashCollection, receivedAmountForSummary, receivedAmountToStore } from '../lib/order-payment.js';
 
 test('KBZ Pay received amount is stored after deducting delivery fee', () => {
   assert.equal(receivedAmountToStore('KBZ Pay', 10500, 500), 10000);
@@ -35,4 +35,9 @@ test('legacy KBZ Pay summary reconstructs gross amount from stored net amount', 
     storedReceived: 1000,
     deliveryFee: 500
   }), 1500);
+});
+
+test('Customer COD history shows the cash collection while non-COD shows zero', () => {
+  assert.equal(customerCashCollection('COD', 12500), 12500);
+  assert.equal(customerCashCollection('KBZ Pay', 12500), 0);
 });

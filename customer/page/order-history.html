@@ -148,11 +148,7 @@
                 : ['delivered', 'on_the_way'].includes(order.status) ? 'delivered' : 'pending';
             const paymentMethod = String(order.paymentMethod || '').trim();
             const normalizedPaymentMethod = paymentMethod.toLocaleLowerCase();
-            const cashCollection = normalizedPaymentMethod === 'cod'
-                ? money(0)
-                : order.cashCollection == null || order.cashCollection === ''
-                    ? ''
-                    : money(order.cashCollection);
+            const cashCollection = money(order.cashCollection);
             const paymentReceived = String(order.amountReceived ?? '').trim();
             const paymentIsSettled = Boolean(order.payDate) || /^yes$/i.test(paymentReceived) || amount(paymentReceived) > 0;
             const royalVocNo = String(order.royalVocNo || '').trim() || '-';
