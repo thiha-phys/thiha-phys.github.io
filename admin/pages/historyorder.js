@@ -131,6 +131,8 @@ function renderOrderDetails(order) {
     const deliveryFee = orderDeliveryFee(order);
     const totalWeight = Number(order['Total KG'] || 0);
     const royalShipmentWeight = order['Royal Shipment Weight'];
+    const royalVocNo = String(order['Royal VOC No'] || '').trim() ||
+        String(order['Royal Voucher'] || '').trim() || '-';
     const deliveredDate = order['Delivered Date'] || order['Deliver Date'];
     const completedDate = order['Confirm Date'] || order['Completed Date'];
     const paymentMethod = String(order['Payment Method'] || '').trim();
@@ -140,14 +142,21 @@ function renderOrderDetails(order) {
     const paymentIsSettled = Boolean(payDate) || /^yes$/i.test(paymentReceived) || orderAmount(paymentReceived) > 0;
     const statementPaidDate = order['Royal Statement Paid Date'];
     const formatMoneyOrDash = (value) => value == null || value === '' ? '-' : formatKyats(value);
-    const itemDetails = orderItems.map(([quantityField, amountField, bookName]) => {
+    const itemRows = orderItems.map(([quantityField, amountField, bookName]) => {
         const quantity = Number(order[quantityField] || 0);
         if (quantity <= 0) return '';
         return renderDetailLine(
             `${bookName} × ${quantity}`,
             formatKyats(order[amountField])
         );
-    }).filter(Boolean).join('');
+    }).filter(Boolean);
+    const itemTotal = orderItems.reduce((total, [quantityField, amountField]) =>
+        Number(order[quantityField] || 0) > 0
+            ? total + orderAmount(order[amountField])
+            : total, 0);
+    const itemDetails = itemRows.length
+        ? `${itemRows.join('')}${renderDetailLine('ပေါင်း', formatKyats(itemTotal))}`
+        : '';
 
     const extraDetails = [
         ['Facebook Account Name', order['Facebook Account Name']]
@@ -173,7 +182,7 @@ function renderOrderDetails(order) {
     const deliveryDetails = [
         ['Delivery', deliveryService],
         ...(deliveryService === 'Royal' ? [[
-            'Royal VOC No', order['Royal VOC No'] || order['Royal Voucher']
+            'Royal VOC No', royalVocNo
         ]] : []),
         ...(deliveryService === 'Car' && carInfo ? [['ကားဂိတ် / ကားအမည်', carInfo]] : []),
         ...(Number.isFinite(totalWeight) && totalWeight > 0
