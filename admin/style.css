@@ -693,6 +693,7 @@ body.feedback-chat-open .feedback-reply-composer textarea { resize: none; }
 .order-details-section h4 { margin: 0 0 8px; color: #2d5fae; font-size: 12px; }
 .order-detail-list { display: grid; }
 .order-detail-line { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #e5ebf4; font-size: 11px; }
+.order-detail-line--total { border-bottom: 0; }
 .order-detail-line span { flex: 0 0 auto; color: var(--muted); }
 .order-detail-line strong { text-align: right; overflow-wrap: anywhere; }
 .badge { display: inline-flex; align-items: center; white-space: nowrap; border-radius: 20px; padding: 4px 9px; background: #edf2fa; color: #63718a; font-size: 11px; }

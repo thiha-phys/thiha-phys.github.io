@@ -101,8 +101,8 @@ function formatHistoryCacheTime(updatedAt) {
     return `Loaded · ${parts.day} ${parts.month} ${parts.year} ${parts.hour}:${parts.minute}:${parts.second}`;
 }
 
-function renderDetailLine(label, value) {
-    return `<div class="order-detail-line"><span>${escapeText(label)}</span><strong>${escapeText(value || '—')}</strong></div>`;
+function renderDetailLine(label, value, className = '') {
+    return `<div class="order-detail-line${className ? ` ${className}` : ''}"><span>${escapeText(label)}</span><strong>${escapeText(value || '—')}</strong></div>`;
 }
 
 function renderPhoneLink(phone) {
@@ -155,7 +155,7 @@ function renderOrderDetails(order) {
             ? total + orderAmount(order[amountField])
             : total, 0);
     const itemDetails = itemRows.length
-        ? `${itemRows.join('')}${renderDetailLine('ပေါင်း', formatKyats(itemTotal))}`
+        ? `${itemRows.join('')}${renderDetailLine('ပေါင်း', formatKyats(itemTotal), 'order-detail-line--total')}`
         : '';
 
     const extraDetails = [
