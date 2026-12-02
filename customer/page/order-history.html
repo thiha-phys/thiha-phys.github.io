@@ -26,6 +26,8 @@
         .order-card-divider{height:1px;background:linear-gradient(90deg,#a9c7fb,#e2eaf8)}
         .order-card-info{color:#596780;font-size:12px}
         .order-customer{overflow-wrap:anywhere}
+        .order-phone-link{color:#2f6ed8;font-weight:700;text-decoration:underline;text-decoration-color:rgba(47,110,216,.35);text-underline-offset:2px}
+        .order-phone-link:hover,.order-phone-link:focus-visible{color:#174da9;text-decoration-color:currentColor}
         .badge{display:inline-flex;align-items:center;white-space:nowrap;border-radius:20px;padding:4px 9px;background:#edf2fa;color:#63718a;font-size:11px}
         .badge.good{background:#e5f7ef;color:#18825e}
         .badge.warning{background:#fff3df;color:#b06b14}
@@ -36,9 +38,9 @@
         .order-card-expand i{transition:transform .18s ease}
         .order-card[open] .order-card-expand i{transform:rotate(180deg)}
         .order-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:16px 18px 18px;border-top:1px solid #e6edf8;background:linear-gradient(145deg,#f9fbff,#f2f6fd)}
-        .order-details-section{border-top:1px solid #edf0f5;padding-top:12px}
         .order-details-section h4{margin:0 0 8px;color:#2d5fae;font-size:12px}
         .order-detail-line{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #e5ebf4;font-size:11px}
+        .order-detail-line--total{border-bottom:0}
         .order-detail-line span{flex:0 0 auto;color:#68748a}.order-detail-line strong{text-align:right;overflow-wrap:anywhere}
         .confirm-order-button{min-height:40px;margin:12px 18px 18px;padding:0 16px;border:0;border-radius:10px;background:#d72c2c;color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
         .confirm-order-button:disabled{opacity:.55;cursor:wait}
@@ -69,89 +71,200 @@
     </nav>
     <script src="api-config.js"></script>
     <script>
-        const host=document.getElementById('orders');
-        const money=(amount)=>`${Number(amount||0).toLocaleString('my-MM')} ကျပ်`;
-        const date=(value)=>{
-            const text=String(value||'').trim();
-            const isoDate=/^(\d{4})-(\d{2})-(\d{2})/.exec(text);
-            if(isoDate)return `${isoDate[3]}/${isoDate[2]}/${isoDate[1]} ${text.length>10?text.slice(11,16):''}`.trim();
-            const parsed=new Date(text);
-            return Number.isNaN(parsed.getTime())?text||'—':new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'}).format(parsed);
+        const host = document.getElementById('orders');
+        const amount = (value) => {
+            const parsed = Number(String(value ?? '0').replaceAll(',', ''));
+            return Number.isFinite(parsed) ? parsed : 0;
         };
-        const escape=(value)=>String(value??'').replace(/[&<>"']/g,(character)=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[character]));
-        function detailLine(label,value){
-            return `<div class="order-detail-line"><span>${escape(label)}</span><strong>${escape(value||'—')}</strong></div>`;
+        const money = (value) => `${amount(value).toLocaleString('my-MM')} ကျပ်`;
+        const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[character]));
+
+        function parseHistoryDate(value) {
+            const text = String(value || '').trim();
+            if (!text) return null;
+            const displayDate = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?:[ T](\d{1,2}:\d{2}(?::\d{2})?)\s*(AM|PM)?)?$/i.exec(text);
+            if (displayDate) {
+                let time = displayDate[4] || '00:00';
+                if (displayDate[5]) {
+                    const [hourText, minuteText] = time.split(':');
+                    let hour = Number(hourText);
+                    if (displayDate[5].toUpperCase() === 'PM' && hour < 12) hour += 12;
+                    if (displayDate[5].toUpperCase() === 'AM' && hour === 12) hour = 0;
+                    time = `${String(hour).padStart(2, '0')}:${minuteText}`;
+                }
+                return new Date(`${displayDate[3]}-${displayDate[2].padStart(2, '0')}-${displayDate[1].padStart(2, '0')}T${time}+06:30`);
+            }
+            if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return new Date(`${text}T00:00:00+06:30`);
+            const localIso = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)(?:\s*(Z|[+-]\d{2}:?\d{2}))?$/i.exec(text);
+            if (localIso) return new Date(`${localIso[1]}T${localIso[2]}${localIso[3] || '+06:30'}`);
+            const parsed = new Date(text);
+            return Number.isNaN(parsed.getTime()) ? null : parsed;
         }
-        function render(order){
-            const card=document.createElement('details');
-            card.className='order-card';
-            const carInfo=[order.carInfo,order.carDetails,order.car_details,order['car inform'],order.adminData?.['car inform'],order.admin_data?.['car inform']]
-                .map(value=>String(value??'').trim()).find(Boolean)||'';
-            const deliveryFee=Number(order.deliveryFee||0);
-            const bookTotal=Number(order.subtotal??order.total??0);
-            const totalWithDelivery=bookTotal+deliveryFee;
-            const receivedWithDelivery=Number(order.amountReceived||0)+deliveryFee;
-            const deliveryStatus=order.complete||['complete','received'].includes(order.status)
-                ?'complete':['delivered','on_the_way'].includes(order.status)?'delivered':'pending';
-            const deliveredDateLabel=order.deliveredDate?date(order.deliveredDate):deliveryStatus!=='pending'?'—':'မပို့ရသေး';
-            const paymentComplete=receivedWithDelivery>=totalWithDelivery;
-            const itemDetails=(order.items||[]).map(item =>
-                detailLine(`${item.name} × ${item.quantity}`,money(item.amount))
-            ).join('');
-            card.innerHTML=`
+
+        function date(value, includeTime = false) {
+            const parsed = parseHistoryDate(value);
+            if (!parsed) return String(value || '—');
+            const formattedDate = new Intl.DateTimeFormat('en-GB', {
+                day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Yangon'
+            }).format(parsed);
+            if (!includeTime || !/(?:T|\s)\d{1,2}:\d{2}/.test(String(value || ''))) return formattedDate;
+            const formattedTime = new Intl.DateTimeFormat('en-US', {
+                hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Yangon'
+            }).format(parsed);
+            return `${formattedDate} (${formattedTime})`;
+        }
+
+        function detailLine(label, value, className = '') {
+            return `<div class="order-detail-line${className ? ` ${className}` : ''}"><span>${escape(label)}</span><strong>${escape(value || '—')}</strong></div>`;
+        }
+
+        function phoneLink(value) {
+            const text = String(value || '').trim();
+            if (!text) return '—';
+            const dialNumber = text
+                .replace(/[၀-၉]/g, (digit) => String(digit.charCodeAt(0) - '၀'.charCodeAt(0)))
+                .replace(/[^\d+]/g, '')
+                .replace(/(?!^)\+/g, '');
+            return dialNumber
+                ? `<a class="order-phone-link" href="tel:${escape(dialNumber)}">${escape(text)}</a>`
+                : escape(text);
+        }
+
+        function render(order) {
+            const card = document.createElement('details');
+            card.className = 'order-card';
+            const carInfo = String(order.carInfo || '').trim();
+            const deliveryService = String(order.deliveryService || '').trim();
+            const deliveryFee = amount(order.deliveryFee);
+            const bookTotal = amount(order.subtotal ?? order.total);
+            const totalWithDelivery = bookTotal + deliveryFee;
+            const receivedWithDelivery = amount(order.amountReceived) + deliveryFee;
+            const deliveryStatus = order.complete || ['complete', 'received'].includes(order.status)
+                ? 'complete'
+                : ['delivered', 'on_the_way'].includes(order.status) ? 'delivered' : 'pending';
+            const paymentMethod = String(order.paymentMethod || '').trim();
+            const normalizedPaymentMethod = paymentMethod.toLocaleLowerCase();
+            const paymentReceived = String(order.amountReceived ?? '').trim();
+            const paymentIsSettled = Boolean(order.payDate) || /^yes$/i.test(paymentReceived) || amount(paymentReceived) > 0;
+            const statementPaidDate = order.royalStatementPaidDate;
+            const royalVocNo = String(order.royalVocNo || '').trim() || '-';
+            const totalWeight = amount(order.totalWeightKg);
+            const shipmentWeight = Number(order.royalShipmentWeight);
+            const formatMoneyOrDash = (value) => value == null || value === '' ? '-' : money(value);
+            const visibleItems = (Array.isArray(order.items) ? order.items : [])
+                .filter((item) => Number(item.quantity) > 0);
+            const itemTotal = visibleItems.reduce((sum, item) => sum + amount(item.amount), 0);
+            const itemDetails = visibleItems.length
+                ? `${visibleItems.map((item) => detailLine(
+                    `${item.name} × ${item.quantity}`,
+                    money(item.amount)
+                )).join('')}${detailLine('ပေါင်း', money(itemTotal), 'order-detail-line--total')}`
+                : detailLine('စာအုပ်စာရင်း', 'မရှိပါ');
+            const paymentDetails = [
+                ['ငွေပေးချေမှု', paymentMethod],
+                ...(normalizedPaymentMethod === 'kbz pay' || normalizedPaymentMethod === 'kpay' ? [
+                    ['Account', paymentIsSettled ? (order.kpayAccount || '-') : '-'],
+                    ['Pay Date', order.payDate ? date(order.payDate) : 'မရှင်းရသေး']
+                ] : []),
+                ...(normalizedPaymentMethod === 'cod' ? [
+                    ['Royal Statement COD Charge', statementPaidDate ? formatMoneyOrDash(order.royalStatementCODCharge) : '-'],
+                    ['Royal Statement Paid Charge', statementPaidDate ? formatMoneyOrDash(order.royalStatementPaidCharge) : '-'],
+                    ['Royal Statement Paid Date', statementPaidDate ? date(statementPaidDate) : 'မရှင်းရသေး']
+                ] : []),
+                ...(normalizedPaymentMethod === 'cash' ? [
+                    ['Paid Date', order.payDate ? date(order.payDate) : 'မရှင်းရသေး']
+                ] : []),
+                ['ငွေကောက်', order.cashCollection == null || order.cashCollection === ''
+                    ? ''
+                    : money(order.cashCollection)]
+            ].filter(([, value]) => value !== '');
+            const deliveryDetails = [
+                ['Delivery', deliveryService],
+                ...(deliveryService === 'Royal' ? [['Royal VOC No', royalVocNo]] : []),
+                ...(deliveryService === 'Car' && carInfo ? [['ကားဂိတ် / ကားအမည်', carInfo]] : []),
+                ...(totalWeight > 0 ? [['Weight', `${totalWeight.toFixed(1)} kg`]] : []),
+                ...(deliveryService === 'Royal' ? [
+                    ['Royal Shipment Weight', order.royalShipmentWeight == null || order.royalShipmentWeight === '' ||
+                        !Number.isFinite(shipmentWeight)
+                        ? '-'
+                        : `${shipmentWeight.toFixed(1)} kg`],
+                    ['Royal Shipment Service Charge', order.royalShipmentServiceCharge == null ||
+                        order.royalShipmentServiceCharge === '' ? '' : money(order.royalShipmentServiceCharge)]
+                ] : []),
+                ['ပို့ခ', money(deliveryFee)]
+            ].filter(([, value]) => value);
+            const customerAddress = [order.city, order.address].filter(Boolean).join(', ') || '—';
+            const summaryPaymentMethod = ['kbz pay', 'kpay'].includes(normalizedPaymentMethod)
+                ? 'KPay'
+                : paymentMethod || '—';
+
+            card.innerHTML = `
                 <summary class="order-card-summary">
                     <span class="order-card-heading">
-                        <strong>${escape(order.voucherNo||'အော်ဒါ')}</strong>
-                            <span class="order-card-statuses">
-                                <span class="badge ${deliveryStatus==='pending'?'warning':'good'}">${deliveryStatus}</span>
-                                <span class="badge ${paymentComplete?'good':'warning'}">${paymentComplete?'ငွေရှင်းပြီး':'ငွေမရှင်းရသေး'}</span>
-                                <span class="badge payment-method">${/^k(pay|bz)/i.test(order.paymentMethod||'')?'KPay':escape(order.paymentMethod||'—')}</span>
+                        <strong>${escape(order.voucherNo || 'အော်ဒါ')}</strong>
+                        <span class="order-card-statuses">
+                            <span class="badge ${deliveryStatus === 'pending' ? 'warning' : 'good'}">${escape(deliveryStatus)}</span>
+                            <span class="badge ${receivedWithDelivery >= totalWithDelivery ? 'good' : 'warning'}">${receivedWithDelivery >= totalWithDelivery ? 'ငွေရှင်းပြီး' : 'ငွေမရှင်းရသေး'}</span>
+                            ${summaryPaymentMethod ? `<span class="badge payment-method">${escape(summaryPaymentMethod)}</span>` : ''}
                         </span>
                     </span>
                     <span class="order-card-divider"></span>
-                    <span class="order-card-info">${escape(date(order.createdAt))}</span>
-                    <span class="order-card-info order-customer">${escape(order.name||'')} · ${escape(order.phone||'')} · ${escape(order.address||order.city||'')}</span>
+                    <span class="order-card-info">${escape(date(order.createdAt, true))}</span>
+                    <span class="order-card-info order-customer">${escape(order.name || '—')} · ${phoneLink(order.phone)} · ${escape(customerAddress)}</span>
                     <span class="order-card-totals">
                         <span>စုစုပေါင်း <strong>${money(totalWithDelivery)}</strong></span>
-                        <span>ပေးချေပြီး <strong>${money(receivedWithDelivery)}</strong></span>
+                        <span>လက်ခံရရှိ <strong>${money(receivedWithDelivery)}</strong></span>
                     </span>
-                    <span class="order-card-expand">အသေးစိတ်ကြည့်ရန် <i class="fa-solid fa-chevron-down"></i></span>
+                    <span class="order-card-expand"><span>အသေးစိတ်ကြည့်ရန်</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
                 </summary>
                 <div class="order-details">
                     <section class="order-details-section">
-                        <h4>စာအုပ်အသေးစိတ်</h4>${itemDetails||detailLine('စာအုပ်စာရင်း','မရှိပါ')}
+                        <h4>စာအုပ်အသေးစိတ်</h4>
+                        <div class="order-detail-list">${itemDetails}</div>
                     </section>
                     <section class="order-details-section">
                         <h4>မှာယူမှုအသေးစိတ်</h4>
-                        ${detailLine('မှာယူသူ',order.name)}
-                        ${detailLine('ဖုန်းနံပါတ်',order.phone)}
-                        ${detailLine('လိပ်စာ',`${order.city||''}${order.address?', '+order.address:''}`)}
-                        ${detailLine('Ordered Date',date(order.createdAt))}
-                        ${detailLine('Delivered Date',deliveredDateLabel)}
-                        ${detailLine('Confirm Date',order.confirmDate?date(order.confirmDate):'')}
-                        ${detailLine('ငွေပေးချေမှု',order.paymentMethod)}
-                        ${detailLine('ပို့ဆောင်ရေး',order.deliveryService)}
-                        ${order.deliveryService==='Car'?detailLine('ကားဂိတ် / ကားအမည်',carInfo):''}
-                        ${detailLine('ပို့ခ',money(deliveryFee))}
-                        ${detailLine('စုစုပေါင်း',money(totalWithDelivery))}
+                        <div class="order-detail-list">
+                            ${detailLine('Ordered Date', date(order.createdAt, true))}
+                            ${detailLine('Delivered Date', order.deliveredDate ? date(order.deliveredDate) : 'မပို့ရသေး')}
+                            ${detailLine('Completed Date', order.confirmDate ? date(order.confirmDate) : 'မရောက်သေး')}
+                            ${order.facebookAccountName ? detailLine('Facebook Account Name', order.facebookAccountName) : ''}
+                        </div>
+                    </section>
+                    <section class="order-details-section">
+                        <h4>ပေးချေမှု</h4>
+                        <div class="order-detail-list">
+                            ${paymentDetails.map(([label, value]) => detailLine(label, value)).join('')}
+                        </div>
+                    </section>
+                    <section class="order-details-section">
+                        <h4>ပို့ဆောင်မှု</h4>
+                        <div class="order-detail-list">
+                            ${deliveryDetails.map(([label, value]) => detailLine(label, value)).join('')}
+                        </div>
                     </section>
                 </div>`;
-            if(deliveryStatus==='delivered'){
-                const button=document.createElement('button');
-                button.type='button';
-                button.className='confirm-order-button';
-                button.textContent='လက်ခံရရှိပြီလို့ အတည်ပြုမည်';
-                button.addEventListener('click',async()=>{
-                    button.disabled=true;
-                    try{
-                        const result=await physicsApiFetch('orders/confirm',{method:'PATCH',body:JSON.stringify({voucherNo:order.voucherNo})});
-                        order.status='complete';
-                        order.complete=true;
-                        order.confirmDate=result.confirmDate||order.confirmDate;
+            if (deliveryStatus === 'delivered') {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'confirm-order-button';
+                button.textContent = 'လက်ခံရရှိပြီလို့ အတည်ပြုမည်';
+                button.addEventListener('click', async () => {
+                    button.disabled = true;
+                    try {
+                        const result = await physicsApiFetch('orders/confirm', {
+                            method: 'PATCH',
+                            body: JSON.stringify({ voucherNo: order.voucherNo })
+                        });
+                        order.status = 'complete';
+                        order.complete = true;
+                        order.confirmDate = result.confirmDate || order.confirmDate;
                         card.replaceWith(render(order));
-                    }catch(error){
-                        button.disabled=false;
-                        alert(error.message||'လက်ခံအတည်ပြု၍မရပါ။');
+                    } catch (error) {
+                        button.disabled = false;
+                        alert(error.message || 'လက်ခံအတည်ပြု၍မရပါ။');
                     }
                 });
                 card.append(button);
