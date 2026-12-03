@@ -142,28 +142,50 @@
 }
 
 .g12-calculation-card .solution-step {
-  position: relative;
-  min-height: 48px;
-  margin: 0;
-  padding: 13px 0 14px 40px;
-  border-top: 1px solid #e7edf6;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 10px;
+  margin: 0 0 18px;
+  padding: 4px 0 20px;
+  border-bottom: 1px solid #edf1f6;
   color: #34445e;
   line-height: 1.85;
 }
 
 .g12-calculation-card .step-number {
-  position: absolute;
-  top: 14px;
-  left: 0;
   display: grid;
-  width: 25px;
-  height: 25px;
+  width: 30px;
+  height: 30px;
   place-items: center;
-  border-radius: 9px;
+  border-radius: 50%;
   background: #3473cf;
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
+}
+
+.g12-calculation-card .solution-step h4 {
+  align-self: center;
+  margin: 0;
+  color: #214b82;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.g12-calculation-card .equation-lines {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 18px 0 0;
+  text-align: center;
+}
+
+.g12-calculation-card .equation {
+  max-width: 100%;
+  font-size: 17px;
+  line-height: 2;
+  overflow-x: auto;
 }
 
 .g12-calculation-card .source-line > p {
@@ -201,6 +223,6 @@
   }
 
   .g12-calculation-card .solution-step {
-    padding-left: 36px;
+    grid-template-columns: 30px minmax(0, 1fr);
   }
 }

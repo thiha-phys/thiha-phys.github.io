@@ -324,8 +324,35 @@ def build_cards(files: list[Path]):
             if find: details.append('<div class="find-values">'+''.join(f'<p>{line}</p>' for line in find)+'</div>')
             details.append('</section>')
         if steps:
-            details.append('<h4 class="solution-heading">တွက်နည်းအဆင့်များ</h4><div class="solution-steps">')
-            for i,line in enumerate(steps,1): details.append(f'<div class="solution-step"><span class="step-number">{i}</span><div class="source-line">{line}</div></div>')
+            details.append('<h4 class="solution-heading">အဆင့်လိုက် ဖြေရှင်းချက်</h4><div class="solution-steps">')
+            blocks=[]; block_label=None; block_lines=[]
+            for text,line in steps:
+                marker=re.match(r'^\s*\((i{1,3}|iv|v|vi{0,3}|ix|x)\)\s*(.*)$',text,re.I)
+                if marker:
+                    if block_lines: blocks.append((block_label,block_lines))
+                    block_label=marker.group(1).lower(); block_lines=[]
+                    remainder=marker.group(2).strip()
+                    if remainder:
+                        offset=len(text)-len(text.lstrip())+len(marker.group(0))-len(marker.group(2))
+                        block_lines.append((remainder,paragraph_html_from_visible_offset(line,offset)))
+                    continue
+                block_lines.append((text,line))
+            if block_lines: blocks.append((block_label,block_lines))
+            if not blocks: blocks=[(None,steps)]
+            for label,lines in blocks:
+                badge=label or '•'
+                heading=f'မေးခွန်း ({label}) အတွက် ဖြေရှင်းချက်' if label else 'တွက်ချက်မှု'
+                details.append(f'<article class="solution-step"><span class="step-number">{html.escape(badge)}</span><h4>{heading}</h4><div class="equation-lines">')
+                grouped=[]; j=0
+                while j<len(lines):
+                    if j+2<len(lines) and lines[j+1][0].strip()=='=':
+                        grouped.append(lines[j][1]+' = '+lines[j+2][1]); j+=3
+                    elif lines[j][0].strip()=='=' and j+1<len(lines):
+                        grouped.append('= '+lines[j+1][1]); j+=2
+                    else:
+                        grouped.append(lines[j][1]); j+=1
+                for line in grouped: details.append(f'<div class="equation">{line}</div>')
+                details.append('</div></article>')
             details.append('</div>')
             if '<strong>' in steps[-1] or 'mathvariant="bold"' in steps[-1]:
                 details.append(f'<section class="result-card"><h4>အဖြေ</h4><div>{steps[-1]}</div></section>')

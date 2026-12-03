@@ -142,7 +142,7 @@ const g12CalculationInserts = [];
 for (let index = 0; index < g12CalculationValues.length; index += 25) {
   g12CalculationInserts.push(`INSERT INTO educational_content (grade,category,title,chapter,content,sort_order,active) VALUES\n${g12CalculationValues.slice(index,index+25).join(',\n')};`);
 }
-const migrationPath = path.join(root, 'backend/migrations/019_rebuild_g12_calculations_from_docx.sql');
+const migrationPath = path.join(root, 'backend/migrations/020_rebuild_g12_calculations_solution_layout.sql');
 fs.writeFileSync(migrationPath, `-- Replaces only Grade 12 calculation content, sourced from the supplied DOCX files.\n-- Run after migration 018. The transaction restores the old rows if any insert fails.\nBEGIN;\nDELETE FROM educational_content WHERE grade=12 AND category='calculations';\n${g12CalculationInserts.join('\n')}\nCOMMIT;\n\nSELECT chapter, COUNT(*) AS calculation_count\nFROM educational_content\nWHERE grade=12 AND category='calculations' AND active=true\nGROUP BY chapter ORDER BY chapter::integer;\n`);
 console.log(`Wrote ${g12CalculationRows.length} Grade 12 calculation replacement rows to ${path.relative(root, migrationPath)}.`);
 console.log(`Total: ${rows.length} rows (${setFiles.length} old-question paper files found).`);
