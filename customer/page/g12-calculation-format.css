@@ -1,0 +1,206 @@
+.problem-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 16px 88px;
+}
+
+.problem-card.g12-calculation-card {
+  margin: 0;
+  padding: clamp(16px, 4vw, 24px);
+  border: 1px solid #e5ebf4;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(31, 53, 86, .055);
+  color: #253750;
+  font-family: 'Pyidaungsu', Arial, sans-serif;
+}
+
+.g12-calculation-card .problem-number {
+  margin: 0 0 14px;
+}
+
+.g12-calculation-card .problem-number span {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #edf4ff;
+  color: #285b9c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.g12-calculation-card .problem-question {
+  margin: 0;
+  color: #34445e;
+  font-size: 15px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.g12-calculation-card .problem-question > p {
+  margin: 0 0 12px;
+}
+
+.g12-calculation-card .numbered-question {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 5px;
+  margin: 10px 0 0;
+  color: #243c5d;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.g12-calculation-card .question-index {
+  color: #285b9c;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.g12-calculation-card .problem-content {
+  margin-top: 18px;
+  color: #1e293b;
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.g12-calculation-card .problem-content > details > summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 4px 0;
+  border-top: 1px dashed #dce5ef;
+  background: transparent;
+  color: #16835f;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  list-style: none;
+}
+
+.g12-calculation-card .problem-content > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.g12-calculation-card .problem-content > details > summary::before {
+  color: #16835f;
+  content: '▶';
+  font-size: 12px;
+  transition: transform .18s ease;
+}
+
+.g12-calculation-card .problem-content > details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.g12-calculation-card .answer-content {
+  padding-top: 12px;
+}
+
+.g12-calculation-card .given-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: #f0f6ff;
+}
+
+.g12-calculation-card .given-list h4,
+.g12-calculation-card .solution-heading {
+  margin: 0;
+  color: #1f477f;
+  font-size: 15px;
+}
+
+.g12-calculation-card .given-values,
+.g12-calculation-card .find-values {
+  display: grid;
+  gap: 7px;
+  color: #38516f;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.g12-calculation-card .given-values p,
+.g12-calculation-card .find-values p {
+  margin: 0;
+}
+
+.g12-calculation-card .find-values {
+  color: #285b9c;
+  font-weight: 700;
+}
+
+.g12-calculation-card .solution-heading {
+  margin: 22px 0 6px;
+}
+
+.g12-calculation-card .solution-step {
+  position: relative;
+  min-height: 48px;
+  margin: 0;
+  padding: 13px 0 14px 40px;
+  border-top: 1px solid #e7edf6;
+  color: #34445e;
+  line-height: 1.85;
+}
+
+.g12-calculation-card .step-number {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 9px;
+  background: #3473cf;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.g12-calculation-card .source-line > p {
+  margin: 0;
+}
+
+.g12-calculation-card .result-card {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid #b9e6d2;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f0fbf6, #f7fcfa);
+  color: #08704d;
+  line-height: 1.8;
+}
+
+.g12-calculation-card .result-card h4 {
+  margin: 0 0 7px;
+  color: #137653;
+  font-size: 14px;
+}
+
+.g12-calculation-card math {
+  font-size: 1.05em;
+}
+
+@media (max-width: 600px) {
+  .problem-list-container {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .problem-card.g12-calculation-card {
+    padding: 16px;
+  }
+
+  .g12-calculation-card .solution-step {
+    padding-left: 36px;
+  }
+}

@@ -26,6 +26,9 @@
   const loadScript = (src) => new Promise((resolve, reject) => {
     const script = document.createElement('script'); script.src = src; script.onload = resolve; script.onerror = reject; document.body.append(script);
   });
+  const loadStyle = (href) => new Promise((resolve, reject) => {
+    const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = href; link.onload = resolve; link.onerror = reject; document.head.append(link);
+  });
   const typesetMath = async (element) => {
     const deadline = Date.now() + 10000;
     while (typeof window.MathJax?.typesetPromise !== 'function' && Date.now() < deadline) {
@@ -120,6 +123,9 @@
   };
   const run = async () => {
     if (!category) return;
+    if (category === 'calculations' && grade === 'G12' && chapter) {
+      await loadStyle('/page/g12-calculation-format.css');
+    }
     if (category === 'old_questions' && /^G12oqSet\.html$/i.test(path)) {
       const paperRecords = await getRecords('old_questions', '', { chapterPrefix:'Set ' });
       const nav=document.getElementById('oq-paper-nav');

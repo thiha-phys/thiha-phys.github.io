@@ -69,11 +69,19 @@ for (const [file, globalName, grade, category] of [
   } else addChapterData(grade, category, data);
 }
 
-// Calculation chapters are imported as original, editable HTML question cards.
+// Grade 12 calculations are rebuilt from editable DOCX content, excluding
+// embedded pictures and preserving native equations as MathML.
+const grade12Calculations = JSON.parse(fs.readFileSync(path.join(sourcePages, 'G12cal-data.json'), 'utf8'));
+grade12Calculations.forEach((record) => {
+  add(12, 'calculations', record.chapter, record.title, record.content, record.sortOrder);
+});
+
+// Grade 10 and 11 calculation chapters retain their existing source cards.
 for (const grade of [10,11,12]) {
+  if (grade === 12) continue;
   const max = grade === 10 ? 11 : grade === 11 ? 12 : 13;
   for (let chapter = 1; chapter <= max; chapter += 1) {
-    const candidates = grade === 12 ? [`G12calCh${chapter}.html`] : [`G${grade}cal${chapter}.html`];
+    const candidates = [`G${grade}cal${chapter}.html`];
     const file = candidates.find((name) => fs.existsSync(path.join(sourcePages, name)));
     if (!file) continue;
     const html = fs.readFileSync(path.join(sourcePages, file), 'utf8');
@@ -114,7 +122,27 @@ for (const grade of [10, 11, 12]) {
     insertStatements.push(`INSERT INTO educational_content (grade,category,title,chapter,content,sort_order,active) VALUES\n${values.slice(index,index+25).join(',\n')};`);
   }
   const sqlText = insertStatements.join('\n');
-  fs.writeFileSync(seedPath, `-- Generated from the existing customer educational source files.\n-- Run migration 005 before this seed.\n-- One-time import: do not rerun after editing these records in the admin app.\nBEGIN;\n${sqlText}\nCOMMIT;\n`);
+  const sourceNote = grade === 12
+    ? '-- Generated from educational source data. Grade 12 calculations come from DOCX-derived G12cal-data.json.\n'
+    : '-- Generated from the existing customer educational source files.\n';
+  fs.writeFileSync(seedPath, `${sourceNote}-- Run migration 005 before this seed.\n-- One-time import: do not rerun after editing these records in the admin app.\nBEGIN;\n${sqlText}\nCOMMIT;\n`);
   console.log(`Wrote ${gradeRows.length} Grade ${grade} rows to ${path.relative(root, seedPath)}.`);
 }
+
+// Existing production databases need a scoped replacement, not a full Grade
+// 12 reseed. Keep this migration generated from the same DOCX-derived records.
+const g12CalculationRows = rows.filter((row) => row.grade === 12 && row.category === 'calculations');
+const g12CalculationValues = g12CalculationRows.map((row) => {
+  const chapter = String(row.chapter).replaceAll("'", "''");
+  const title = row.title.replaceAll("'", "''");
+  const content = JSON.stringify(row.content).replaceAll("'", "''");
+  return `(12,'calculations','${title}','${chapter}','${content}'::jsonb,${row.sortOrder},true)`;
+});
+const g12CalculationInserts = [];
+for (let index = 0; index < g12CalculationValues.length; index += 25) {
+  g12CalculationInserts.push(`INSERT INTO educational_content (grade,category,title,chapter,content,sort_order,active) VALUES\n${g12CalculationValues.slice(index,index+25).join(',\n')};`);
+}
+const migrationPath = path.join(root, 'backend/migrations/019_rebuild_g12_calculations_from_docx.sql');
+fs.writeFileSync(migrationPath, `-- Replaces only Grade 12 calculation content, sourced from the supplied DOCX files.\n-- Run after migration 018. The transaction restores the old rows if any insert fails.\nBEGIN;\nDELETE FROM educational_content WHERE grade=12 AND category='calculations';\n${g12CalculationInserts.join('\n')}\nCOMMIT;\n\nSELECT chapter, COUNT(*) AS calculation_count\nFROM educational_content\nWHERE grade=12 AND category='calculations' AND active=true\nGROUP BY chapter ORDER BY chapter::integer;\n`);
+console.log(`Wrote ${g12CalculationRows.length} Grade 12 calculation replacement rows to ${path.relative(root, migrationPath)}.`);
 console.log(`Total: ${rows.length} rows (${setFiles.length} old-question paper files found).`);

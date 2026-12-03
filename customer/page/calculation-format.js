@@ -1,4 +1,4 @@
-document.querySelectorAll('.problem-content details > div').forEach((answer) => {
+document.querySelectorAll('.problem-content details > div:not(.answer-content)').forEach((answer) => {
     if (!answer.classList.contains('problem-answer')) {
         answer.classList.add('problem-answer', 'legacy-calculation-answer');
     }
