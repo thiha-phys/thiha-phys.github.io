@@ -18,28 +18,22 @@
         .example-card { margin: 14px 0; padding: clamp(16px, 4vw, 24px); border: 1px solid #e5ebf4; border-radius: 18px; background: #fff; box-shadow: 0 5px 18px rgba(31, 53, 86, .055); }
         .example-card-heading { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: #1f477f; font-size: 16px; }
         .example-card-heading i { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 10px; color: #2867c7; background: #edf4ff; font-size: 14px; }
-        .question-copy { margin: 0; color: #34445e; font-size: 15px; line-height: 1.9; }
-        .question-copy em { color: #164b92; font-style: normal; font-weight: 700; }
-        .given-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
-        .given-item { padding: 12px; border: 1px solid #e7eef8; border-radius: 12px; background: #f8faff; }
-        .given-item span { display: block; margin-bottom: 5px; color: #71809a; font-size: 11px; }
-        .given-item strong { color: #1d3f70; font-size: 15px; }
-        .subquestions { display: grid; gap: 9px; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: part; }
-        .subquestions li { display: flex; gap: 10px; align-items: flex-start; color: #334155; font-size: 14px; line-height: 1.7; counter-increment: part; }
-        .subquestions li::before { flex: 0 0 25px; display: grid; width: 25px; height: 25px; place-items: center; border-radius: 8px; color: #2867c7; background: #edf4ff; content: counter(part, lower-roman); font-weight: 700; }
-        .solution-intro { margin: -4px 0 16px; color: #6c7b91; font-size: 13px; line-height: 1.7; }
-        .solution-step { position: relative; margin: 12px 0; padding: 15px 16px 15px 52px; border: 1px solid #e7edf6; border-radius: 14px; background: #fbfcff; }
-        .step-number { position: absolute; top: 14px; left: 14px; display: grid; width: 26px; height: 26px; place-items: center; border-radius: 9px; color: #fff; background: #3473cf; font-size: 12px; font-weight: 700; }
-        .solution-step h4 { margin: 0 0 8px; color: #233c61; font-size: 14px; }
-        .solution-step p { margin: 7px 0; color: #53637c; font-size: 13px; line-height: 1.7; }
-        .equation { overflow-x: auto; padding: 9px 4px; color: #172d4e; text-align: center; }
-        .result-card { margin-top: 16px; padding: 16px; border: 1px solid #b9e6d2; border-radius: 14px; background: linear-gradient(135deg, #f0fbf6, #f7fcfa); }
+        .question-label { margin: 18px 0 6px; color: #71809a; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .question-copy { margin: 0; color: #34445e; font-size: 15px; line-height: 1.85; }
+        .question-copy + .question-copy { margin-top: 8px; }
+        .question-translation { margin-top: 10px; padding-top: 10px; border-top: 1px solid #edf1f6; color: #53637c; }
+        .given-list { display: grid; grid-template-columns: 1fr; gap: 0; margin: 14px 0 0; border-top: 1px solid #e7edf6; }
+        .given-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 2px; border-bottom: 1px solid #e7edf6; }
+        .given-item span { color: #71809a; font-size: 12px; }
+        .given-item strong { color: #1d3f70; font-size: 14px; text-align: right; }
+        .solution-step { position: relative; margin: 0; padding: 16px 0 18px 42px; border-top: 1px solid #e7edf6; }
+        .step-number { position: absolute; top: 16px; left: 0; display: grid; width: 26px; height: 26px; place-items: center; border-radius: 9px; color: #fff; background: #3473cf; font-size: 12px; font-weight: 700; }
+        .equation { overflow-x: auto; padding: 2px 4px; color: #172d4e; text-align: left; }
+        .result-card { margin-top: 18px; padding: 16px; border: 1px solid #b9e6d2; border-radius: 14px; background: linear-gradient(135deg, #f0fbf6, #f7fcfa); }
         .result-card h4 { margin: 0 0 10px; color: #137653; font-size: 14px; }
         .result-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid #d9f0e5; color: #46665a; font-size: 13px; }
         .result-row strong { color: #08704d; text-align: right; }
-        .note { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border-radius: 12px; color: #65748c; background: #f4f7fc; font-size: 12px; line-height: 1.7; }
-        .note i { margin-top: 3px; color: #4780cb; }
-        @media (max-width: 560px) { .given-list { grid-template-columns: 1fr; gap: 8px; } .given-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; } .given-item span { margin: 0; } .solution-step { padding: 14px 12px 14px 46px; } }
+        @media (max-width: 560px) { .given-item { align-items: flex-start; } .solution-step { padding: 14px 0 16px 36px; } }
     </style>
     <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, chtml: { scale: 1.02 } };</script>
     <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -55,47 +49,41 @@
         <section class="example-hero">
             <span class="example-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i> GRADE 12 · ROTATIONAL MOTION</span>
             <h2>Worked Example</h2>
-            <p>ထောင့်ရွေ့လျားမှု · ပုစ္ဆာနှင့် အဆင့်လိုက် အဖြေရှင်းချက်</p>
+            <p>Rotational Motion · Example 1</p>
         </section>
 
         <section class="example-card" aria-labelledby="question-title">
-            <h3 class="example-card-heading" id="question-title"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> မေးခွန်း</h3>
-            <p class="question-copy">A Ferris wheel starts from <em>rest</em> and reaches an angular velocity of <em>1.5 rad s⁻¹</em> over a <em>10 s</em> period under constant angular acceleration. လှည့်ပတ်ဘီး၏ (i) ထောင့်အရှိန် (angular acceleration) နှင့် (ii) ၁၀ စက္ကန့်အတွင်း လည်ပတ်သည့် အပတ်ရေကို ရှာပါ။</p>
+            <h3 class="example-card-heading" id="question-title"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> Question</h3>
+            <p class="question-label">Original</p>
+            <p class="question-copy">The Ferris wheel starts from rest and reaches an angular velocity of \(1.5\;\mathrm{rad\,s^{-1}}\) over a \(10\;\mathrm{s}\) period under constant angular acceleration.</p>
+            <p class="question-copy">(i) Find the angular acceleration of the Ferris wheel.<br>(ii) How many revolutions does it make during 10 s?</p>
+            <p class="question-label">မြန်မာဘာသာပြန်</p>
+            <p class="question-copy question-translation">အပျော်စီးလှည့်ပတ်ဘီးသည် ငြိမ်နေရာမှ စတင်ကာ ထောင့်အရှိန် တည်ငြိမ်စွာဖြင့် ၁၀ စက္ကန့်အတွင်း ထောင့်အလျင် \(1.5\;\mathrm{rad\,s^{-1}}\) သို့ ရောက်ရှိသည်။</p>
+            <p class="question-copy question-translation">(i) လှည့်ပတ်ဘီး၏ ထောင့်အရှိန်ကို ရှာပါ။<br>(ii) ၁၀ စက္ကန့်အတွင်း လည်ပတ်သည့် အပတ်ရေကို ရှာပါ။</p>
+            <p class="question-label">ပေးထားချက်နှင့် ရှာရန်</p>
             <div class="given-list" aria-label="ပေးထားချက်များ">
-                <div class="given-item"><span>ကနဦးထောင့်အလျင်</span><strong>\(\omega_0 = 0\)</strong></div>
-                <div class="given-item"><span>နောက်ဆုံးထောင့်အလျင်</span><strong>\(\omega = 1.5\;\mathrm{rad\,s^{-1}}\)</strong></div>
-                <div class="given-item"><span>အချိန်</span><strong>\(t = 10\;\mathrm{s}\)</strong></div>
+                <div class="given-item"><span>\(\omega_0=0\) (from rest), \(\omega=1.5\;\mathrm{rad\,s^{-1}}\), \(t=10\;\mathrm{s}\)</span></div>
+                <div class="given-item"><span>(i) \(\alpha=?\)</span><strong>(ii) \(\theta=?\)</strong></div>
             </div>
-            <ol class="subquestions"><li>Find the angular acceleration, \(\alpha\).</li><li>Find the number of revolutions in 10 seconds.</li></ol>
         </section>
 
         <section class="example-card" aria-labelledby="solution-title">
-            <h3 class="example-card-heading" id="solution-title"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> အဖြေရှင်းလင်းချက်</h3>
-            <p class="solution-intro">ပေးထားတဲ့တန်ဖိုးတွေကို အရင်သတ်မှတ်ပြီး ပုစ္ဆာတစ်ပိုင်းချင်းစီကို ဖြေရှင်းပါမယ်။</p>
+            <h3 class="example-card-heading" id="solution-title"><i class="fa-solid fa-list-ol" aria-hidden="true"></i> Solution</h3>
             <article class="solution-step">
-                <span class="step-number">1</span>
-                <h4>Angular acceleration ကို ရှာခြင်း</h4>
-                <p>ထောင့်အလျင်ပြောင်းလဲမှုကို အချိန်နှင့်စားပါ။</p>
-                <div class="equation">\[\alpha = \frac{\omega-\omega_0}{t} = \frac{1.5-0}{10} = 0.15\;\mathrm{rad\,s^{-2}}\]</div>
+                <span class="step-number">i</span>
+                <div class="equation">\[\begin{aligned}\alpha &= \frac{\omega-\omega_0}{t} \\ &= \frac{1.5-0}{10} \\ \alpha &= 0.15\;\mathrm{rad\,s^{-2}}\end{aligned}\]</div>
             </article>
             <article class="solution-step">
-                <span class="step-number">2</span>
-                <h4>၁၀ စက္ကန့်အတွင်း ထောင့်ရွေ့လျားမှုကို ရှာခြင်း</h4>
-                <p>အဆက်မပြတ်ထောင့်အရှိန်အတွက် \(\theta=\omega_0t+\frac12\alpha t^2\) ကို သုံးပါ။</p>
-                <div class="equation">\[\theta = (0)(10)+\frac12(0.15)(10)^2 = 7.5\;\mathrm{rad}\]</div>
-            </article>
-            <article class="solution-step">
-                <span class="step-number">3</span>
-                <h4>Radians ကို revolutions သို့ ပြောင်းခြင်း</h4>
-                <p>တစ်ပတ်မှာ \(2\pi\) radian ရှိတဲ့အတွက် \(2\pi\) နဲ့စားပါ။</p>
-                <div class="equation">\[N = \frac{\theta}{2\pi} = \frac{7.5}{2\pi} \approx 1.19\;\mathrm{rev}\]</div>
+                <span class="step-number">ii</span>
+                <div class="equation">\[\begin{aligned}\theta &= \omega_0t+\frac12\alpha t^2 \\ &= 0+\frac12\times0.15\times10^2 \\ \theta &= 7.5\;\mathrm{rad}\end{aligned}\]</div>
+                <div class="equation">\[1\;\mathrm{rev}=2\pi\;\mathrm{rad}\]</div>
+                <div class="equation">\[\begin{aligned}\theta &= 7.5\;\mathrm{rad}\times\frac{1\;\mathrm{rev}}{2\pi\;\mathrm{rad}} \\ &= \frac{7.5}{2\pi}\;\mathrm{rev}=1.19\;\mathrm{rev}\end{aligned}\]</div>
             </article>
             <div class="result-card">
-                <h4><i class="fa-solid fa-circle-check" aria-hidden="true"></i> အဖြေ</h4>
-                <div class="result-row"><span>(i) Angular acceleration</span><strong>\(0.15\;\mathrm{rad\,s^{-2}}\)</strong></div>
-                <div class="result-row"><span>(ii) Revolutions in 10 s</span><strong>\(1.19\;\mathrm{rev}\)</strong></div>
+                <h4><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Answers</h4>
+                <div class="result-row"><span>(i) \(\alpha\)</span><strong>\(0.15\;\mathrm{rad\,s^{-2}}\)</strong></div>
+                <div class="result-row"><span>(ii) \(\theta\)</span><strong>\(1.19\;\mathrm{rev}\)</strong></div>
             </div>
-            <aside class="note"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i><span>သတိပြုရန် — \(7.5\) rad က ထောင့်ရွေ့လျားမှုဖြစ်ပြီး၊ အပတ်ရေကိုလိုချင်လျှင် \(2\pi\) rad ဖြင့် ပြန်စားရပါတယ်။</span></aside>
         </section>
     </main>
     <nav class="bottom-nav" aria-label="Main navigation">
