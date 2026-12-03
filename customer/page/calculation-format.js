@@ -115,3 +115,80 @@ document.querySelectorAll('.problem-card').forEach((card) => {
     range.setEnd(end.node, end.offset);
     range.deleteContents();
 });
+
+// Keep the equality signs in each solution block in one vertical column.
+// Source equations remain intact; this only changes their presentation.
+document.querySelectorAll('.g12-calculation-card .equation').forEach((equation) => {
+    if (equation.querySelector(':scope > .equation-left, :scope > .equation-equals')) return;
+    const walker = document.createTreeWalker(equation, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+            return node.parentElement?.closest('math') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        }
+    });
+    let match = null;
+    let node;
+    while ((node = walker.nextNode())) {
+        const index = node.textContent.indexOf('=');
+        if (index >= 0) {
+            match = { node, index };
+            break;
+        }
+    }
+    if (!match) return;
+
+    const full = document.createRange();
+    full.selectNodeContents(equation);
+    const leftRange = document.createRange();
+    leftRange.setStart(full.startContainer, full.startOffset);
+    leftRange.setEnd(match.node, match.index);
+    const rightRange = document.createRange();
+    rightRange.setStart(match.node, match.index + 1);
+    rightRange.setEnd(full.endContainer, full.endOffset);
+
+    const left = document.createElement('span');
+    left.className = 'equation-left';
+    left.append(leftRange.extractContents());
+    const equals = document.createElement('span');
+    equals.className = 'equation-equals';
+    equals.textContent = '=';
+    const right = document.createElement('span');
+    right.className = 'equation-right';
+    right.append(rightRange.extractContents());
+    equation.replaceChildren(left, equals, right);
+});
+
+// Use short, accurate answer labels from the English subquestions. Do not
+// repeat the full Burmese solution instruction in the compact answer summary.
+document.querySelectorAll('.g12-calculation-card').forEach((card) => {
+    const parts = new Map([...card.querySelectorAll('.problem-question .numbered-question')].map((part) => [
+        part.querySelector('.question-index')?.textContent.trim().replace(/[()]/g, '').toLowerCase(),
+        part.querySelector('span:last-child')?.textContent.trim() || ''
+    ]));
+    card.querySelectorAll('.result-row').forEach((row) => {
+        const label = row.querySelector('span');
+        const value = row.querySelector('strong');
+        if (!label || !value || !value.textContent.trim()) {
+            row.remove();
+            return;
+        }
+        const part = label.textContent.match(/\((i{1,3}|iv|v|vi{0,3}|ix|x)\)/i)?.[1]?.toLowerCase();
+        const question = parts.get(part);
+        if (!question) {
+            if (!part || part === '•') row.remove();
+            else label.textContent = `(${part})`;
+            return;
+        }
+        let concise = question
+            .replace(/\s+/g, ' ')
+            .replace(/[?？.\s]+$/, '')
+            .replace(/^(?:find|calculate|determine|what is|what are|what|how many)\s+/i, '')
+            .replace(/^(?:the|a|an)\s+/i, '')
+            .replace(/\s+(?:of|acting on|during|in|through|does|do|is|are)\b.*$/i, '')
+            .replace(/\b(?:the|a|an)\b/gi, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+        label.textContent = `(${part}) ${concise || 'Result'}`;
+    });
+    const resultCard = card.querySelector('.result-card');
+    if (resultCard && !resultCard.querySelector('.result-row')) resultCard.remove();
+});

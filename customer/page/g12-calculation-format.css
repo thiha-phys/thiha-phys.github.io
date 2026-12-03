@@ -225,10 +225,17 @@
 .g12-calculation-card .equation-lines {
   grid-column: 1 / -1;
   display: grid;
-  justify-items: center;
-  gap: 14px;
+  grid-template-columns: max-content 1.35em minmax(max-content, 1fr);
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 0;
+  row-gap: 14px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
   padding: 18px 0 0;
-  text-align: center;
+  text-align: left;
+  overflow-x: auto;
 }
 
 .g12-calculation-card .equation {
@@ -236,6 +243,40 @@
   font-size: 17px;
   line-height: 2;
   overflow-x: auto;
+}
+
+.g12-calculation-card .equation:has(> .equation-left) {
+  display: contents;
+}
+
+.g12-calculation-card .equation-left,
+.g12-calculation-card .equation-equals,
+.g12-calculation-card .equation-right {
+  min-width: 0;
+  font-size: 17px;
+  line-height: 2;
+}
+
+.g12-calculation-card .equation-left {
+  justify-self: end;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.g12-calculation-card .equation-equals {
+  text-align: center;
+}
+
+.g12-calculation-card .equation-right {
+  justify-self: start;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.g12-calculation-card .equation:not(:has(> .equation-left)) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
 }
 
 .g12-calculation-card .source-line > p {
@@ -259,7 +300,9 @@
 }
 
 .g12-calculation-card .result-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   justify-content: space-between;
   gap: 12px;
   padding: 9px 0;
@@ -269,8 +312,14 @@
 }
 
 .g12-calculation-card .result-row strong {
+  max-width: 48%;
   color: #08704d;
   text-align: right;
+  white-space: nowrap;
+}
+
+.g12-calculation-card .result-row span {
+  min-width: 0;
 }
 
 .g12-calculation-card math {
