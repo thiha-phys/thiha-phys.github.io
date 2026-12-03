@@ -101,6 +101,35 @@
   padding-top: 12px;
 }
 
+.g12-calculation-card .question-translation {
+  margin: 0 0 8px;
+}
+
+.g12-calculation-card .question-translation h4 {
+  margin: 0 0 9px;
+  color: #71809a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+
+.g12-calculation-card .answer-translation {
+  margin: 0;
+  color: #34445e;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.g12-calculation-card .answer-translation + .answer-translation {
+  margin-top: 8px;
+}
+
+.g12-calculation-card .answer-questions {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
 .g12-calculation-card .given-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -132,6 +161,27 @@
   margin: 0;
 }
 
+.g12-calculation-card .find-values > div {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .8);
+}
+
+.g12-calculation-card .numbered-question {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 5px;
+  color: #243c5d;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.g12-calculation-card .question-index {
+  color: #285b9c;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .g12-calculation-card .find-values {
   color: #285b9c;
   font-weight: 700;
@@ -146,8 +196,8 @@
   grid-template-columns: 32px minmax(0, 1fr);
   column-gap: 10px;
   margin: 0 0 18px;
-  padding: 4px 0 20px;
-  border-bottom: 1px solid #edf1f6;
+  padding: 16px 0 18px;
+  border-top: 1px solid #e7edf6;
   color: #34445e;
   line-height: 1.85;
 }
@@ -206,6 +256,21 @@
   margin: 0 0 7px;
   color: #137653;
   font-size: 14px;
+}
+
+.g12-calculation-card .result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid #d9f0e5;
+  color: #46665a;
+  font-size: 13px;
+}
+
+.g12-calculation-card .result-row strong {
+  color: #08704d;
+  text-align: right;
 }
 
 .g12-calculation-card math {

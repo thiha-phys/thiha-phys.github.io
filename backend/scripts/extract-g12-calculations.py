@@ -259,7 +259,7 @@ def paragraph_html_from_visible_offset(markup: str, offset: int) -> str:
     return "".join(out)+markup[pos:]
 
 
-def build_cards(files: list[Path]):
+def build_cards(files: list[Path], translations: dict[str, str]):
     records=[]
     for file in files:
         with ZipFile(file) as archive:
@@ -318,10 +318,25 @@ def build_cards(files: list[Path]):
             steps=[markup for _,markup in answer_lines]
         title=record["title"]
         details=['<article class="problem-card g12-calculation-card">',f'<div class="problem-number"><span>{html.escape(title)}</span></div>',f'<div class="problem-question">{question}</div>','<div class="problem-content"><details><summary>အဖြေနှင့် တွက်နည်းကြည့်ရန် နှိပ်ပါ</summary><div class="answer-content">']
+        translation=translations.get(str(record["sortOrder"]),"").strip()
+        translated_parts=[]
+        if translation:
+            part_matches=list(re.finditer(r'\((i{1,3}|iv|v|vi{0,3}|ix|x)\)\s*(.*?)(?=\s*\((?:i{1,3}|iv|v|vi{0,3}|ix|x)\)\s*|$)',translation,re.I))
+            statement=translation[:part_matches[0].start()].strip() if part_matches else translation
+            details.append('<section class="question-translation"><h4>မေးခွန်းဘာသာပြန်</h4>')
+            if statement: details.append(f'<p class="answer-translation">{html.escape(statement)}</p>')
+            if part_matches:
+                details.append('<div class="answer-questions">')
+                for match in part_matches:
+                    part_label=match.group(1).lower(); part_text=match.group(2).strip()
+                    translated_parts.append((part_label,part_text))
+                    details.append(f'<div class="numbered-question"><span class="question-index">({part_label})</span><span>{html.escape(part_text)}</span></div>')
+                details.append('</div>')
+            details.append('</section>')
         if given or find:
-            details.append('<section class="given-list"><h4>ပေးထားချက်နှင့် ရှာရန်</h4>')
-            if given: details.append('<div class="given-values">'+''.join(f'<p>{line}</p>' for line in given)+'</div>')
-            if find: details.append('<div class="find-values">'+''.join(f'<p>{line}</p>' for line in find)+'</div>')
+            details.append('<h4 class="solution-heading">ပေးထားချက်နှင့် ရှာရန်</h4><section class="given-list">')
+            if given: details.append('<div class="given-values">'+''.join(f'<div>{line}</div>' for line in given)+'</div>')
+            if find: details.append('<div class="find-values">'+''.join(f'<div>{line}</div>' for line in find)+'</div>')
             details.append('</section>')
         if steps:
             details.append('<h4 class="solution-heading">အဆင့်လိုက် ဖြေရှင်းချက်</h4><div class="solution-steps">')
@@ -339,9 +354,13 @@ def build_cards(files: list[Path]):
                 block_lines.append((text,line))
             if block_lines: blocks.append((block_label,block_lines))
             if not blocks: blocks=[(None,steps)]
+            final_answers=[]
             for label,lines in blocks:
                 badge=label or '•'
-                heading=f'မေးခွန်း ({label}) အတွက် ဖြေရှင်းချက်' if label else 'တွက်ချက်မှု'
+                translated_part=next((text for part,text in translated_parts if part==label),"")
+                heading=translated_part or (f'မေးခွန်း ({label}) ကို ဖြေရှင်းရန်' if label else 'တွက်ချက်မှု')
+                heading=re.sub(r'[?？.\u104b]+\s*$','',heading)
+                heading=re.sub(r'\s*(ကို\s*)?(ရှာ|တွက်|ဖော်ပြ)ပါ$','ကို ရှာရန်',heading)
                 details.append(f'<article class="solution-step"><span class="step-number">{html.escape(badge)}</span><h4>{heading}</h4><div class="equation-lines">')
                 grouped=[]; j=0
                 while j<len(lines):
@@ -352,10 +371,22 @@ def build_cards(files: list[Path]):
                     else:
                         grouped.append(lines[j][1]); j+=1
                 for line in grouped: details.append(f'<div class="equation">{line}</div>')
+                last_answer=next((line for _,line in reversed(lines) if '<strong>' in line or 'mathvariant="bold"' in line),None)
+                if last_answer:
+                    answer_value=last_answer[last_answer.index('<strong>'):] if '<strong>' in last_answer else last_answer
+                    answer_value=re.sub(r'</?strong>','',answer_value)
+                    final_answers.append((label,heading,answer_value))
+                elif lines:
+                    # Preserve an unbolded source conclusion (common in short
+                    # explanations and logic questions) as the answer panel.
+                    final_answers.append((label,heading,lines[-1][1]))
                 details.append('</div></article>')
             details.append('</div>')
-            if '<strong>' in steps[-1] or 'mathvariant="bold"' in steps[-1]:
-                details.append(f'<section class="result-card"><h4>အဖြေ</h4><div>{steps[-1]}</div></section>')
+            if final_answers:
+                details.append('<section class="result-card"><h4>အဖြေ</h4>')
+                for label,heading,line in final_answers:
+                    details.append(f'<div class="result-row"><span>({label}) {html.escape(heading)}</span><strong>{line}</strong></div>')
+                details.append('</section>')
         details.append('</div></details></div></article>')
         record["content"]={"html":"".join(details)}
     return records
@@ -365,12 +396,14 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--docx",action="append",required=True,help="DOCX source; pass twice, in order")
     parser.add_argument("--output",required=True)
+    parser.add_argument("--translations",help="JSON object keyed by source order, with Burmese question translations")
     parser.add_argument("--expected",type=int,default=225)
     args=parser.parse_args()
     files=[Path(name) for name in args.docx]
     for file in files:
         if not file.is_file(): parser.error(f"Source file not found: {file}")
-    records=build_cards(files)
+    translations=json.loads(Path(args.translations).read_text()) if args.translations else {}
+    records=build_cards(files,translations)
     if len(records)!=args.expected:
         print(f"Expected {args.expected} calculation cards, extracted {len(records)}.",file=sys.stderr)
         raise SystemExit(2)
