@@ -124,11 +124,45 @@
       const paperRecords = await getRecords('old_questions', '', { chapterPrefix:'Set ' });
       const nav=document.getElementById('oq-paper-nav');
       const papers=paperRecords.filter((row)=>row.content?.paper || row.content?.html);
-      if(nav){nav.replaceChildren();papers.forEach((row)=>{
-        const paper=row.content.paper||{},link=document.createElement('a');link.className='oq-paper-link';
-        link.href=paper.sample?'G12oq24Sq.html':`G12oq${String(paper.year).slice(-2)}Set${paper.set}.html`;
-        link.textContent=row.title;nav.append(link);
-      });}
+      if(nav){
+        nav.replaceChildren();
+        const years=new Map();
+        papers.forEach((row)=>{
+          const paper=row.content.paper||{};
+          const chapter=String(row.chapter||'');
+          const year=Number(paper.year)||Number(chapter.match(/(\d{4})/)?.[1]);
+          const set=Number(paper.set)||Number(chapter.match(/·\s*(\d+)/)?.[1]);
+          const sample=paper.sample===true||/sample/i.test(row.title);
+          if(!year||(!sample&&!set))return;
+          if(!years.has(year))years.set(year,[]);
+          years.get(year).push({row,paper,year,set,sample});
+        });
+        [...years.entries()].sort(([a],[b])=>a-b).forEach(([year,yearPapers])=>{
+          yearPapers.sort((a,b)=>a.sample===b.sample?a.set-b.set:a.sample?-1:1);
+          const section=document.createElement('section');section.className='oq-paper-year';section.dataset.year=String(year);
+          const heading=document.createElement('div');heading.className='oq-paper-year-heading';
+          const yearLabel=document.createElement('h3');yearLabel.textContent=String(year);
+          const count=document.createElement('span');count.className='oq-paper-year-count';
+          count.textContent=`${yearPapers.length} ${yearPapers.length===1?'paper':'papers'}`;
+          heading.append(yearLabel,count);
+          const grid=document.createElement('div');grid.className='oq-paper-grid';
+          yearPapers.forEach(({row,paper,set,sample})=>{
+            const link=document.createElement('a');link.className='oq-paper-link';
+            link.href=sample?'G12oq24Sq.html':`G12oq${String(year).slice(-2)}Set${set}.html`;
+            const icon=document.createElement('span');icon.className='oq-paper-link-icon';
+            icon.textContent=sample?'SQ':String(set).padStart(2,'0');
+            const copy=document.createElement('span');copy.className='oq-paper-link-copy';
+            const title=document.createElement('strong');title.textContent=sample?'Sample Question':`Set ${set}`;
+            const subtitle=document.createElement('span');subtitle.textContent=sample?'Sample paper':'Question set';
+            copy.append(title,subtitle);
+            const arrow=document.createElement('span');arrow.className='oq-paper-link-arrow';
+            arrow.textContent='›';arrow.setAttribute('aria-hidden','true');
+            link.append(icon,copy,arrow);link.setAttribute('aria-label',row.title);
+            grid.append(link);
+          });
+          section.append(heading,grid);nav.append(section);
+        });
+      }
       return;
     }
     if (category === 'old_questions' && /^G12oqCh(?:\d+)?\.html$/i.test(path)) {
