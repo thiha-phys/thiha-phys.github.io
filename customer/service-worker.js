@@ -1,4 +1,4 @@
-const CACHE_NAME = 'physics-learning-hub-v71';
+const CACHE_NAME = 'physics-learning-hub-v72';
 const APP_SHELL = [
     './',
     './index.html',
@@ -58,7 +58,8 @@ const APP_SHELL = [
     './preview/preObjG12.data.js',
     './page/order.html',
     './page/order.js',
-    './page/order-api.js'
+    './page/order-api.js',
+    './page/G12example.html'
 ];
 
 self.addEventListener('install', event => {
