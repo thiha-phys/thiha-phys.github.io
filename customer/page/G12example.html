@@ -19,7 +19,9 @@
         .example-card-heading { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: #1f477f; font-size: 16px; }
         .example-card-heading i { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 10px; color: #2867c7; background: #edf4ff; font-size: 14px; }
         .question-copy { margin: 0; color: #34445e; font-size: 15px; line-height: 1.85; }
-        .question-part { margin-top: 14px; padding-top: 12px; border-top: 1px solid #edf1f6; color: #243c5d; }
+        .question-parts, .answer-questions { display: grid; gap: 12px; margin-top: 14px; }
+        .numbered-question { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 5px; color: #243c5d; font-size: 15px; line-height: 1.75; }
+        .question-index { color: #285b9c; font-weight: 600; white-space: nowrap; }
         .answer-details { margin: 20px 0 0; border-top: 1px dashed #dce5ef; }
         .answer-details > summary { position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 13px 30px 0 0; color: #16835f; background: transparent; cursor: pointer; font-size: 14px; font-weight: 700; list-style: none; }
         .answer-details > summary::-webkit-details-marker { display: none; }
@@ -67,14 +69,20 @@
         <section class="example-card" aria-labelledby="question-title">
             <h3 class="example-card-heading" id="question-title"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> Question</h3>
             <p class="question-copy">The Ferris wheel starts from rest and reaches an angular velocity of \(1.5\;\mathrm{rad\,s^{-1}}\) over a \(10\;\mathrm{s}\) period under constant angular acceleration.</p>
-            <p class="question-copy question-part">(i) Find the angular acceleration of the Ferris wheel.<br>(ii) How many revolutions does it make during 10 s?</p>
+            <div class="question-parts" aria-label="Question parts">
+                <div class="numbered-question"><span class="question-index">(i)</span><span>Find the angular acceleration of the Ferris wheel.</span></div>
+                <div class="numbered-question"><span class="question-index">(ii)</span><span>How many revolutions does it make during 10 s?</span></div>
+            </div>
             <details class="answer-details">
                 <summary>အဖြေနှင့် တွက်နည်းကြည့်ရန်</summary>
                 <div class="answer-content">
                     <section aria-labelledby="translation-title">
                         <h3 class="answer-section-label" id="translation-title">မေးခွန်းဘာသာပြန်</h3>
                         <p class="answer-translation">Ferris wheel သည် ငြိမ်နေရာမှ စတင်ပြီး angular acceleration အဆက်မပြတ်ဖြင့် ၁၀ စက္ကန့်အတွင်း angular velocity \(1.5\;\mathrm{rad\,s^{-1}}\) သို့ ရောက်ရှိသည်။</p>
-                        <p class="answer-translation">(i) Ferris wheel ၏ angular acceleration ကို ရှာပါ။<br>(ii) ၁၀ စက္ကန့်အတွင်း လည်ပတ်သည့် revolution အရေအတွက်ကို ရှာပါ။</p>
+                        <div class="answer-questions">
+                            <div class="numbered-question"><span class="question-index">(i)</span><span>Ferris wheel ၏ angular acceleration ကို ရှာပါ။</span></div>
+                            <div class="numbered-question"><span class="question-index">(ii)</span><span>၁၀ စက္ကန့်အတွင်း လည်ပတ်သည့် revolution အရေအတွက်ကို ရှာပါ။</span></div>
+                        </div>
                     </section>
                     <section aria-labelledby="given-title">
                         <h3 class="solution-heading" id="given-title">ပေးထားချက်နှင့် ရှာရန်</h3>
