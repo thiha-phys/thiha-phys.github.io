@@ -156,16 +156,19 @@ function getTextNodes(root) {
 }
 
 function cloneTextRange(textNodes, startOffset, endOffset) {
-    const locate = (position) => {
+    const locate = (position, preferPrevious = false) => {
         for (const entry of textNodes) {
             const end = entry.start + entry.node.textContent.length;
+            if (preferPrevious && position === end) {
+                return { node: entry.node, offset: entry.node.textContent.length };
+            }
             if (position < end) return { node: entry.node, offset: position - entry.start };
         }
         const last = textNodes[textNodes.length - 1];
         return last ? { node: last.node, offset: last.node.textContent.length } : null;
     };
     const start = locate(startOffset);
-    const end = locate(endOffset);
+    const end = locate(endOffset, true);
     if (!start || !end) return document.createDocumentFragment();
     const range = document.createRange();
     range.setStart(start.node, start.offset);
@@ -215,7 +218,14 @@ function formatEquationParagraph(paragraph) {
 
 function appendNumberedParagraph(container, paragraph) {
     const text = paragraph.textContent;
-    const matches = [...text.matchAll(/\((iv|vi{0,3}|ix|x|i{1,3})\)/gi)];
+    const detectedMarkers = [...text.matchAll(/(?:^|\s)(\((?:iv|vi{0,3}|ix|x|i{1,3})\)|[A-D]\.)(?=\s)/gi)]
+        .map((match) => ({
+            index: match.index + match[0].lastIndexOf(match[1]),
+            label: match[1],
+            type: match[1].startsWith('(') ? 'roman' : 'letter'
+        }));
+    const markerType = detectedMarkers[0]?.type;
+    const matches = detectedMarkers.filter((match) => match.type === markerType);
     if (!matches.length || text.slice(0, matches[0].index).trim()) {
         container.append(paragraph);
         return;
@@ -228,10 +238,10 @@ function appendNumberedParagraph(container, paragraph) {
         row.className = 'numbered-question';
         const label = document.createElement('span');
         label.className = 'question-index';
-        label.textContent = match[0];
+        label.textContent = match.label;
         const content = document.createElement('span');
         content.className = 'numbered-question-text';
-        const start = match.index + match[0].length;
+        const start = match.index + match.label.length;
         const end = matches[index + 1]?.index ?? text.length;
         content.append(cloneTextRange(textNodes, start, end));
         row.append(label, content);
@@ -239,8 +249,87 @@ function appendNumberedParagraph(container, paragraph) {
     });
 }
 
+function getParagraphSegments(parts) {
+    return typeof parts === 'string' ? [{ text: parts }] : parts;
+}
+
+function isStandaloneMathParagraph(parts) {
+    const segments = getParagraphSegments(parts);
+    return segments.some((segment) => segment.math)
+        && segments.every((segment) => segment.math || !segment.text?.trim());
+}
+
+function getPlainParagraphText(parts) {
+    return getParagraphSegments(parts)
+        .map((segment) => segment.text ?? segment.plain ?? '')
+        .join('')
+        .trim();
+}
+
+function isEquationContinuation(parts) {
+    const segments = getParagraphSegments(parts);
+    return !segments.some((segment) => segment.math || segment.image)
+        && /^(?:=|≤|≥|<|>|≈|≠|∝|→)(?:\s|$)/.test(getPlainParagraphText(parts));
+}
+
+function canPrecedeEquation(parts) {
+    const segments = getParagraphSegments(parts);
+    const text = getPlainParagraphText(parts);
+    return !segments.some((segment) => segment.math || segment.image)
+        && text.length <= 120
+        && /[,:;]$/.test(text);
+}
+
+function groupEquationParagraphs(paragraphs) {
+    const grouped = [];
+    for (let index = 0; index < paragraphs.length; index += 1) {
+        const group = [paragraphs[index]];
+        let hasEquality = false;
+        let expectsMath = false;
+
+        if (isStandaloneMathParagraph(paragraphs[index])) {
+            let nextIndex = index + 1;
+            while (nextIndex < paragraphs.length) {
+                const next = paragraphs[nextIndex];
+                if (isEquationContinuation(next)) {
+                    const relation = getPlainParagraphText(next);
+                    group.push(next);
+                    hasEquality = true;
+                    expectsMath = /^(?:=|≤|≥|<|>|≈|≠|∝|→)$/.test(relation);
+                    nextIndex += 1;
+                    continue;
+                }
+                if (expectsMath && isStandaloneMathParagraph(next)) {
+                    group.push(next);
+                    expectsMath = false;
+                    nextIndex += 1;
+                    continue;
+                }
+                break;
+            }
+            if (hasEquality) {
+                const equationSegments = group.flatMap(getParagraphSegments);
+                const previous = grouped[grouped.length - 1];
+                if (previous && canPrecedeEquation(previous)) {
+                    grouped[grouped.length - 1] = [
+                        ...getParagraphSegments(previous),
+                        ...equationSegments
+                    ];
+                } else {
+                    grouped.push(equationSegments);
+                }
+                index += group.length - 1;
+                continue;
+            }
+        }
+        grouped.push(paragraphs[index]);
+    }
+    return grouped;
+}
+
 function appendParagraphs(container, paragraphs, separateSubquestions = false) {
-    paragraphs.forEach((parts) => {
+    const contentParagraphs = separateSubquestions ? groupEquationParagraphs(paragraphs) : paragraphs;
+    contentParagraphs.forEach((parts) => {
         const paragraph = document.createElement('p');
         appendParts(paragraph, parts);
         if (separateSubquestions) {
