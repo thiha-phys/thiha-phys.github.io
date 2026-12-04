@@ -289,7 +289,9 @@
         card.append(number, question, body);
         list.append(card);
       });
+      if (grade === 'G12') await loadScript('/page/g12-calculation-layout.js?phase=prepare');
       await loadScript('/page/calculation-format.js');
+      if (grade === 'G12') await loadScript('/page/g12-calculation-layout.js?phase=finish');
       await typesetMath(list);
       return;
     }
