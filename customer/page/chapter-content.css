@@ -123,6 +123,11 @@
     overflow-wrap: anywhere;
 }
 
+.chapter-content-card .definition-translation,
+.chapter-content-card .definition-translation .myanmar-text {
+    color: #008000;
+}
+
 body[data-grade="G12"][data-content-type="questions"] .numbered-question {
     display: grid;
     grid-template-columns: 38px minmax(0, 1fr);

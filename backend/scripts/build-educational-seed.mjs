@@ -69,6 +69,21 @@ for (const [file, globalName, grade, category] of [
   ['G12oq-data.js','G12_OLD_QUESTIONS',12,'old_questions']
 ]) {
   const data = readWindow(file)[globalName];
+  if (grade === 12 && category === 'definitions') {
+    const translations = {};
+    data.forEach((items, index) => {
+      const chapterTranslations = Object.fromEntries(items
+        .filter((entry) => entry.paragraphTranslations?.some(Boolean))
+        .map((entry) => [entry.title, entry.paragraphTranslations]));
+      if (Object.keys(chapterTranslations).length) {
+        translations[String(index + 1)] = chapterTranslations;
+      }
+    });
+    fs.writeFileSync(
+      path.join(pages, 'G12def-translations.js'),
+      `window.G12_DEFINITION_TRANSLATIONS = ${JSON.stringify(translations)};\n`
+    );
+  }
   if (category === 'old_questions') {
     data.forEach((entry) => add(grade, category, entry.chapter, `Chapter ${entry.chapter}`, entry, 0));
   } else addChapterData(grade, category, data);

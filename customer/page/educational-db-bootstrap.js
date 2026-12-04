@@ -235,6 +235,24 @@
           chapters[index] = items.map((record) => record.content);
         }
       });
+      if (grade === 'G12' && category === 'definitions') {
+        try {
+          await loadScript('/page/G12def-translations.js');
+          const translations = window.G12_DEFINITION_TRANSLATIONS;
+          if (!translations) throw new Error('Grade 12 definition translations are missing.');
+          chapters.forEach((items, index) => {
+            const chapterTranslations = translations[String(index + 1)] || {};
+            items.forEach((item) => {
+              const paragraphTranslations = chapterTranslations[item.title];
+              if (!Array.isArray(item.paragraphTranslations) || !item.paragraphTranslations.some(Boolean)) {
+                if (paragraphTranslations) item.paragraphTranslations = paragraphTranslations;
+              }
+            });
+          });
+        } catch (error) {
+          console.error('Grade 12 definition translations could not be loaded.', error);
+        }
+      }
       const globalName = grade === 'G10' ? (type === 'questions' ? 'G10_SHORT_QUESTIONS' : 'G10_DEFINITIONS')
         : grade === 'G11' ? (type === 'questions' ? 'G11_SHORT_QUESTIONS' : 'G11_DEFINITION_CHAPTERS')
         : (type === 'questions' ? 'G12_SHORT_QUESTIONS' : 'G12_DEFINITIONS');

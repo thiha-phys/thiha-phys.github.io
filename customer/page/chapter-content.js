@@ -327,9 +327,9 @@ function groupEquationParagraphs(paragraphs) {
     return grouped;
 }
 
-function appendParagraphs(container, paragraphs, separateSubquestions = false) {
+function appendParagraphs(container, paragraphs, separateSubquestions = false, paragraphTranslations = []) {
     const contentParagraphs = separateSubquestions ? groupEquationParagraphs(paragraphs) : paragraphs;
-    contentParagraphs.forEach((parts) => {
+    contentParagraphs.forEach((parts, index) => {
         const paragraph = document.createElement('p');
         appendParts(paragraph, parts);
         if (separateSubquestions) {
@@ -337,6 +337,13 @@ function appendParagraphs(container, paragraphs, separateSubquestions = false) {
             appendNumberedParagraph(container, paragraph);
         } else {
             container.append(paragraph);
+            const translation = paragraphTranslations[index];
+            if (translation) {
+                const translatedParagraph = document.createElement('p');
+                translatedParagraph.className = 'definition-translation';
+                appendParts(translatedParagraph, translation);
+                container.append(translatedParagraph);
+            }
         }
     });
 }
@@ -413,7 +420,8 @@ if (chapterList) {
         appendParagraphs(
             questionOrDefinition,
             contentType === 'questions' ? item.question : item.paragraphs,
-            separateSubquestions
+            separateSubquestions,
+            contentType === 'definitions' ? item.paragraphTranslations : undefined
         );
         card.append(questionOrDefinition);
 

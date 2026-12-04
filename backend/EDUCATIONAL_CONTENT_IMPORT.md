@@ -9,6 +9,8 @@ Run these in the Neon SQL Editor, in this order:
 
 Each seed is a one-time import for a new database. Do not rerun a seed after administrators have edited records, because it adds duplicate rows. The import includes 4,729 records: Grade 10 (1,188), Grade 11 (1,380), and Grade 12 (2,161). Grade 12 includes 13 old-question chapter summaries and 23 paper/sample entries.
 
+Grade 12 definition translations are stored alongside their source paragraphs in `G12def-data.js`. The seed builder also generates the customer-side `G12def-translations.js` overlay, which displays those translations after the corresponding English paragraphs in green without requiring a database migration.
+
 ## Replace Grade 12 calculations in an existing database
 
 Run only the latest scoped replacement migration in Neon SQL Editor: `migrations/021_rebuild_g12_calculations_worked_example_layout.sql`. It includes the DOCX content, grouped equation layout, and Burmese question translations, and supersedes migrations 019 and 020 for this content. It replaces only rows with `grade=12` and `category='calculations'`, in one transaction, and then returns the per-chapter counts. It does not touch other Grade 12 categories or any other grade. Expected calculation counts are 225 total across Chapters 1–13.
