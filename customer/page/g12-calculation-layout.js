@@ -28,6 +28,23 @@
     return range.cloneContents();
   };
 
+  const mergeEquationContinuations = (card) => {
+    card.querySelectorAll('.equation-lines').forEach((lines) => {
+      const equations = [...lines.querySelectorAll(':scope > .equation')];
+      for (let index = 0; index < equations.length - 1; index += 1) {
+        const left = equations[index];
+        const right = equations[index + 1];
+        const leftText = left.textContent.trim();
+        const rightText = right.textContent.trim();
+        if (!leftText || leftText.includes('=') || /[.!?:]$/.test(leftText) || !rightText.startsWith('=')) continue;
+        left.append(document.createTextNode(' '));
+        while (right.firstChild) left.append(right.firstChild);
+        right.remove();
+        equations.splice(index + 1, 1);
+      }
+    });
+  };
+
   // Separate known values that were typed on the same DOCX line as the
   // unknowns, without flattening native MathML into plain text.
   document.querySelectorAll('.g12-calculation-card .given-list .find-values > div').forEach((row) => {
@@ -56,6 +73,12 @@
   });
 
   cards.forEach((card) => {
+    mergeEquationContinuations(card);
+    if (card.dataset.answerKind === 'short') {
+      card.querySelector('.result-card')?.remove();
+      return;
+    }
+
     const parts = new Map([...card.querySelectorAll('.problem-question .numbered-question')].map((part) => [
       part.querySelector('.question-index')?.textContent.trim().replace(/[()]/g, '').toLowerCase(),
       part.querySelector('span:last-child')?.textContent.trim() || ''
@@ -108,39 +131,50 @@
       if (/(?:phi|ϕ|φ)/.test(normalized)) return 'phi';
       return normalized.replace(/[^a-zα-ω]/g, '');
     };
+    const isVariableLabel = (value) => {
+      const words = value.trim().split(/\s+/);
+      return words.length <= 2 && value.length <= 30 && /[a-zα-ωϕφ]/i.test(value);
+    };
     card.querySelectorAll('.solution-step').forEach((step) => {
       const stepLabel = step.querySelector('.step-number')?.textContent.trim().toLowerCase() || '';
       const part = stepLabel.match(/^\(?((?:i{1,3}|iv|v|vi{0,3}|ix|x|[a-z]))\)?$/i)?.[1] || '';
       let activeVariable = '';
+      let activeLabel = '';
+      const stepAnswers = new Map();
       step.querySelectorAll('.equation').forEach((equation) => {
         const lhs = equation.querySelector('.equation-left')?.textContent.trim()
           || equation.textContent.split('=')[0].trim();
         if (equation.querySelector('.equation-equals') || equation.textContent.includes('=')) {
           const normalized = normalizeVariable(lhs);
-          if (normalized) {
+          if (normalized && (requested.has(normalized) || (!requested.size && isVariableLabel(lhs)))) {
             activeVariable = normalized;
+            activeLabel = lhs;
           }
         } else {
           const standalone = normalizeVariable(equation.textContent);
-          if (requested.has(standalone)) activeVariable = standalone;
+          if (requested.has(standalone)) {
+            activeVariable = standalone;
+            activeLabel = equation.textContent.trim();
+          }
         }
-        if (!activeVariable || !requested.has(activeVariable) || !equation.querySelector('strong')) return;
+        if (!activeVariable || (requested.size && !requested.has(activeVariable))) return;
         const right = equation.querySelector('.equation-right');
+        if (!right || !/\d/.test(right.textContent)) return;
         const value = document.createElement('span');
         const finalValue = [...equation.querySelectorAll('strong')].at(-1);
-        const walker = right ? document.createTreeWalker(right, NodeFilter.SHOW_TEXT) : null;
+        const walker = document.createTreeWalker(right, NodeFilter.SHOW_TEXT);
         let lastEquals = null;
         let textNode;
         while (walker && (textNode = walker.nextNode())) {
           const index = textNode.textContent.lastIndexOf('=');
           if (index >= 0) lastEquals = { node: textNode, index };
         }
-        if (lastEquals && right?.lastChild) {
+        if (lastEquals && right.lastChild) {
           const range = document.createRange();
           range.setStart(lastEquals.node, lastEquals.index + 1);
           range.setEndAfter(right.lastChild);
           value.append(range.cloneContents());
-        } else if (finalValue && right?.contains(finalValue) && right.lastChild) {
+        } else if (finalValue && right.contains(finalValue) && right.lastChild) {
           const firstValue = right.querySelector('strong') || finalValue;
           const range = document.createRange();
           range.setStartBefore(firstValue);
@@ -151,9 +185,15 @@
         } else if (right) {
           [...right.childNodes].forEach((child) => value.append(child.cloneNode(true)));
         }
-        const key = `${part}:${activeVariable}`;
-        if (value.textContent.trim()) equationAnswers.set(key, { part, variable: activeVariable, value });
+        if (value.textContent.trim() && /\d/.test(value.textContent)) {
+          stepAnswers.set(activeVariable, { part, variable: activeLabel, value });
+        }
       });
+      if (requested.size) {
+        stepAnswers.forEach((answer, variable) => equationAnswers.set(`${part}:${variable}`, answer));
+      } else if (activeVariable && stepAnswers.has(activeVariable)) {
+        equationAnswers.set(`${part}:${activeVariable}`, stepAnswers.get(activeVariable));
+      }
     });
 
     let resultCard = card.querySelector('.result-card');
@@ -199,6 +239,9 @@
           return;
         }
         if (answers.length === 1) {
+          const label = matchingRows[0].querySelector('span');
+          const answerVariable = answers[0].variable === 'phi' ? 'φ' : answers[0].variable;
+          if (label) label.textContent = part ? `(${part}) ${answerVariable}` : answerVariable;
           const result = matchingRows[0].querySelector('strong');
           if (result) {
             result.replaceChildren();
@@ -215,5 +258,12 @@
       heading.textContent = 'အဖြေ';
       resultCard.prepend(heading);
     }
+    const quantity = questionText.match(/\b(fraction|percentage|percent|ratio|height|distance|velocity|acceleration|force|work|energy|power|pressure|mass|temperature|frequency|current|voltage|resistance|angle|time|revolution|speed|momentum|torque|density|volume|refractive index|wavelength|intensity|binary fraction|decimal equivalent)\b/i)?.[1];
+    resultCard.querySelectorAll('.result-row').forEach((row) => {
+      const label = row.querySelector('span');
+      if (!label || !/^(?:result|answer)$/i.test(label.textContent.trim())) return;
+      const variable = requested.size === 1 ? [...requested][0] : '';
+      label.textContent = variable || quantity || 'Final value';
+    });
   });
 })();

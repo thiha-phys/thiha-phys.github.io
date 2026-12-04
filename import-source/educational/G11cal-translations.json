@@ -1,11 +1,13 @@
 {
   "84": {
     "statement": "အဆင့် stair နှစ်ခုတစ်ပြိုင်တက်ပြီးအချိန်တူတူအထိအထွတ်ရောက်သော ကျောင်းသားနှစ်ဦး၏ weightမတူသည်။ မည်သူက power ပိုလုပ်မည်နည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "P = W/t = mgh/t = wh/t ဖြစ်သည် (w = mg)။ h နှင့် t သည် constant ဖြစ်သောကြောင့် power သည် weight နှင့် တိုက်ရိုက်အချိုးကျသည်။ ထို့ကြောင့် weight ပိုကြီးသော student သည် power ပိုမိုသုံးစွဲသည်။"
   },
   "85": {
     "statement": "လုပ်ခဲ့သော work ပမာဏအရ wagesပေးခြင်းနှင့် powerအရ wagesပေးခြင်းအနက် မည်သည့်နည်းကပိုအားသာသနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "လုပ်ပြီးသော work ပမာဏအလိုက် wages ပေးခြင်းသည် ပိုအားသာသည်။ P = W/t ဖြစ်သောကြောင့် W = Pt ဖြစ်ပြီး power constant ဖြစ်လျှင် W ∝ t ဖြစ်သည်။ power တူညီနေစဉ် အလုပ်လုပ်ချိန် ပိုကြာလေ work ပိုများလေဖြစ်ပြီး၊ အချိန်တိုလျှင် work နည်းသည်။"
   },
   "86": {
     "statement": "70 kg manသည် 3 m မြင့်သော stairကို 2 sအတွင်းတက်သည်။",
@@ -67,11 +69,13 @@
   },
   "96": {
     "statement": "ပထမ worker၏ work rateသည် ဒုတိယ workerထက်နှစ်ဆဖြစ်သည်။ ဒုတိယ worker၏နေ့လုပ်ချိန်သည် ပထမ worker၏နေ့လုပ်ချိန်၏ ၂.၅ ဆဖြစ်သည်။ မည်သူကပိုလုပ်နိုင်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "ဒုတိယ worker သည် ပိုကောင်းသော worker ဖြစ်သည်။"
   },
   "97": {
     "statement": "100% efficiency ရှိသော machineတည်ဆောက်နိုင်သလား။ ရှင်းပြပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "မဖြစ်နိုင်ပါ။ input work သည် output work ထက် အမြဲပိုများသည်၊ သို့မဟုတ် output work သည် input work ထက် အမြဲနည်းသည်။ ထို့ကြောင့် efficiency 100% ရှိသော machine ကို တည်ဆောက်၍ မရပါ။"
   },
   "98": {
     "statement": "Block-and-tackleဖြင့် 720 N loadကို effort 200 Nဖြင့်liftနိုင်သည်။ Mechanical advantageကိုရှာပါ။",
@@ -121,7 +125,8 @@
   },
   "103": {
     "statement": "Elastic bodyများ၏ elastic limitမတူကြသလား။ Threadsနှင့် rubber bandsတွင် elasticityရှိသလား။",
-    "parts": []
+    "parts": [],
+    "answer": "elastic body အမျိုးအစားမတူလျှင် elastic limit လည်း မတူပါ။ thread များနှင့် rubber band များတွင်လည်း elasticity ရှိနိုင်သည်။"
   },
   "104": {
     "statement": "Unstretched spring၏အလျားသည် 12.0 cm ဖြစ်သည်။ Spring constantသည် 100 N m⁻¹ ဖြစ်လျှင် အလျားကို 15 cm ထိတိုးရန်လိုအပ်သော loadကိုရှာပါ။",
@@ -137,15 +142,18 @@
   },
   "107": {
     "statement": "Renewable နှင့် non-renewable energyဆိုတာဘာလဲ။",
-    "parts": []
+    "parts": [],
+    "answer": "Renewable energy သည် မကုန်ခန်းနိုင်သော သို့မဟုတ် နှစ်ထောင်ပေါင်းများစွာမှ နှစ်သန်းပေါင်းများစွာအတွင်း ပြန်လည်ဖြည့်တင်းနိုင်သော အရင်းအမြစ်များမှ ရရှိသည်။ ၎င်းသည် ပတ်ဝန်းကျင်အတွက် ဘေးကင်းသည်။ Non-renewable energy သည် ကုန်ခန်းသွားမည့် သို့မဟုတ် ထိုကာလအတွင်း ပြန်လည်ဖြည့်တင်းမရနိုင်သော အရင်းအမြစ်များမှ ရရှိပြီး ပတ်ဝန်းကျင်အတွက် မဘေးကင်းပါ။"
   },
   "108": {
     "statement": "Renewable energy sources အမည်များကိုရေးပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "နေရောင်ခြည်စွမ်းအင်၊ လေစွမ်းအင်၊ ဒီရေစွမ်းအင်၊ ရေအားစွမ်းအင်နှင့် မြေအောက်အပူစွမ်းအင်တို့ဖြစ်သည်။"
   },
   "109": {
     "statement": "အဘယ်ကြောင့် energy unitကို heat unitအဖြစ်အသုံးပြုနိုင်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "heat သည် energy ၏ ပုံစံတစ်မျိုးဖြစ်သောကြောင့် heat ကို energy unit ဖြင့် တိုင်းတာနိုင်သည်။"
   },
   "110": {
     "statement": "2 Btu သည် kilocalorie မည်မျှနှင့်ညီမည်နည်း။",
@@ -153,11 +161,13 @@
   },
   "111": {
     "statement": "Substance၏ temperature မည်သည့်အခါတိုးမည်နည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "substance တစ်ခု၏ internal energy တိုးလာသောကြောင့် ၎င်း၏ temperature တိုးလာသည်။"
   },
   "112": {
     "statement": "Gasကို heatပေးလျှင် internal energyမည်သို့ပြောင်းမည်နည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "gas ကို အပူပေးသောအခါ ၎င်း၏ internal energy တိုးလာသည်။"
   },
   "113": {
     "statement": "Eggတွင် average food energy 8×10⁴ cal ရှိသည်။ Physical science၌ calorieကို thermal unitအဖြစ်ယူလျှင် egg၏ energyကို joulesဖြင့်ဖော်ပြပါ။ (1 cal = 4.184 J)",
@@ -165,7 +175,8 @@
   },
   "114": {
     "statement": "Thermal energyနှင့် temperature changeတို့၏ဆက်စပ်ပုံကိုရှင်းပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "substance တစ်ခု၏ temperature တိုးလာသောအခါ ၎င်း၏ thermal energy လည်း တိုးလာသည်။"
   },
   "115": {
     "statement": "Iron pieceကို 70 °C မှ 40 °C သို့coolလျှင် released thermal energyသည် 700 J ဖြစ်သည်။ ၎င်း၏ thermal capacityကိုရှာပါ။",
@@ -177,11 +188,13 @@
   },
   "117": {
     "statement": "Large lakeနားရှိဒေသ၏ climateကို water၏ specific heat capacityမည်သို့ညှိနှိုင်းသနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "water ၏ specific heat capacity သည် land နှင့် air ထက် များစွာမြင့်သည်။ temperature တူညီစွာ မြင့်တက်ရန် water သည် heat ပိုမိုစုပ်ယူရသည်။ ထို့ကြောင့် water သည် ဖြည်းဖြည်းပူလာပြီး ဖြည်းဖြည်းအေးလာကာ ကြီးမားသော lake အနီးရှိ ဒေသ၏ အပူချိန်အလွန်အမင်း ပြောင်းလဲမှုများကို လျှော့ချပေးပြီး ရာသီဥတုကို မျှတစေသည်။"
   },
   "118": {
     "statement": "Massတူညီသော copperနှင့် iron samplesကို heatတူတူပေးလျှင် temperaturesမတူ။ မည်သည့်sample temperatureပိုမြင့်မည်နည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "ရရှိသော heat သည် copper နှင့် iron နှစ်ခုစလုံးအတွက် တူညီပြီး mass လည်း တူညီသောကြောင့် c_copper ΔT_copper = c_iron ΔT_iron ဖြစ်သည်။ copper ၏ specific heat capacity သည် iron ထက် နည်းသောကြောင့် copper ၏ temperature change ပိုကြီးသည်။ ထို့ကြောင့် copper သည် ပိုမြင့်သော temperature သို့ ရောက်သည်။"
   },
   "119": {
     "statement": "220 g water၏ temperatureကို 25 °C မှ 100 °C သို့တိုးရန်လိုအပ်သော heatပမာဏကိုရှာပါ။ Water၏ specific heat capacityသည် 4184 J kg⁻¹ K⁻¹ ဖြစ်သည်။",
@@ -201,11 +214,13 @@
   },
   "123": {
     "statement": "0 °C ရှိ waterမှ heatကိုဖယ်ရှားနိုင်သလား။",
-    "parts": []
+    "parts": [],
+    "answer": "ရေသည် ice အဖြစ် ပြောင်းလဲသောအခါ heat ထုတ်လွှတ်သောကြောင့် 0 °C ရှိသော water မှ heat ကို ထုတ်ယူနိုင်သည်။"
   },
   "124": {
     "statement": "100 °C ရှိ steamက 100 °C ရှိ hot waterထက်အဘယ်ကြောင့်ပိုလောင်ကျွမ်းနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "100 °C ရှိသော steam တွင် 100 °C ရှိသော water ထက် heat ပိုများစွာ ပါဝင်သည်။ အကြောင်းမှာ water ၏ specific latent heat of vaporization သည် အလွန်ကြီးမားသောကြောင့်ဖြစ်သည်။"
   },
   "125": {
     "statement": "100 °C ရှိ water 5 kg ကို steamသို့ပြောင်းရန်မည်မျှ heatလိုမည်နည်း။ (Specific latent heat of vaporization Lv = 2.255×10⁶ J kg⁻¹)",
@@ -253,15 +268,18 @@
   },
   "136": {
     "statement": "Pressureအပေါ်မူတည်၍ ice melting pointနှင့် water boiling point မည်သို့ပြောင်းသနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "pressure တိုးလာသောအခါ ice ၏ melting point လျော့ကျသည်။ pressure တိုးလာသောအခါ water ၏ boiling point တိုးလာသည်။"
   },
   "137": {
     "statement": "Stationary wavesကို မည်သို့ဖန်တီးနိုင်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "string ၏ တစ်ဖက်ကို electric vibrator ၏ တုန်ခါနေသော arm တွင် ချည်ပြီး အခြားတစ်ဖက်ကို လက်ဖြင့်ကိုင်ထားသည်။ string ကို တင်းတင်းကိုင်ထားစဉ် electric vibrator ကို ဖွင့်လိုက်လျှင် string တုန်ခါလာသည်။ incident wave သည် vibrator မှ လက်ဘက်သို့ သွားပြီး reflected wave သည် လက်မှ vibrator ဘက်သို့ ပြန်သွားသည်။ ထို wave နှစ်ခု superposition ဖြစ်ရာမှ stationary wave ဖြစ်ပေါ်သည်။"
   },
   "138": {
     "statement": "Stationary waveတွင် antinodeနှင့် node များကိုမည်သို့ဖန်တီးသနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "constructive interference ဖြစ်ပြီး resultant wave ၏ amplitude အကြီးဆုံးဖြစ်သော နေရာတွင် antinode ဖြစ်ပေါ်သည်။ destructive interference ဖြစ်ပြီး resultant wave ၏ amplitude သုညဖြစ်သော နေရာတွင် node ဖြစ်ပေါ်သည်။"
   },
   "139": {
     "statement": "Stationary waveတွင်ရွေ့လျားမှုမရှိသော pointsရှိသည်။",
@@ -274,7 +292,19 @@
         "label": "ii",
         "text": "ဆက်စပ်သော pointsနှစ်ခုကြား distanceနှင့် wavelength၏ဆက်နွယ်မှု"
       }
-    ]
+    ],
+    "answer": {
+      "parts": [
+        {
+          "label": "i",
+          "text": "မရွေ့လျားသော အမှတ်များကို node များဟုခေါ်သည်။"
+        },
+        {
+          "label": "ii",
+          "text": "ဆက်တိုက်ရှိသော node နှစ်ခုကြား အကွာအဝေးသည် wavelength ၏ တစ်ဝက် (λ/2) ဖြစ်သည်။"
+        }
+      ]
+    }
   },
   "140": {
     "statement": "Stretched stringရှိ stationary wave၏ consecutive nodesကြား distanceသည် 0.5 m ဖြစ်သည်။",
@@ -295,11 +325,13 @@
   },
   "142": {
     "statement": "Both ends firmly fixed ရှိ stringထဲဖန်တီးသော stationary wave၏ velocityသည် tensionနှင့် mass per unit lengthအပေါ်မည်သို့မူတည်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "v = √(T/μ) ဖြစ်သောကြောင့် string ထဲရှိ stationary wave ၏ velocity သည် tension ၏ square root နှင့် တိုက်ရိုက်အချိုးကျပြီး string ၏ mass per unit length ၏ square root နှင့် ပြောင်းပြန်အချိုးကျသည်။"
   },
   "143": {
     "statement": "Stretched stringအတွက် f–T ဆက်နွယ်မှုကိုကောင်းစွာဖော်ပြသော graphကိုဆွဲပါ။ (f = string frequency၊ T = tension)",
-    "parts": []
+    "parts": [],
+    "answer": "string ၏ frequency သည် tension ၏ square root နှင့် တိုက်ရိုက်အချိုးကျသည်။ n၊ l နှင့် μ တို့သည် constant ဖြစ်သည်။"
   },
   "144": {
     "statement": "Grand piano၏အရှည်ဆုံးstring၏ပထမ harmonics သုံးခု frequencyကိုရှာပါ။ Stringအလျား = 1.98 m၊ wave velocity = 130 m s⁻¹။",
@@ -323,7 +355,8 @@
   },
   "149": {
     "statement": "Sound velocityတိုးလာလျှင် organ pipe၏ fundamental frequencyကိုမည်သို့ပြောင်းသနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "closed organ pipe အတွက် f₁ = v/(4l) ဖြစ်ပြီး open organ pipe အတွက် f₁ = v/(2l) ဖြစ်သည်။ f₁ သည် fundamental frequency ဖြစ်သည်။ l constant ဖြစ်သောကြောင့် f₁ ∝ v ဖြစ်ပြီး sound ၏ velocity တိုးလာလျှင် fundamental frequency လည်း တိုးလာသည်။"
   },
   "150": {
     "statement": "အလျား 4.5 m၊ diameter 2.5 cm ရှိ open tube၏ fundamental frequencyကိုရှာပါ။ (Sound velocity = 340 m s⁻¹)",
@@ -388,11 +421,13 @@
   },
   "4": {
     "statement": "Projectile၏ horizontal motionကို uniform motionအဖြစ်ယူဆရသည့်အကြောင်းဘာကြောင့်နည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "Air resistance ကို လျစ်လျူရှုသောအခါ projectile အပေါ် horizontal force မသက်ရောက်ပါ။ projectile ၏ velocity ၏ horizontal component သည် constant ဖြစ်သည် (v₀ₓ = vₓ)။ ထို့ကြောင့် projectile ၏ horizontal motion ကို uniform motion ဟု ယူဆသည်။"
   },
   "5": {
     "statement": "အဘယ်အခြေအနေများတွင် two-dimensional motionနှင့် one-dimensional acceleration ဖြစ်နိုင်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "Air resistance ကို လျစ်လျူရှုပြီး object အပေါ် gravitational force တစ်မျိုးတည်းသာ သက်ရောက်သောအခါ two-dimensional motion ဖြစ်သော်လည်း one-dimensional acceleration ရနိုင်သည်။"
   },
   "6": {
     "statement": "Objectတစ်ခုကို 30° launch angleနှင့် initial speed 40 m s⁻¹ ဖြင့် upward ပစ်သည်။",
@@ -483,7 +518,8 @@
   },
   "20": {
     "statement": "Forceနှင့် displacementသည် vector quantitiesဖြစ်သော်လည်း workသည် scalar quantityဖြစ်ရသည့်အကြောင်းပြပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "work သည် force နှင့် displacement တို့၏ scalar product ဖြစ်သောကြောင့် scalar quantity ဖြစ်သည်။"
   },
   "21": {
     "statement": "A⃗ နှင့် B⃗၏ magnitudeများသည် 5 unitsနှင့် 8 units၊ ၎င်းတို့အကြား angleသည် 60°ဖြစ်သည်။",
@@ -500,11 +536,13 @@
   },
   "22": {
     "statement": "Force၏ turning effectကိုတိုင်းတာသော quantityမည်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "force ၏ turning effect ကို တိုင်းတာသော quantity သည် moment of force (torque) ဖြစ်သည်။"
   },
   "23": {
     "statement": "Force၏ turning effectပိုကြီးစေရန် applied forceကိုမည်သို့သက်ရောက်စေရမည်နည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "force ၏ turning effect ပိုကြီးစေရန် force ကို fulcrum မှ ပိုဝေးသောနေရာတွင် သက်ရောက်စေပြီး r နှင့် perpendicular (θ = 90°) ဖြစ်အောင် သက်ရောက်စေရမည်။"
   },
   "24": {
     "statement": "Beam AB၏အလျားသည် 2 m၊ point Bတွင်သက်ရောက်သော force Fသည် 10 N ဖြစ်သည်။ ပုံတွင် point Aအကြောင်း moment armနှင့် torque (moment of force)၏ magnitudeကိုရှာပါ။",
@@ -533,7 +571,8 @@
   },
   "28": {
     "statement": "Moment of inertia၏ physical meaningကိုဖော်ပြပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "moment of inertia ဆိုသည်မှာ object ၏ rotational motion အခြေအနေ ပြောင်းလဲမှုကို ခုခံနိုင်စွမ်းကို တိုင်းတာသော ပမာဏဖြစ်သည်။"
   },
   "29": {
     "statement": "Rodကို perpendicular axisဖြင့် centerနှင့် one endတွင်လှည့်နိုင်သည်။",
@@ -562,11 +601,13 @@
   },
   "33": {
     "statement": "Parallel forces များသက်ရောက်နေသော body၏ static equilibrium conditionsကိုဖော်ပြပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "static equilibrium အတွက် body အပေါ်ရှိ resultant force သည် သုညဖြစ်ရပြီး resultant torque သည်လည်း သုညဖြစ်ရမည်။"
   },
   "34": {
     "statement": "Constant angular velocityဖြင့်လည်နေသော rotating objectပေါ်တွင် net torqueရှိသလား။",
-    "parts": []
+    "parts": [],
+    "answer": "မရှိပါ။ v သည် constant ဖြစ်သောကြောင့် a = 0 နှင့် ∑F = 0 ဖြစ်သည်။"
   },
   "35": {
     "statement": "Negligible massရှိ half-metre ruleဖြင့် turning effect experimentပြုလုပ်သည်။",
@@ -621,11 +662,13 @@
   },
   "41": {
     "statement": "Ice skaterသည် armနှင့် legကိုခန္ဓာကိုယ်နီးစွာပိတ်တွန့်ထားလျှင် angular velocityမည်သို့ပြောင်းမည်နည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "ice skater က လက်များနှင့် ခြေများကို ကိုယ်နားသို့ ဆွဲကပ်ခေါက်လိုက်သောအခါ angular velocity ပိုကြီးလာသည်။"
   },
   "42": {
     "statement": "Objectတစ်ခုသည် angular speed ωဖြင့်လည်သည်။ External torqueမသက်ရောက်ဘဲ moment of inertiaကို2ဆတိုးလျှင် angular speedအသစ်ကိုရှာပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "angular speed သည် မူလတန်ဖိုး၏ တစ်ဝက်သို့ လျော့ကျမည်။"
   },
   "43": {
     "statement": "Mass30 kgရှိ childသည် 1 rad s⁻¹ speedဖြင့်လည်နေသော small merry-go-round၏edgeတွင်ရပ်ထားသည်။ Merry-go-roundသည် radius2.5 m၊ mass100 kgရှိ discဖြစ်သည်။ Childသည် centerဘက်သို့လျှောက်၍ centerမှ0.5 mအကွာတွင်ရပ်လျှင် merry-go-round၏ angular velocityကိုရှာပါ။ (Frictionကိုလျစ်လျူရှုပါ။)",
@@ -633,15 +676,18 @@
   },
   "44": {
     "statement": "Atmospheric pressureသည် မည်သည့်factorsအပေါ်မူတည်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "atmospheric pressure သည် နေရာဒေသနှင့် အချိန်ပေါ် မူတည်သည်။"
   },
   "45": {
     "statement": "Atmospheric pressureကိုအဘယ်ကြောင့်ခံနိုင်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "ကျွန်ုပ်တို့၏ ကိုယ်ခန္ဓာတွင် လေ၊ သွေးကြောများနှင့် body fluid များရှိပြီး ကိုယ်တွင်း pressure သည် အပြင်ဘက် pressure နှင့် နီးပါးတူညီသောကြောင့် pressure များကို ချိန်ညှိပေးနိုင်သည်။"
   },
   "46": {
     "statement": "အဘယ်ကြောင့်နှာခေါင်းသွေးထွက်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "atmospheric pressure နိမ့်သောနေရာတွင် blood pressure သည် atmospheric pressure ထက် မြင့်နေသောကြောင့် နှာခေါင်းသွေးယိုခြင်း ဖြစ်နိုင်သည်။"
   },
   "47": {
     "statement": "Earth surfaceပေါ်ရှိ area 3 m²ကို atmosphereမှသက်ရောက်သော forceကိုရှာပါ။ Earth surfaceရှိ atmospheric pressure၏ magnitudeသည် 100 kN m⁻²ခန့်ဖြစ်သည်။",
@@ -649,7 +695,8 @@
   },
   "48": {
     "statement": "Manနှင့် childသည်အပြိုင်ရပ်လျှင်၎င်းတို့၏ atmospheric pressuresနှင့် forcesကိုနှိုင်းယှဉ်ပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "man နှင့် child တို့သည် တစ်နေရာတည်းတွင် တစ်ချိန်တည်း ရှိနေသောကြောင့် ၎င်းတို့အပေါ် သက်ရောက်သော atmospheric pressure တူညီသည်။ man ၏ အောက်ခံဧရိယာသည် child ထက် ကြီးသောကြောင့်၊ p = F/A သို့မဟုတ် F = pA အရ man အပေါ် သက်ရောက်သော force သည် child အပေါ် သက်ရောက်သော force ထက် ပိုကြီးသည်။"
   },
   "49": {
     "statement": "Glass tube၏ internal diameterကိုပြောင်းလျှင် mercury columnပေါ်မည်သို့သက်ရောက်မည်နည်း။",
@@ -662,7 +709,8 @@
         "label": "ii",
         "text": "internal diameterအနည်းငယ်ပိုကြီးသောအခါ"
       }
-    ]
+    ],
+    "answer": "အခြေအနေနှစ်မျိုးစလုံးတွင် သက်ရောက်မှုမရှိပါ။ mercury column သည် မပြောင်းလဲဘဲ ရှိနေမည်။"
   },
   "50": {
     "statement": "2 atm pressureကို mmHgနှင့် barsဖြင့်ဖော်ပြပါ။",
@@ -678,7 +726,8 @@
   },
   "53": {
     "statement": "Hazardous substanceဖြစ်သော mercuryကို waterအစား barometerတွင်သုံးရသည့်အကြောင်းဘာကြောင့်နည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "ပင်လယ်ရေမျက်နှာပြင်တွင် mercury သုံးလျှင် column အမြင့်သည် 0.76 m ဖြစ်သော်လည်း water သုံးလျှင် 10.336 m ဖြစ်သည်။ water column သည် လက်တွေ့အသုံးပြုရန် အလွန်ရှည်သောကြောင့် barometer တွင် mercury ကို သုံးသည်။"
   },
   "54": {
     "statement": "5.0 cm mercuryနှင့်တူညီသော pressureရှိ turpentine column heightကိုရှာပါ။ (Turpentine density = 840 kg m⁻³, mercury density = 13600 kg m⁻³)",
@@ -690,11 +739,13 @@
   },
   "56": {
     "statement": "Liquid pressureသည်မည်သည့်factorsအပေါ်မူတည်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "p = ρgh ဖြစ်သောကြောင့် liquid အတွင်းရှိ pressure သည် liquid ၏ density (ρ) နှင့် liquid ၏ depth (h) ပေါ် မူတည်သည်။"
   },
   "57": {
     "statement": "Dam၏အထူသည်အောက်ဘက်သို့တိုးလာရသည့်အကြောင်းရှင်းပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "ရေ ပိုနက်လာလေလေ ရေ၏ pressure ပိုများလာလေလေဖြစ်သည်။ ပိုများသော pressure ကို ခံနိုင်ရန် dam နံရံကို ပိုထူရန်လိုသည်။ ထို့ကြောင့် dam သည် အောက်ဘက်သို့ ဆင်းလေလေ ပိုထူလာသည်။"
   },
   "58": {
     "statement": "Tankအောက်ခြေရှိ total pressureသည်3 atmဖြစ်သည်။ Tankထဲwaterကိုမည်သည့်heightထိfilledထားသနည်း။",
@@ -714,7 +765,8 @@
   },
   "62": {
     "statement": "Manometerတွင် liquid levelsနှစ်ခုကြား height differenceသည် tube diameterအပေါ်မူတည်သလား။",
-    "parts": []
+    "parts": [],
+    "answer": "မဟုတ်ပါ။ manometer ရှိ အရည်မျက်နှာပြင်နှစ်ခုကြား အမြင့်ကွာခြားချက်သည် tube ၏ diameter ပေါ် မူတည်ခြင်းမရှိပါ။"
   },
   "63": {
     "statement": "Mercury manometerကို gas supplyနှင့်ချိတ်ထားသည်။ Mercury column height differenceသည်5 cmဖြစ်လျှင် gas pressureကိုတွက်ပါ။ Mercury density=13.6×10³ kg m⁻³။",
@@ -722,19 +774,23 @@
   },
   "64": {
     "statement": "Fishသည် bucket of waterအောက်ခြေတွင်အနားယူပြီး bucketကို scaleဖြင့်ချိန်နေသည်။ Fishကူးသန်းလျှင် scale readingပြောင်းမည်လား။ ရှင်းပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "မပြောင်းလဲပါ။ fish သည် ရေကူးစတင်သော်လည်း ၎င်း၏ weight မပြောင်းလဲသောကြောင့် scale reading သည် မပြောင်းလဲပါ။"
   },
   "65": {
     "statement": "Beakerနှင့်waterကို panတစ်ဖက်တွင်weightနှင့် balanceထားသည်။ Beakerကိုမထိဘဲ fingerကို waterထဲနှစ်မြုပ်လျှင်မည်သို့ဖြစ်မည်နည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "လက်ချောင်းကို ရေထဲနှစ်လိုက်သောအခါ ရေသည် လက်ချောင်းအပေါ်သို့ upward thrust သက်ရောက်စေသည်။ ထို့ကြောင့် balance သည် မညီမျှတော့ပါ။"
   },
   "66": {
     "statement": "Bodyကို liquidထဲနှစ်မြုပ်လျှင် weightလျော့ရသည့်အကြောင်းရှင်းပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "body ကို liquid ထဲနှစ်သောအခါ liquid ၏ upward thrust သက်ရောက်သောကြောင့် body ၏ apparent weight လျော့နည်းသည်။"
   },
   "67": {
     "statement": "Bodyတစ်ခု liquidပေါ်တွင်floatနိုင်ရန်မည်သည့်အခြေအနေလိုအပ်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "body အပေါ်သက်ရောက်သော upward thrust သည် ၎င်း၏ weight နှင့် တူညီပါက body သည် liquid ပေါ်တွင် ပေါ်နိုင်သည်။"
   },
   "68": {
     "statement": "Body weightသည် airတွင်300 N၊ waterထဲနှစ်မြုပ်လျှင်200 Nဖြစ်သည်။ Densityနှင့် volumeကိုရှာပါ။",
@@ -746,15 +802,18 @@
   },
   "70": {
     "statement": "Steel blockသည် mercuryတွင်floatပြီး waterတွင်sinkသည်။ Steel shipသည် waterတွင်ဘယ်လိုfloatနိုင်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "သင်္ဘောသည် အတွင်းပိုင်းအခေါင်းဖြစ်ပြီး steel ထက် လေ ပိုများစွာပါဝင်သည်။ ထို့ကြောင့် သင်္ဘော၏ ပျမ်းမျှ density သည် ရေ၏ density ထက် နည်းပြီး steel ship သည် ရေပေါ်တွင် ပေါ်နိုင်သည်။"
   },
   "71": {
     "statement": "Ocean-linerကို Yangon portတွင်loadedထားသည်။ Oceanထဲရောက်လျှင်ပိုနက်မည်လား။ (Seawater densityသည် freshwaterထက်ကြီးသည်)",
-    "parts": []
+    "parts": [],
+    "answer": "seawater ၏ density သည် freshwater ထက် ပိုကြီးသောကြောင့် ρ_sea > ρ_fresh ဖြစ်သည်။ ocean-liner ၏ volume နှင့် density သည် seawater နှင့် freshwater တွင် မပြောင်းလဲသောကြောင့် submerged volume သည် density နှင့် ပြောင်းပြန်အချိုးကျပြီး V_s,sea < V_s,fresh ဖြစ်သည်။ ထို့ကြောင့် ocean-liner သည် ပင်လယ်တွင် ပိုနက်အောင် နစ်မသွားပါ။"
   },
   "72": {
     "statement": "Swimming poolထက် seaတွင်floatပိုလွယ်ရသည့်အကြောင်းရှင်းပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "seawater ၏ density သည် freshwater ထက် ပိုကြီးသည်။ ထို့ကြောင့် တူညီသော body အတွက် ပေါ်နေသောအပိုင်းနှင့် ရေမြုပ်နေသော volume တို့သည် ပြောင်းပြန်ဆက်နွယ်ပြီး ပင်လယ်ရေထဲတွင် ရေပေါ်နေရန် ပိုလွယ်သည်။"
   },
   "73": {
     "statement": "Icebergသည် freshwater iceဖြစ်ပြီး density 0.92×10³ kg m⁻³၊ 0 ℃ဖြစ်သည်။ Ocean water densityသည်1.025×10³ kg m⁻³ခန့်ဖြစ်သည်။ Iceberg၏မည်သည့်အချိုးသည်surfaceအောက်တွင်ရှိမည်နည်း။",
@@ -791,7 +850,8 @@
   },
   "79": {
     "statement": "နေ့စဉ်ဘဝတွင် Pascal’s lawအပေါ်အခြေခံသော machinesမည်သို့နည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "Pascal's law ကို အခြေခံအသုံးပြုသော စက်များမှာ hydraulic brake၊ hydraulic press၊ hydraulic lift၊ hydraulic jack၊ hydraulic dental chair၊ hydraulic office chair နှင့် hydraulic bulldozer တို့ဖြစ်သည်။"
   },
   "80": {
     "statement": "Hydraulic lift၏ small piston areaသည်3×10⁻⁴ m²၊ large piston areaသည်2×10⁻² m²ဖြစ်သည်။ Weight15 kNရှိloadliftရန် small pistonပေါ်သက်ရောက်ရမည့် downward forceကိုရှာပါ။",
@@ -835,111 +895,127 @@
       }
     ]
   },
-  "160": {
-    "statement": "အလင်း၏ သဘောသဘာဝနှင့် ပတ်သက်၍ ဒဿက ၁၇ ရာစု အလယ်ပိုင်းတွင် မိတ်ဆက်ခဲ့သော theory နှစ်မျိုး၏ အမည်များကို ရေးပါ။ ထို theory နှစ်မျိုး၏ အဓိကကွာခြားချက်မည်နည်း။",
-    "parts": []
-  },
-  "161": {
-    "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ A. အလင်းသည် particle nature သာ ရှိသည်။ B. အလင်းသည် wave nature သာ ရှိသည်။ C. အလင်းသည် particle nature နှင့် wave nature နှစ်မျိုးစလုံး ရှိသည်။",
-    "parts": []
-  },
   "162": {
-    "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ A. optical phenomena အားလုံးကို Huygen’s wave theory ဖြင့် ရှင်းပြနိုင်သည်။ B. optical phenomena အားလုံးကို Newton၏ corpuscular theory ဖြင့် ရှင်းပြနိုင်သည်။ C. A နှင့် B တို့ပေးသော statement နှစ်ခုလုံး မှားသည်။",
-    "parts": []
+    "statement": "အလင်း၏ သဘောသဘာဝနှင့် ပတ်သက်၍ ဒဿက ၁၇ ရာစု အလယ်ပိုင်းတွင် မိတ်ဆက်ခဲ့သော theory နှစ်မျိုး၏ အမည်များကို ရေးပါ။ ထို theory နှစ်မျိုး၏ အဓိကကွာခြားချက်မည်နည်း။",
+    "parts": [],
+    "answer": "အလင်း၏ သဘောသဘာဝနှင့်ပတ်သက်သော သီအိုရီနှစ်ခုမှာ Newton ၏ corpuscular theory နှင့် Huygens ၏ wave theory တို့ဖြစ်သည်။ Newton က အလင်းသည် corpuscles ဟုခေါ်သော အမှုန်ငယ်များ စီးဆင်းမှုဖြစ်သည်ဟု အဆိုပြုခဲ့သည်။ Huygens က အလင်းတွင် wave သဘောသဘာဝရှိသည်ဟု အဆိုပြုခဲ့သည်။"
   },
   "163": {
-    "statement": "Newton၏ corpuscular theory ဖြင့် မရှင်းပြနိုင်သော optical phenomena များကို ရေးပါ။",
-    "parts": []
+    "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ A. အလင်းသည် particle nature သာ ရှိသည်။ B. အလင်းသည် wave nature သာ ရှိသည်။ C. အလင်းသည် particle nature နှင့် wave nature နှစ်မျိုးစလုံး ရှိသည်။",
+    "parts": [],
+    "answer": "အဖြေမှန်မှာ (C) ဖြစ်သည်။ အလင်းတွင် particle nature နှင့် wave nature နှစ်မျိုးလုံးရှိသည်။"
   },
   "164": {
-    "statement": "အလင်း၏ bending ကို မမြင်ရဘဲ water waves၏ bending ကို မြင်နိုင်ရခြင်းမှာ အဘယ်ကြောင့်နည်း။",
-    "parts": []
+    "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ A. optical phenomena အားလုံးကို Huygen’s wave theory ဖြင့် ရှင်းပြနိုင်သည်။ B. optical phenomena အားလုံးကို Newton၏ corpuscular theory ဖြင့် ရှင်းပြနိုင်သည်။ C. A နှင့် B တို့ပေးသော statement နှစ်ခုလုံး မှားသည်။",
+    "parts": [],
+    "answer": "အဖြေမှန်မှာ (C) ဖြစ်သည်။ (A) နှင့် (B) တွင် ဖော်ပြထားသော အဆိုနှစ်ခုစလုံး မမှန်ပါ။"
   },
   "165": {
-    "statement": "အရာဝတ္ထုတစ်ခုသည် အလင်း၏ velocity ထက် ကြီးသော velocity ဖြင့် ရွေ့နိုင်သလား။",
-    "parts": []
+    "statement": "Newton၏ corpuscular theory ဖြင့် မရှင်းပြနိုင်သော optical phenomena များကို ရေးပါ။",
+    "parts": [],
+    "answer": "interference၊ diffraction နှင့် polarization of light တို့ကို Newton ၏ corpuscular theory ဖြင့် မရှင်းပြနိုင်ပါ။"
   },
   "166": {
-    "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ c₁ သည်နေမှလာသော အလင်း၏ velocity၊ c₂ သည် candle flame မှလာသော အလင်း၏ velocity ဖြစ်ပါက (A) c₁ > c₂ (B) c₁ < c₂ (C) c₁ = c₂",
-    "parts": []
+    "statement": "အလင်း၏ bending ကို မမြင်ရဘဲ water waves၏ bending ကို မြင်နိုင်ရခြင်းမှာ အဘယ်ကြောင့်နည်း။",
+    "parts": [],
+    "answer": "light ၏ wavelength သည် water wave များ၏ wavelength ထက် အလွန်တိုသောကြောင့် light ၏ ကွေ့သွားမှုကို မမြင်နိုင်ပါ။"
   },
   "167": {
-    "statement": "အလင်း၏ velocity ကို တိုင်းတာရာတွင် Galileo မအောင်မြင်ရခြင်း အကြောင်းမည်နည်း။",
-    "parts": []
+    "statement": "အရာဝတ္ထုတစ်ခုသည် အလင်း၏ velocity ထက် ကြီးသော velocity ဖြင့် ရွေ့နိုင်သလား။",
+    "parts": [],
+    "answer": "မဖြစ်နိုင်ပါ။ မည်သည့် object မဆို light ၏ velocity ထက် ပိုမြန်စွာ မရွေ့လျားနိုင်ပါ။"
   },
   "168": {
+    "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ c₁ သည်နေမှလာသော အလင်း၏ velocity၊ c₂ သည် candle flame မှလာသော အလင်း၏ velocity ဖြစ်ပါက (A) c₁ > c₂ (B) c₁ < c₂ (C) c₁ = c₂",
+    "parts": [],
+    "answer": "အဖြေမှန်မှာ (C) ဖြစ်သည်။ နေမှလာသော အလင်းနှင့် candle flame မှလာသော အလင်းတို့၏ velocity တူညီပြီး c₁ = c₂ ဖြစ်သည်။"
+  },
+  "169": {
+    "statement": "အလင်း၏ velocity ကို တိုင်းတာရာတွင် Galileo မအောင်မြင်ရခြင်း အကြောင်းမည်နည်း။",
+    "parts": [],
+    "answer": "အလွန်တိုတောင်းသော time interval ကို တိုင်းတာရာတွင် သူ၏နည်းလမ်းသည် လုံလောက်စွာ တိကျမှုမရှိသောကြောင့် Galileo သည် light ၏ velocity ကို တိုင်းတာရာတွင် မအောင်မြင်ခဲ့ပါ။"
+  },
+  "170": {
     "statement": "နေနှင့် ကမ္ဘာကြားအကွာအဝေးသည် 1.5 × 10¹¹ m ဖြစ်လျှင် အလင်းသည် နေမှ ကမ္ဘာသို့ ရောက်ရန် မည်မျှကြာသနည်း။",
     "parts": []
   },
-  "169": {
+  "171": {
     "statement": "အလင်း၏ refraction နှင့် reflection တစ်ပြိုင်နက် ဖြစ်နိုင်သလား။ ဖြစ်ပါက ray diagram ဖြင့် သရုပ်ဖော်ပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "ရပါသည်။ light ၏ refraction နှင့် reflection တို့သည် တစ်ပြိုင်နက် ဖြစ်ပေါ်နိုင်သည်။"
   },
-  "170": {
+  "172": {
     "statement": "တုတ်ချောင်း၏ အချို့အပိုင်းကို ရေအောက်တွင် ထားထားသောအခါ တုတ်ချောင်းကွေးပုံကို ပြသရန် ray diagram ဆွဲပါ။",
     "parts": []
   },
-  "171": {
-    "statement": "အလင်းသည် medium တစ်ခုတည်းအတွင်းတွင် refraction ဖြစ်နိုင်သလား။ ရှင်းပြပါ။",
-    "parts": []
-  },
-  "172": {
-    "statement": "အလင်းရောင်တန်းတစ်ခုသည် medium 1 မှ transparent medium 2 သို့ ကျော်လွန်သွားသည်။ medium 2 ရှိ အလင်း၏ speed သည် medium 1 ထက်နည်းပါက ရောင်တန်းသည် normal မျက်နှာသို့ ငုံ့သွားမည်လား။ ray diagram ဆွဲပါ။",
-    "parts": []
-  },
   "173": {
-    "statement": "refraction ဖြစ်စဉ်တွင် အလင်းရောင်တန်းများသည် principle of reversibility of light ကို လိုက်နာသလား။ သင့်တော်သော ray diagram ဖြင့် ရှင်းပြပါ။",
-    "parts": []
+    "statement": "အလင်းသည် medium တစ်ခုတည်းအတွင်းတွင် refraction ဖြစ်နိုင်သလား။ ရှင်းပြပါ။",
+    "parts": [],
+    "answer": "မဖြစ်နိုင်ပါ။ light ၏ refraction သည် optical density မတူသော medium နှစ်ခုကြားသို့ light ဖြတ်သန်းသည့်အခါမှသာ ဖြစ်ပေါ်သည်။ medium တစ်ခုတည်းအတွင်းတွင် light သည် မျဉ်းဖြောင့်အတိုင်း သွားသည်။"
   },
   "174": {
-    "statement": "အလင်းရောင်တန်းသည် optically denser medium မှ less dense medium သို့ ရောက်သောအခါ refracted ray သည် normal မှ ဝေးသို့ ကွေးသွားသလား။",
-    "parts": []
+    "statement": "အလင်းရောင်တန်းတစ်ခုသည် medium 1 မှ transparent medium 2 သို့ ကျော်လွန်သွားသည်။ medium 2 ရှိ အလင်း၏ speed သည် medium 1 ထက်နည်းပါက ရောင်တန်းသည် normal မျက်နှာသို့ ငုံ့သွားမည်လား။ ray diagram ဆွဲပါ။",
+    "parts": [],
+    "answer": "ရပါသည်။ ray သည် normal ဘက်သို့ ကွေ့သွားမည်။ medium 2 တွင် light ၏ speed ပိုနည်းသောကြောင့် medium 2 သည် optical density ပိုများသည်။ optical density ပိုများသော medium တွင် light ၏ speed ပိုနည်းသည်။"
   },
   "175": {
-    "statement": "“The refractive index of glass is 1.5” ဆိုသော စကားရပ်ကို ရှင်းပြပါ။",
-    "parts": []
+    "statement": "refraction ဖြစ်စဉ်တွင် အလင်းရောင်တန်းများသည် principle of reversibility of light ကို လိုက်နာသလား။ သင့်တော်သော ray diagram ဖြင့် ရှင်းပြပါ။",
+    "parts": [],
+    "answer": "AO သည် incident ray ဖြစ်ပြီး OB သည် refracted ray ဖြစ်ပါက i သည် angle of incidence ဖြစ်ကာ r သည် angle of refraction ဖြစ်သည်။ လမ်းကြောင်းကို ပြောင်းပြန်လှန်၍ BO ကို incident ray အဖြစ်ထားလျှင် OA သည် refracted ray ဖြစ်သည်။ ထိုအခါ r သည် angle of incidence ဖြစ်ပြီး i သည် angle of refraction ဖြစ်သည်။"
   },
   "176": {
+    "statement": "အလင်းရောင်တန်းသည် optically denser medium မှ less dense medium သို့ ရောက်သောအခါ refracted ray သည် normal မှ ဝေးသို့ ကွေးသွားသလား။",
+    "parts": [],
+    "answer": "ဟုတ်ပါသည်။ refracted ray သည် normal မှ ဝေးရာသို့ ကွေ့သွားသည်။"
+  },
+  "177": {
+    "statement": "“The refractive index of glass is 1.5” ဆိုသော စကားရပ်ကို ရှင်းပြပါ။",
+    "parts": [],
+    "answer": "glass ထဲရှိ light ၏ velocity နှင့် air ထဲရှိ light ၏ velocity တို့၏ အချိုးသည် 1.5 ဖြစ်သည်။"
+  },
+  "178": {
     "statement": "အလင်းသည် medium အတွင်း၌ 2.3 × 10⁸ m s⁻¹ velocity ဖြင့် သွားပါက ထို medium၏ refractive index ကို ရှာပါ။",
     "parts": []
   },
-  "177": {
+  "179": {
     "statement": "ရေအတွင်းရှိ အလင်းရောင်တန်း၏ wavelength 4.42 × 10⁻⁷ m ဖြစ်သည်။ ထိုရောင်တန်းသည် ice အတွင်းသို့ ရောက်လျှင် wavelength မည်မျှဖြစ်မည်။ (nₙ = 1.33, nice = 1.31)",
     "parts": []
   },
-  "178": {
+  "180": {
     "statement": "လေထဲရှိ အလင်းရောင်တန်း၏ wavelength မှာ 5 × 10⁻⁷ m ဖြစ်သည်။ refractive index 2.42 ရှိ diamond အတွင်းသို့ ထိုရောင်တန်းသည် မည်သည့် velocity ဖြင့် သွားမည်နည်း။ diamond အတွင်းရှိ wavelength ကိုလည်း ရှာပါ။",
     "parts": []
   },
-  "179": {
+  "181": {
     "statement": "Snell’s law အသုံးပြု၍ မည်သည့်အတိုင်းအတာကို သတ်မှတ်နိုင်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "Snell's law ကို အသုံးပြုပြီး transparent material များ၏ refractive index ကို သတ်မှတ်နိုင်သည်။"
   },
-  "180": {
+  "182": {
     "statement": "အလင်းရောင်တန်းသည် air မှ transparent medium x သို့ 30° incidence angle ဖြင့် ကျရောက်ပြီး refraction angle 19°28′ ဖြစ်သည်။ အခြားရောင်တန်းသည် ထို medium သို့ 35° incidence angle ဖြင့် ကျရောက်လျှင် refraction angle ကို ရှာပါ။",
     "parts": []
   },
-  "181": {
+  "183": {
     "statement": "အလင်းရောင်တန်းသည် glass slab မျက်နှာပြင်သို့ ကျရောက်သောအခါ reflection နှင့် refraction နှစ်မျိုးစလုံးဖြစ်သည်။ incidence angle 30° နှင့် glass refractive index 1.5 ဖြစ်ပါက reflected ray နှင့် refracted ray အကြား angle ကို ရှာပါ။",
     "parts": []
   },
-  "182": {
+  "184": {
     "statement": "အရည်၏ refractive index 1.32 နှင့် ဖန်၏ refractive index 1.5 ဖြစ်သည်။ အလင်းရောင်တန်းသည် အရည်မှ ဖန်သို့ 30° incidence angle ဖြင့် ဝင်ရောက်ပါက refraction angle ကို ရှာပါ။",
     "parts": []
   },
-  "183": {
+  "185": {
     "statement": "အလင်းရောင်တန်းတစ်ခုသည် 4 cm ထူသော glass slab၏ မျက်နှာပြင်သို့ 60° incidence angle ဖြင့် လေထဲမှ ကျရောက်ပြီး slab၏ အခြားဖက်မှ ထွက်သွားကာ လေထဲသို့ ရောက်သည်။ glass refractive index 1.5 ဖြစ်ပါက incident ray နှင့် emergent ray အကြား lateral displacement ကို ရှာပါ။",
     "parts": []
   },
-  "184": {
+  "186": {
     "statement": "အရာဝတ္ထု O ကို medium y အတွင်းထားပြီး observer ကို လေထဲတွင်ထားသည်။ nᵧ = real depth/apparent depth ဖြစ်ကြောင်း ပြပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "medium y ၏ refractive index သည် real depth ကို apparent depth ဖြင့် စားထားသော အချိုးနှင့် တူညီသည်။"
   },
-  "185": {
+  "187": {
     "statement": "ဖန် slab 6 cm ထူရှိ အောက်ခြေတွင် ink drop တစ်စက်ကို အထက်မှကြည့်ရာ အောက်ခြေမှ 2 cm အထက်အမှတ်တွင် မြင်ရသည်။ glass၏ refractive index ကို ရှာပါ။",
     "parts": []
   },
-  "186": {
+  "188": {
     "statement": "",
     "parts": [
       {
@@ -952,15 +1028,15 @@
       }
     ]
   },
-  "187": {
+  "189": {
     "statement": "refractive index 1.31 ရှိ ice cube ကို refractive index 1.6 ရှိ glass slab ပေါ်တွင်ထားသည်။ အလင်းရောင်တန်းသည် glass slab မှ ice သို့ 35° incidence angle ဖြင့် သွားပါက ရောင်တန်းသည် ice အတွင်းသို့ ဝင်ရမည်လား။",
     "parts": []
   },
-  "188": {
+  "190": {
     "statement": "Lucite-glass interface ရှိ critical angle မည်မျှနည်း။ Lucite refractive index 1.49 နှင့် glass refractive index 1.66 ဖြစ်သည်။ အလင်းရောင်တန်းသည် မည်သည့် medium မှ စတင်ရပါက total reflection ဖြစ်မည်နည်း။",
     "parts": []
   },
-  "189": {
+  "191": {
     "statement": "အလင်းရောင်တန်းတစ်ခုသည် ice block၏ ထောင့်တစ်ဖက်အလွန် ဖြတ်သွားပုံကို အောက်တွင်ပြထားသည်။",
     "parts": [
       {
@@ -985,15 +1061,27 @@
       }
     ]
   },
-  "190": {
+  "192": {
     "statement": "ရေငုပ်သမားတစ်ဦးသည် vertical နှင့် 42.5° angle ဖြင့် ရေအောက်မှ flashlight ဖြင့် အပေါ်သို့ လင်းသည်။ အလင်းသည် ရေမှ ထွက်သွားမည်လား။ (ရေ၏ refractive index = 4/3)",
     "parts": []
   },
-  "191": {
+  "193": {
     "statement": "total internal reflection ဖြစ်နိုင်ရန် မည်သည့်အခြေအနေများ လိုအပ်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": {
+      "parts": [
+        {
+          "label": "i",
+          "text": "light ray သည် optically denser medium မှ optically less dense medium သို့ ဖြတ်သန်းရမည်။"
+        },
+        {
+          "label": "ii",
+          "text": "angle of incidence သည် critical angle ထက် ကြီးရမည် (i > i_c)။"
+        }
+      ]
+    }
   },
-  "192": {
+  "194": {
     "statement": "total reflecting prism ဖြင့် ray deviation ပုံကို ဆွဲပါ။ total reflecting prism၏ reflection percent မည်မျှနည်း။ အသုံးဝင်သည့်အချို့နမူနာများကို ရေးပါ။",
     "parts": [
       {
@@ -1004,13 +1092,21 @@
         "label": "ii",
         "text": "180° deviation case"
       }
-    ]
+    ],
+    "answer": {
+      "parts": [
+        {
+          "label": "ii",
+          "text": "total reflecting prism သည် incident light ၏ 100% ကို ပြန်လှန်စေသည်။ ၎င်းကို periscope နှင့် binoculars များတွင် အသုံးပြုသည်။"
+        }
+      ]
+    }
   },
-  "193": {
+  "195": {
     "statement": "angle 60° ရှိ prism၏ မျက်နှာတစ်ဖက်မှ air အလင်းရောင်တန်းသည် ဝင်ရောက်ပြီး အခြားမျက်နှာမှ air သို့ ထွက်သည်။ emergent ray သည် prism မျက်နှာပြင်အပေါ်၌ရှိပါက incidence angle ကို ရှာပါ။ glass refractive index 1.5 ဖြစ်သည်။",
     "parts": []
   },
-  "194": {
+  "196": {
     "statement": "",
     "parts": [
       {
@@ -1023,19 +1119,20 @@
       }
     ]
   },
-  "195": {
+  "197": {
     "statement": "radius 6 cm နှင့် refractive index 1.5 ရှိ glass sphere၏ အလယ်ဗဟိုတွင် air bubble တစ်ခုရှိသည်။ အပြင်ဘက်မှကြည့်သောအခါ image၏အကွာအဝေးကို ရှာပါ။",
     "parts": []
   },
-  "196": {
+  "198": {
     "statement": "ရေအတွင်းစိုစွတ်နေသော lens၏ lens-makers’ equation ကို ရေးပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "water ထဲတွင် ထည့်ထားသော lens အတွက် lens-maker equation သည် 1/f = (n_wg − 1)(1/R₁ − 1/R₂) ဖြစ်သည်။ f သည် water ထဲရှိ lens ၏ focal length ဖြစ်ပြီး n_wg သည် water နှင့် နှိုင်းယှဉ်ထားသော lens material ၏ refractive index ဖြစ်သည်။ R₁ နှင့် R₂ သည် lens ၏ မျက်နှာပြင်နှစ်ခု၏ radii of curvature ဖြစ်သည်။"
   },
-  "197": {
+  "199": {
     "statement": "ပေးထားသောပုံတွင် မျက်နှာပြင်နှစ်ဖက်၏ radius of curvature တန်ဖိုးများသည် 20 cm နှင့် 10 cm ဖြစ်သည်။ refractive index 1.5 ရှိ lens၏ focal length ကို ရှာပါ။",
     "parts": []
   },
-  "198": {
+  "200": {
     "statement": "",
     "parts": [
       {
@@ -1046,21 +1143,36 @@
         "label": "b",
         "text": "convex lens၏ focus နှင့် concave lens၏ focus ဟူသည်ကို ရှင်းပြပါ။"
       }
-    ]
-  },
-  "199": {
-    "statement": "lensများအတွက် sign convention ကို ရေးပြပါ။",
-    "parts": []
-  },
-  "200": {
-    "statement": "convex lens ဖြင့် ဖန်တီးသော real image နှင့် virtual image တို့၏ ကွာခြားချက်များ မည်သို့နည်း။",
-    "parts": []
+    ],
+    "answer": {
+      "parts": [
+        {
+          "label": "a",
+          "text": "light ray များကို diverge သို့မဟုတ် converge လုပ်နိုင်သော transparent material ကို lens ဟုခေါ်သည်။ lens တစ်ခုတွင် curved surface အနည်းဆုံးတစ်ခု ရှိသည်။"
+        },
+        {
+          "label": "b",
+          "text": "convex lens ကို ဖြတ်ပြီး refraction ဖြစ်သော principal axis နှင့် ပြိုင်နေသည့် ray များသည် principal axis ပေါ်ရှိ point တစ်ခုသို့ converge ဖြစ်သည်။ ထို point ကို convex lens ၏ principal focus ဟုခေါ်သည်။ concave lens ကို ဖြတ်ပြီးနောက် ray များသည် diverge ဖြစ်ကာ principal axis ပေါ်ရှိ point တစ်ခုမှ လာသကဲ့သို့ ထင်ရသည်။ ထို point ကို concave lens ၏ principal focus ဟုခေါ်သည်။"
+        }
+      ]
+    }
   },
   "201": {
-    "statement": "convex lens ဖြင့် real image နှင့် virtual image တို့ကို မည်သို့ဖန်တီးနိုင်ကြောင်း ray diagram နှစ်မျိုး ဆွဲပြပါ။",
-    "parts": []
+    "statement": "lensများအတွက် sign convention ကို ရေးပြပါ။",
+    "parts": [],
+    "answer": "real object၊ real image နှင့် real focus တို့၏ အကွာအဝေးသည် positive ဖြစ်ပြီး virtual object၊ virtual image နှင့် virtual focus တို့၏ အကွာအဝေးသည် negative ဖြစ်သည်။ principal axis အထက်သို့ တိုင်းသော perpendicular distance သည် positive ဖြစ်ပြီး အောက်သို့ တိုင်းသော distance သည် negative ဖြစ်သည်။ convex lens ၏ focal length သည် positive ဖြစ်ပြီး concave lens ၏ focal length သည် negative ဖြစ်သည်။"
   },
   "202": {
+    "statement": "convex lens ဖြင့် ဖန်တီးသော real image နှင့် virtual image တို့၏ ကွာခြားချက်များ မည်သို့နည်း။",
+    "parts": [],
+    "answer": "real image သည် light ray များ အမှန်တကယ် ဖြတ်သန်းဆုံရာမှ ဖြစ်ပေါ်ပြီး object ၏ ဆန့်ကျင်ဘက်ဘက်တွင် ရှိသည်၊ screen ပေါ်တွင် ဖမ်းယူနိုင်ပြီး ပြောင်းပြန်ဖြစ်သည်။ virtual image သည် light ray များ အမှန်တကယ် မဖြတ်သန်းသော်လည်း ဖြတ်သန်းလာသကဲ့သို့ ထင်ရသောအခါ ဖြစ်ပေါ်သည်။ ၎င်းသည် object နှင့် တစ်ဘက်တည်းတွင် ရှိပြီး screen ပေါ်တွင် မဖမ်းယူနိုင်ဘဲ မတ်မတ်ဖြစ်သည်။"
+  },
+  "203": {
+    "statement": "convex lens ဖြင့် real image နှင့် virtual image တို့ကို မည်သို့ဖန်တီးနိုင်ကြောင်း ray diagram နှစ်မျိုး ဆွဲပြပါ။",
+    "parts": [],
+    "answer": "convex lens ဖြင့် real image ဖြစ်ပေါ်ခြင်း။ convex lens ဖြင့် virtual image ဖြစ်ပေါ်ခြင်း။"
+  },
+  "204": {
     "statement": "အောက်ပါ magnification တန်ဖိုးများအတွက် lensက ဖန်တီးသော image၏ သဘောသဘာဝကို ဆုံးဖြတ်ပါ။",
     "parts": [
       {
@@ -1075,9 +1187,25 @@
         "label": "iii",
         "text": "magnification သည် +1 ထက်ကြီးသည်"
       }
-    ]
+    ],
+    "answer": {
+      "parts": [
+        {
+          "label": "i",
+          "text": "image သည် real ဖြစ်ပြီး inverted ဖြစ်ကာ object ထက် သေးငယ်သည်။"
+        },
+        {
+          "label": "ii",
+          "text": "image သည် virtual ဖြစ်ပြီး erect ဖြစ်ကာ object ထက် သေးငယ်သည်။"
+        },
+        {
+          "label": "iii",
+          "text": "image သည် virtual ဖြစ်ပြီး erect ဖြစ်ကာ object ထက် ကြီးမားသည်။"
+        }
+      ]
+    }
   },
-  "203": {
+  "205": {
     "statement": "",
     "parts": [
       {
@@ -1090,11 +1218,11 @@
       }
     ]
   },
-  "204": {
+  "206": {
     "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ အရာဝတ္ထုသည် lens မှ 10 cm အကွာတွင်ရှိသည်။ image ကို အရာဝတ္ထု၏ဘက်တူတွင်ဖန်တီးပြီး imageသည် အရာဝတ္ထုမှ 10 cm အကွာတွင်ရှိပါက focal length ကိုရှာပါ။ A. +6.7 cm B. -6.7 cm C. +20 cm D. -20 cm",
     "parts": []
   },
-  "205": {
+  "207": {
     "statement": "",
     "parts": [
       {
@@ -1107,11 +1235,11 @@
       }
     ]
   },
-  "206": {
+  "208": {
     "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ 10 cm အရှည်ရှိ ခဲတံကို focal length +50 cm ရှိ lens မှ 100 cm အကွာတွင်ဒေါင်လိုက်ထားသောအခါ imageသည် A. erect နှင့် 5 cm မြင့်၊ B. inverted နှင့် 5 cm မြင့်၊ C. erect နှင့် 10 cm မြင့်၊ D. inverted နှင့် 10 cm မြင့် ဖြစ်သည်။",
     "parts": []
   },
-  "207": {
+  "209": {
     "statement": "3 cm မြင့်သောအရာဝတ္ထုကို focal length 20 cm ရှိ convex lens မှ 30 cm အကွာတွင်ထားသည်။",
     "parts": [
       {
@@ -1124,7 +1252,7 @@
       }
     ]
   },
-  "208": {
+  "210": {
     "statement": "virtual image တစ်ခုသည် focal length 8 cm ရှိ lensမှ 24 cm အကွာတွင်ဖန်တီးသည်။",
     "parts": [
       {
@@ -1137,11 +1265,11 @@
       }
     ]
   },
-  "209": {
+  "211": {
     "statement": "focal length 9 cm ရှိ magnifying glass ဖြင့် အရာဝတ္ထု၏ image ကို အရွယ်အစားသုံးဆအရွယ် ဖန်တီးသည်။ magnifying glass ကို အရာဝတ္ထုမှ မည်မျှအကွာတွင်ထားရမည်နည်း။",
     "parts": []
   },
-  "210": {
+  "212": {
     "statement": "focal length 10 cm ရှိ convex lens ဖြင့် အရာဝတ္ထု၏ imageကို image size ပေါင်းတစ်ဆယ်အရွယ်ဖြင့် ကုတင်ပေါ်တွင်ဖန်တီးသည်။",
     "parts": [
       {
@@ -1154,11 +1282,11 @@
       }
     ]
   },
-  "211": {
+  "213": {
     "statement": "human eye၏ lens focal length +5 cm ဖြစ်သည်။ eye၏ power ကို ရှာပါ။",
     "parts": []
   },
-  "212": {
+  "214": {
     "statement": "အရာဝတ္ထုသည် lensမှ 30 cm အကွာတွင်ရှိပြီး imageသည် အရာဝတ္ထုနှင့်တူဘက်တွင် lensမှ 10 cm အကွာတွင်ဖန်တီးသည်။",
     "parts": [
       {
@@ -1171,35 +1299,35 @@
       }
     ]
   },
-  "213": {
+  "215": {
     "statement": "convex lensဖြင့် screenမှ 60 cm အကွာတွင် image ဖန်တီးသည်။ image၏အမြင့်သည် အရာဝတ္ထုအမြင့်၏ အစိတ်လေးပုံတစ်ပုံဖြစ်ပါက lens၏ power ကို ရှာပါ။",
     "parts": []
   },
-  "214": {
+  "216": {
     "statement": "အရာဝတ္ထု၏ဘက်တူတွင် အရာဝတ္ထု၏ အဆငါးဆ image ကို power +2 D ရှိ convex lens ဖြင့် ဖန်တီးရန် အရာဝတ္ထုကို lensမှ မည်မျှအကွာတွင်ထားရမည်နည်း။",
     "parts": []
   },
-  "215": {
+  "217": {
     "statement": "အရာဝတ္ထုကို convex lensမှ 12 cm အကွာတွင်ထားပါက အရာဝတ္ထု၏ အဆသုံးဆရဲ့ real image ရရှိသည်။ အရာဝတ္ထု၏ အဆလေးဆreal image ရရန် အရာဝတ္ထုကို မည်မျှအကွာတွင် ရွှေ့ရမည်နည်း။",
     "parts": []
   },
-  "216": {
+  "218": {
     "statement": "အရာဝတ္ထုသည် screenမှ 18 cm အကွာတွင်ရှိသည်။ screenနှင့်အရာဝတ္ထုကြားတွင် focal length 4 cm ရှိ lensကို မည်သည့်နေရာတွင်ထားရမည်နည်း။",
     "parts": []
   },
-  "217": {
+  "219": {
     "statement": "အရာဝတ္ထုကို screen၏အရှေ့တွင် 60 cm အကွာထားသည်။ focal length 15 cm ရှိ convex lensကို screenနှင့်အရာဝတ္ထုကြားတွင်တစ်နေရာတွင်ထား၍ screenပေါ်တွင် အရာဝတ္ထုအရွယ်ထက်ကြီးသော imageကို ရရှိနိုင်သလား။ တွက်ချက်၍ဖြေကြားပါ။ အရာဝတ္ထုနှင့် screen တည်နေရာကို ဖလှယ်ပါက မည်သည့်အပြောင်းအလဲများ ဖြစ်နိုင်သနည်း။",
     "parts": []
   },
-  "218": {
+  "220": {
     "statement": "1.05 cm မြင့်သောအရာဝတ္ထုသည် screenမှ 80 cm အကွာရှိပြီး screenပေါ်ရှိ image၏အရွယ်သည် 0.35 cm ဖြစ်သည်။ lens၏ တည်နေရာနှင့် focal length ကို ရှာပါ။",
     "parts": []
   },
-  "219": {
+  "221": {
     "statement": "နှစ် charge အကြားအကွာအဝေးကို နှစ်ဆတိုးပါက electric force မည်မျှပြောင်းလဲမည်နည်း။",
     "parts": []
   },
-  "220": {
+  "222": {
     "statement": "charge နှစ်ခုအကြားအကွာအဝေး 5 cm ဖြစ်လျှင် repulsive force 0.1 N ဖြစ်သည်။ အကွာအဝေး ပြောင်းသည့်အခါ repulsive force ကို ရှာပါ။",
     "parts": [
       {
@@ -1216,11 +1344,11 @@
       }
     ]
   },
-  "221": {
+  "223": {
     "statement": "1 C စီရှိ charge နှစ်ခုကို 1 m ဝေးထားသောအခါ electric force ကို ရှာပါ။",
     "parts": []
   },
-  "222": {
+  "224": {
     "statement": "",
     "parts": [
       {
@@ -1233,23 +1361,23 @@
       }
     ]
   },
-  "223": {
+  "225": {
     "statement": "+50 × 10⁻⁸ C charge မှ 6 cm အကွာရှိ charge Q ပေါ်သက်ရောက်သော electric force 0.24 N ဖြစ်ပါက Q၏ magnitude ကို ရှာပါ။",
     "parts": []
   },
-  "224": {
+  "226": {
     "statement": "positive charge 4.0 C သည် 25 cm ဝေးသော ဒုတိယ charge တစ်ခုအပေါ် 7.2 N repulsion force exert လုပ်သည်။ ဒုတိယ charge၏ sign နှင့် magnitude ကို ရှာပါ။",
     "parts": []
   },
-  "225": {
+  "227": {
     "statement": "-5 × 10⁻⁵ C test charge ကို အခြား charge နှစ်ခုကြားတွင်ထားပြီး -3 × 10⁻⁵ C charge မှ 5 cm၊ -6 × 10⁻⁵ C charge မှ 10 cm အကွာတွင်ထားသည်။ charge သုံးခုစလုံး တည့်တည့်မျဉ်းပေါ်တွင်ရှိပါက test charge ပေါ်သက်ရောက်သော electric force၏ magnitude နှင့် direction ကို ရှာပါ။",
     "parts": []
   },
-  "226": {
+  "228": {
     "statement": "+1 × 10⁻⁴ C နှင့် -1 × 10⁻⁴ C charge နှစ်ခုသည် 40 cm အကွာရှိသည်။ +6 × 10⁻⁵ C charge သယ်ဆောင်သောအမှုန်သည် အလယ်ဗဟိုတွင်ရှိသည်။ charge သုံးခုစလုံး တည့်တည့်မျဉ်းပေါ်တွင်ရှိပါက အလယ်တွင်ရှိ charge ပေါ်သက်ရောက်သော force ကို ရှာပါ။",
     "parts": []
   },
-  "227": {
+  "229": {
     "statement": "အရွယ်တူသတ္တု sphere နှစ်လုံးအနက် တစ်လုံးတွင် +20 C charge၊ အခြားတစ်လုံးတွင် -10 C charge ရှိပြီး 10 cm ဝေးကွာသည်။",
     "parts": [
       {
@@ -1262,31 +1390,32 @@
       }
     ]
   },
-  "228": {
+  "230": {
     "statement": "electron တစ်ခုစီသည် အခြား electron အပေါ် exert လုပ်သော force ၎င်း၏ weight နှင့်ညီမည်ဆိုပါက electron နှစ်ခုအကြား မည်မျှဝေးသနည်း။ (g = 9.8 m s⁻²)",
     "parts": []
   },
-  "229": {
+  "231": {
     "statement": "electric field intensity က vector ဖြစ်ရခြင်းအကြောင်းမည်နည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "electric field အတွင်း point တစ်ခုရှိ electric field intensity သည် ထို point တွင်ထားသော unit positive charge အပေါ် သက်ရောက်သည့် electric force ဖြစ်သည်။ electric force သည် vector ဖြစ်သောကြောင့် electric field intensity လည်း vector ဖြစ်သည်။"
   },
-  "230": {
+  "232": {
     "statement": "charge တစ်ခုမှ 2 cm အကွာရှိ electric field intensity၏ magnitude 10⁵ N C⁻¹ ဖြစ်သည်။ charge မှ 1 cm အကွာရှိ electric field intensity၏ တန်ဖိုးကို ရှာပါ။",
     "parts": []
   },
-  "231": {
+  "233": {
     "statement": "electric field တစ်ခုအတွင်းရှိ နေရာတစ်ခု၏ electric field intensity magnitude 2 × 10⁵ N C⁻¹ ဖြစ်သည်။ magnitude 5 × 10⁻⁶ C charge ကို ထိုနေရာတွင်ထားပါက electric force၏ magnitude ကို ရှာပါ။",
     "parts": []
   },
-  "232": {
+  "234": {
     "statement": "electron ကို electric field ဖြင့် 10⁸ m s⁻² acceleration ပေးသည်။ field၏ direction နှင့် magnitude ကို ရှာပါ။",
     "parts": []
   },
-  "233": {
+  "235": {
     "statement": "electron ကို uniform electric field ဖြင့် အနားယူနေသည်မှ 10⁶ m s⁻¹ velocity သို့ accelerate လုပ်သည်။ accelerating region အရှည် 0.2 m ဖြစ်ပါက electric field၏ magnitude ကို ရှာပါ။",
     "parts": []
   },
-  "234": {
+  "236": {
     "statement": "charge 1.6 × 10⁻¹⁹ C ရှိ electron တစ်ခုကို intensity 1.2 × 10⁵ N C⁻¹ ရှိ uniform electric field တွင်ထားသည်။",
     "parts": [
       {
@@ -1303,7 +1432,7 @@
       }
     ]
   },
-  "235": {
+  "237": {
     "statement": "charge +Q မှ 9 m အကွာရှိ electric field intensity၏ magnitude 2 × 10³ N C⁻¹ ဖြစ်ပါက",
     "parts": [
       {
@@ -1316,71 +1445,81 @@
       }
     ]
   },
-  "236": {
+  "238": {
     "statement": "+2 C နှင့် -5 C charge နှစ်ခုကို 6 m အကွာတွင်ထားသည်။ charge နှစ်ခုကြားအလယ် P နေရာတွင် electric field intensity ကို ရှာပါ။",
     "parts": []
   },
-  "237": {
+  "239": {
     "statement": "+4 × 10⁻⁶ C နှင့် +8 × 10⁻⁶ C charge နှစ်ခုကို 2 m အကွာတွင်ထားသည်။ ၂ခုကြားအလယ်ရှိ electric field intensity ကို ရှာပါ။",
     "parts": []
   },
-  "238": {
+  "240": {
     "statement": "+1.5 × 10⁻⁶ C charge တစ်ခုသည် အခြား +6 × 10⁻⁶ C charge မှ 0.2 m ဝေးကွာသည်။ charge နှစ်ခု၏အနီးရှိ electric field သုညဖြစ်သော နေရာကို ရှာပါ။",
     "parts": []
   },
-  "239": {
+  "241": {
     "statement": "-20 × 10⁻⁶ C နှင့် +5 × 10⁻⁶ C charge နှစ်ခုကို 2 m ဝေးထားသည်။ charge နှစ်ခု၏အနီးရှိ electric field intensity သုညဖြစ်သော နေရာကို ရှာပါ။",
     "parts": []
   },
-  "240": {
+  "242": {
     "statement": "electric lines of force တစ်ခုနှင့်တစ်ခု မကျော်မကွေ့ရခြင်းအကြောင်းမည်နည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "point တစ်ခုစီတွင် electric field intensity ၏ direction သည် တစ်မျိုးတည်းသာ ဖြစ်နိုင်သည်။ ထို point ကို electric line of force တစ်ကြောင်းသာ ဖြတ်သန်းနိုင်သောကြောင့် electric line of force များသည် တစ်ခုနှင့်တစ်ခု မဖြတ်ဆုံပါ။"
   },
-  "241": {
+  "243": {
     "statement": "တစ်ခုတည်းသော နှုတ် charge ဝန်းကျင်ရှိ electric lines of force ကို ရေးဆွဲပါ။",
     "parts": []
   },
-  "242": {
+  "244": {
     "statement": "mass 10⁻⁶ kg ရှိ +10⁻⁶ C charge သယ်ထားသော body တစ်ခုကို electric field ဖြင့် ground အထက် တစ်နေရာတွင် equilibrium အခြေအနေဖြင့် suspend လုပ်ထားသည်။ electric field၏ magnitude ကို ရှာပါ။ electric field magnitude ကို နှစ်ဆတိုးပါက body၏ motion direction မည်သို့ဖြစ်မည်နည်း။ (g = 9.8 m s⁻²)",
     "parts": []
   },
-  "243": {
-    "statement": "electron တစ်သန်းကို solid copper sphere တစ်လုံးပေါ်တွင်ထားသောအခါ electronများကို မည်သို့ဖြန့်ဝေမည်နည်း။",
-    "parts": []
-  },
-  "244": {
-    "statement": "non-uniform electric field ကိုပြသော electric lines of force နှင့် uniform electric field ကိုပြသော lines of force တို့၏ ကွာခြားချက်မည်နည်း။",
-    "parts": []
-  },
   "245": {
-    "statement": "charged conductor အတွင်း electric field intensity သုညဖြစ်ရခြင်းအကြောင်း ရှင်းပြပါ။",
-    "parts": []
+    "statement": "electron တစ်သန်းကို solid copper sphere တစ်လုံးပေါ်တွင်ထားသောအခါ electronများကို မည်သို့ဖြန့်ဝေမည်နည်း။",
+    "parts": [],
+    "answer": "electron များသည် sphere ၏ အပြင်မျက်နှာပြင်တစ်လျှောက် ညီညီညာညာ ဖြန့်ဝေသွားသည်။"
   },
   "246": {
-    "statement": "electric potential နှင့် electric potential energy တို့၏ ဆက်နွယ်မှုမည်သို့နည်း။",
-    "parts": []
+    "statement": "non-uniform electric field ကိုပြသော electric lines of force နှင့် uniform electric field ကိုပြသော lines of force တို့၏ ကွာခြားချက်မည်နည်း။",
+    "parts": [],
+    "answer": "non-uniform electric field ကို ဖော်ပြသော electric line of force များသည် ပြိုင်မနေဘဲ ဆက်တိုက်ကွေးနေသော မျဉ်းများဖြစ်သည်။ uniform electric field ကို ဖော်ပြသောမျဉ်းများသည် ပြိုင်နေပြီး direction တူညီသည်။ ၎င်းတို့ကြား အကွာအဝေးနှင့် အလျားလည်း တူညီသည်။"
   },
   "247": {
-    "statement": "electric potential သည် scalar quantity ဖြစ်ရခြင်းအကြောင်းမည်နည်း။",
-    "parts": []
+    "statement": "charged conductor အတွင်း electric field intensity သုညဖြစ်ရခြင်းအကြောင်း ရှင်းပြပါ။",
+    "parts": [],
+    "answer": "charged conducting object ၏ မျက်နှာပြင်ပေါ်ရှိ charge တစ်ခုချင်းစီကြောင့် ဖြစ်သော electric field များသည် object အတွင်းတွင် အချင်းချင်း ပယ်ဖျက်သွားသည်။ ထို့ကြောင့် မည်သည့်ပုံသဏ္ဌာန်ရှိ charged conductor မဆို ၎င်း၏ အတွင်းပိုင်းတစ်လျှောက် electric field သည် သုညဖြစ်သည်။"
   },
   "248": {
-    "statement": "electron တစ်ခုသည် lower electric potential အမှတ်မှ higher electric potential အမှတ်သို့ မိမိဘာသာရွေ့နိုင်သလား။ အဘယ်ကြောင့်နည်း။",
-    "parts": []
+    "statement": "electric potential နှင့် electric potential energy တို့၏ ဆက်နွယ်မှုမည်သို့နည်း။",
+    "parts": [],
+    "answer": "electric potential သည် unit positive charge တစ်ခုလျှင် electric potential energy ပမာဏဖြစ်သည်။ V = W/q ဖြစ်ပြီး V သည် electric potential၊ W သည် work done (သို့မဟုတ် electric potential energy)၊ q သည် electric charge ဖြစ်သည်။"
   },
   "249": {
-    "statement": "positive charge သေးငယ်တစ်ခုသည် higher electric potential အမှတ်မှ lower electric potential အမှတ်သို့ ရွေ့ပါက electric potential energy ရရှိသလား ဆုံးရှုံးသလား။ အဘယ်ကြောင့်နည်း။",
-    "parts": []
+    "statement": "electric potential သည် scalar quantity ဖြစ်ရခြင်းအကြောင်းမည်နည်း။",
+    "parts": [],
+    "answer": "electric potential သည် အမှန်အားဖြင့် လုပ်ဆောင်သော work ပမာဏဖြစ်သည်။ work သည် scalar quantity ဖြစ်သောကြောင့် electric potential သည်လည်း scalar quantity ဖြစ်သည်။"
   },
   "250": {
-    "statement": "unit positive charge ကို higher electric potential အမှတ်မှ lower electric potential အမှတ်သို့ သယ်ယူရာတွင် work လုပ်ပုံနှင့် lower မှ higher သို့ သယ်ယူရာတွင် work လုပ်ပုံကို ရှင်းပြပါ။",
-    "parts": []
+    "statement": "electron တစ်ခုသည် lower electric potential အမှတ်မှ higher electric potential အမှတ်သို့ မိမိဘာသာရွေ့နိုင်သလား။ အဘယ်ကြောင့်နည်း။",
+    "parts": [],
+    "answer": "ရပါသည်။ electron များအပေါ် electric force သက်ရောက်သောကြောင့် ၎င်းတို့သည် electric force ၏ direction အတိုင်း ရွေ့လျားနိုင်သည်။"
   },
   "251": {
-    "statement": "electric field တစ်ခုအတွင်း နေရာတစ်ခု၏ electric field intensity သုညဖြစ်ပါက ထိုနေရာ၏ electric potential လည်း မဖြစ်မနေ သုညဖြစ်ရမည်လား။",
-    "parts": []
+    "statement": "positive charge သေးငယ်တစ်ခုသည် higher electric potential အမှတ်မှ lower electric potential အမှတ်သို့ ရွေ့ပါက electric potential energy ရရှိသလား ဆုံးရှုံးသလား။ အဘယ်ကြောင့်နည်း။",
+    "parts": [],
+    "answer": "electric potential ပိုမြင့်သောနေရာမှ ပိုနိမ့်သောနေရာသို့ ရွေ့သွားသောကြောင့် ၎င်းသည် electric potential energy ဆုံးရှုံးသည်။"
   },
   "252": {
+    "statement": "unit positive charge ကို higher electric potential အမှတ်မှ lower electric potential အမှတ်သို့ သယ်ယူရာတွင် work လုပ်ပုံနှင့် lower မှ higher သို့ သယ်ယူရာတွင် work လုပ်ပုံကို ရှင်းပြပါ။",
+    "parts": [],
+    "answer": "unit positive charge ကို electric potential ပိုမြင့်သောနေရာမှ ပိုနိမ့်သောနေရာသို့ ရွှေ့ရာတွင် electric field ကြောင့်ဖြစ်သော force က work လုပ်သည်။ ပိုနိမ့်သောနေရာမှ ပိုမြင့်သောနေရာသို့ ရွှေ့ရာတွင် external force က work လုပ်သည်။"
+  },
+  "253": {
+    "statement": "electric field တစ်ခုအတွင်း နေရာတစ်ခု၏ electric field intensity သုညဖြစ်ပါက ထိုနေရာ၏ electric potential လည်း မဖြစ်မနေ သုညဖြစ်ရမည်လား။",
+    "parts": [],
+    "answer": "မလိုအပ်ပါ။ ထိုနေရာတွင် electric field သုညဖြစ်သော်လည်း infinity မှ ထိုနေရာသို့ unit positive charge ယူလာရာတွင် လုပ်သော work သည် သုညမဖြစ်နိုင်ပါ။ ဥပမာ sign တူသော charge နှစ်ခုကြားအလယ်တွင် electric field သုညဖြစ်သော်လည်း electric potential သုညမဟုတ်ပါ။ conducting object အတွင်းတွင်လည်း electric field သုညဖြစ်သော်လည်း electric potential သုညမဟုတ်ပါ။"
+  },
+  "254": {
     "statement": "",
     "parts": [
       {
@@ -1393,7 +1532,7 @@
       }
     ]
   },
-  "253": {
+  "255": {
     "statement": "+4.0 × 10⁻⁸ C နှင့် -3.0 × 10⁻⁸ C point charge နှစ်ခုကို 1 m ဝေးထားသည်။",
     "parts": [
       {
@@ -1406,7 +1545,7 @@
       }
     ]
   },
-  "254": {
+  "256": {
     "statement": "A နှင့် B အမှတ်များသည် +5.0 × 10⁻⁹ C charge မှ အသီးသီး 0.5 m နှင့် 1 m အကွာတွင်ရှိသည်။",
     "parts": [
       {
@@ -1419,7 +1558,7 @@
       }
     ]
   },
-  "255": {
+  "257": {
     "statement": "uranium nucleus၏ charge 92e ဖြစ်သည်။",
     "parts": [
       {
@@ -1436,7 +1575,7 @@
       }
     ]
   },
-  "256": {
+  "258": {
     "statement": "point charge မှ အကွာအဝေးအချို့ရှိ point တစ်ခု၏ electric potential 300 V၊ electric field intensity magnitude 100 N C⁻¹ ဖြစ်သည်။",
     "parts": [
       {
@@ -1449,43 +1588,48 @@
       }
     ]
   },
-  "257": {
+  "259": {
     "statement": "ပေးထားသောပုံရှိ P နေရာ၏ total electric potential ကို ရှာပါ။ Q၏ တန်ဖိုးသည် +5.0 × 10⁻⁹ C ဖြစ်သည်။",
     "parts": []
   },
-  "258": {
+  "260": {
     "statement": "200 V equipotential surface တစ်ခုပေါ်ရှိ point တစ်ခုမှ အခြား point တစ်ခုသို့ +1.6 × 10⁻¹⁹ C charge ကို ရွေ့ရာတွင် မည်မျှ work လုပ်မည်နည်း။",
     "parts": []
   },
-  "259": {
+  "261": {
     "statement": "point charge အတွက် electric lines of force သည် equipotential surfaces ကို မျက်နှာလုံးကျဖြတ်သွားရခြင်းအကြောင်း ရှင်းပြပါ။",
-    "parts": []
+    "parts": [],
+    "answer": "positive point charge ၏ electric line of force များသည် အပြင်ဘက်သို့ အချင်းဝက်လမ်းကြောင်းအတိုင်း ဦးတည်ပြီး negative point charge ၏ electric line of force များသည် အတွင်းဘက်သို့ ဦးတည်သည်။ point charge ၏ equipotential surface များသည် စက်လုံးမျက်နှာပြင်များဖြစ်သည်။ electric line of force များသည် equipotential surface ၏ အချင်းဝက်များဖြစ်သောကြောင့် ၎င်းမျက်နှာပြင်များနှင့် ထောင့်မှန်ကျသည်။"
   },
-  "260": {
+  "262": {
     "statement": "+1.5 × 10⁻⁶ C point charge ဝန်းကျင်ရှိ 30 V equipotential surface၏ radius မည်မျှနည်း။",
     "parts": []
   },
-  "261": {
-    "statement": "ကမ္ဘာမြေကို electric potential သုညရှိသော body အဖြစ် စဉ်းစားနိုင်ရခြင်းအကြောင်းမည်နည်း။",
-    "parts": []
-  },
-  "262": {
-    "statement": "charged conductor ကို earth သို့ဆက်ထားပါက conductor၏ electric potential မည်သို့ဖြစ်မည်နည်း။",
-    "parts": []
-  },
   "263": {
+    "statement": "ကမ္ဘာမြေကို electric potential သုညရှိသော body အဖြစ် စဉ်းစားနိုင်ရခြင်းအကြောင်းမည်နည်း။",
+    "parts": [],
+    "answer": "Earth သည် conductor ဖြစ်သည်။ အခြား conductor များနှင့် နှိုင်းယှဉ်လျှင် Earth သည် အလွန်ကြီးမားသောကြောင့် electron များစွာကို လက်ခံနိုင်သကဲ့သို့ ထုတ်လွှတ်နိုင်သည်။ Earth ၏ အရွယ်အစားနှင့် နှိုင်းယှဉ်လျှင် ရရှိသော သို့မဟုတ် ဆုံးရှုံးသော electron အရေအတွက်သည် အလွန်နည်းသောကြောင့် Earth ၏ net charge မပြောင်းလဲပါ။ ထို့ကြောင့် Earth ၏ electric potential ကို သုညဟု ယူဆနိုင်သည်။"
+  },
+  "264": {
+    "statement": "charged conductor ကို earth သို့ဆက်ထားပါက conductor၏ electric potential မည်သို့ဖြစ်မည်နည်း။",
+    "parts": [],
+    "answer": "charged conductor ကို Earth နှင့် ချိတ်ဆက်လိုက်လျှင် ၎င်း၏ electric potential သည် သုညဖြစ်လာသည်။"
+  },
+  "265": {
     "statement": "equal magnitude charge နှင့် opposite sign charge ရှိသော parallel plates နှစ်ခုကြား equipotential surfaces ကို ဆွဲပြပါ။",
     "parts": []
   },
-  "264": {
-    "statement": "equal magnitude နှင့် opposite sign charge ရှိသော parallel metal plates နှစ်ခုကြားတွင် electron တစ်ခုထားပါက electron၏ motion direction မည်သို့ဖြစ်မည်နည်း။ electric force ဖြင့် electron ပေါ် work လုပ်နိုင်သလား။",
-    "parts": []
-  },
-  "265": {
-    "statement": "electric field intensity အတွက် units N C⁻¹ နှင့် V m⁻¹ သည် တကယ်တမ်း ညီမျှကြောင်း ပြပါ။",
-    "parts": []
-  },
   "266": {
+    "statement": "equal magnitude နှင့် opposite sign charge ရှိသော parallel metal plates နှစ်ခုကြားတွင် electron တစ်ခုထားပါက electron၏ motion direction မည်သို့ဖြစ်မည်နည်း။ electric force ဖြင့် electron ပေါ် work လုပ်နိုင်သလား။",
+    "parts": [],
+    "answer": "electron သည် electric field intensity ၏ direction နှင့် ဆန့်ကျင်ဘက်သို့ ရွေ့ပြီး positive charge ရှိသော plate ဘက်သို့ သွားမည်။ ဟုတ်ပါသည်။ ဤအခြေအနေတွင် electric force က electron အပေါ် work လုပ်နိုင်သည်။"
+  },
+  "267": {
+    "statement": "electric field intensity အတွက် units N C⁻¹ နှင့် V m⁻¹ သည် တကယ်တမ်း ညီမျှကြောင်း ပြပါ။",
+    "parts": [],
+    "answer": "အဓိပ္ပာယ်အရ electric field intensity E = F/q ဖြစ်သောကြောင့် ၎င်း၏ SI unit သည် N/C = N C⁻¹ ဖြစ်သည်။ parallel plate များကြားရှိ electric potential V = Ed ဖြစ်သောကြောင့် E = V/d ဖြစ်ပြီး SI unit သည် V/m = V m⁻¹ ဖြစ်သည်။ ထို့ကြောင့် N C⁻¹ နှင့် V m⁻¹ တို့သည် electric field intensity အတွက် ညီမျှသော unit များဖြစ်သည်။"
+  },
+  "268": {
     "statement": "6 V battery ကို parallel metal plates နှစ်ခုနှင့် ဆက်ထားသည်။",
     "parts": [
       {
@@ -1498,15 +1642,15 @@
       }
     ]
   },
-  "267": {
+  "269": {
     "statement": "0.5 cm ဝေးကွာသော parallel metal plates နှစ်ခုကြား electric potential difference 0.5 × 10³ V ဖြစ်သည်။ platesကြားရှိ electron ပေါ်သက်ရောက်သော force ကို ရှာပါ။",
     "parts": []
   },
-  "268": {
+  "270": {
     "statement": "6 V battery ကို parallel metal plates နှစ်ခုနှင့် ဆက်ထားသည်။ platesကြား electric field intensity 300 V m⁻¹ ဖြစ်သည်။ negatively charged plate ပေါ်တွင် electron တစ်ခုထားပါက positively charged plate ကို ထိသည့်အခါ electron၏ velocity ကို ရှာပါ။",
     "parts": []
   },
-  "269": {
+  "271": {
     "statement": "conductor၏ cross-sectional area ကို charge 6 C ဖြတ်ရာအတွက် 2 s ကြာသည်။",
     "parts": [
       {
@@ -1519,7 +1663,7 @@
       }
     ]
   },
-  "270": {
+  "272": {
     "statement": "resistance 20 Ω ရှိ conductor တစ်လုံးကြား 4 A current ကို 5 min ဖြတ်သွားသည်။",
     "parts": [
       {
@@ -1532,11 +1676,12 @@
       }
     ]
   },
-  "271": {
+  "273": {
     "statement": "conductor အတွင်း electric current ကို မပျက်မကွဲ ဖြတ်သွားစေရန် မည်သို့လုပ်နိုင်သနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "conductor ၏ အစွန်းနှစ်ဖက်ကြား potential difference ကို ထိန်းထားခြင်းဖြင့် electric current ကို ဆက်လက်စီးဆင်းစေနိုင်သည်။"
   },
-  "272": {
+  "274": {
     "statement": "",
     "parts": [
       {
@@ -1551,49 +1696,66 @@
         "label": "c",
         "text": "conductor၏ resistivity ဆိုသည်မည်နည်း။ resistivity၏ unit ကို ရေးပါ。"
       }
-    ]
+    ],
+    "answer": {
+      "parts": [
+        {
+          "label": "a",
+          "text": "conductor ၏ temperature ကို constant ထားလျှင် ၎င်းကိုဖြတ်သန်းစီးဆင်းသော current သည် conductor အစွန်းနှစ်ဖက်ကြား potential difference နှင့် တိုက်ရိုက်အချိုးကျသည်။"
+        },
+        {
+          "label": "b",
+          "text": "သတ်မှတ်ထားသော temperature တစ်ခုတွင် conductor ၏ resistance သည် ၎င်း၏ အစွန်းနှစ်ဖက်ကြား potential difference ကို စီးဆင်းနေသော current ဖြင့် စားထားသော အချိုးဖြစ်သည်။"
+        },
+        {
+          "label": "c",
+          "text": "resistivity ဆိုသည်မှာ cross-sectional area တစ်ယူနစ်နှင့် length တစ်ယူနစ်ရှိသော conductor ၏ resistance ဖြစ်သည်။ resistivity ၏ unit သည် ohm metre (Ω m) ဖြစ်သည်။"
+        }
+      ]
+    }
   },
-  "273": {
+  "275": {
     "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ electric iron သည် 120 V power source သို့ဆက်လျှင် 15 A current ရှုတ်သည်။ ၎င်း၏ resistance တန်ဖိုးသည် (A) 0.125 Ω (B) 8 Ω (C) 16 Ω (D) 1800 Ω ဖြစ်သည်။",
     "parts": []
   },
-  "274": {
+  "276": {
     "statement": "conductor ၏ ends ကြား potential difference 12 V ဖြစ်လျှင် 2 A current ဖြတ်သွားသည်။ potential difference ကို 3 V သို့လျှော့ပါက current၏ တန်ဖိုး မည်မျှပြောင်းလဲမည်နည်း။",
     "parts": []
   },
-  "275": {
+  "277": {
     "statement": "rectangular silver slab၏ dimensions 1 cm × 1 cm × 100 cm ဖြစ်သည်။ square surfaces နှစ်ဖက်ကြား resistance ကို ရှာပါ။ silver၏ resistivity 1.62 × 10⁻⁸ Ω m ဖြစ်သည်။",
     "parts": []
   },
-  "276": {
+  "278": {
     "statement": "tungsten wire အရှည် 100 m၊ diameter 2 mm၊ resistivity 4.8 × 10⁻⁸ Ω m ဖြစ်သည်။ resistance ကို ရှာပါ။",
     "parts": []
   },
-  "277": {
+  "279": {
     "statement": "အရှည် 2 m ရှိ silver wire ၏ resistance 0.5 Ω ဖြစ်စေရန် ၎င်း၏ diameter မည်မျှဖြစ်ရမည်နည်း။ silver၏ resistivity 1.62 × 10⁻⁸ Ω m ဖြစ်သည်။",
     "parts": []
   },
-  "278": {
+  "280": {
     "statement": "အရှည်တူ copper wire နှင့် manganin (copper, manganese နှင့် nickel alloy) wire နှစ်ခု၏ resistance တူသည်။ မည်သည့် wire ပိုထူမည်နည်း။ (Hint: manganin၏ resistivity သည် copper၏ resistivity ထက်ကြီးသည်)",
-    "parts": []
+    "parts": [],
+    "answer": "wire နှစ်ချောင်း၏ length နှင့် resistance တူညီပြီး manganin ၏ resistivity သည် copper ထက် ပိုကြီးသည်။ R = ρl/A ဖြစ်သောကြောင့် length နှင့် resistance တူညီနေစဉ် resistivity ပိုကြီးသော manganin wire ၏ cross-sectional area ပိုကြီးရသည်။ ထို့ကြောင့် manganin wire သည် ပိုထူသည်။"
   },
-  "279": {
+  "281": {
     "statement": "copper pieces သုံးခု၏ အရှည်နှင့် cross-sectional area ကို l and A၊ l and A၊ 2l and A/2၊ l/2 and 2A ဟုထားသည်။ မည်သည့် piece၏ resistance အနည်းဆုံးနည်း။ ရှင်းပြပါ။",
     "parts": []
   },
-  "280": {
+  "282": {
     "statement": "wire၏ အရှည်ကိုနှစ်ဆတိုးပြီး diameter ကိုတဝက်လျှော့ပါက resistanceသည် မူလအတိုင်း ရှိမည်လား။",
     "parts": []
   },
-  "281": {
+  "283": {
     "statement": "wire ကို မူလအရှည်၏နှစ်ဆအရှည်သို့ stretch လုပ်ပါက resistivity နှင့် resistance မည်သို့ပြောင်းမည်နည်း။",
     "parts": []
   },
-  "282": {
+  "284": {
     "statement": "10 Ω ရှိ wire ကို မူလအရှည်၏ နှစ်ဆအရှည်သို့ stretch လုပ်သည်။ wire၏ resistivity နှင့် density မပြောင်းပါက stretch ပြီးနောက် resistance ကို ရှာပါ။",
     "parts": []
   },
-  "283": {
+  "285": {
     "statement": "",
     "parts": [
       {
@@ -1606,35 +1768,38 @@
       }
     ]
   },
-  "284": {
+  "286": {
     "statement": "copper wire နှင့် silver wire တို့၏ အရှည်တူပြီး endsကြား potential difference တူသည်။ wire နှစ်ခုစီတွင် current တူပါက wire နှစ်ခု၏ radius အချိုးကို ရှာပါ။ copper၏ resistivity 1.72 × 10⁻⁸ Ω m၊ silver၏ resistivity 1.62 × 10⁻⁸ Ω m ဖြစ်သည်။",
     "parts": []
   },
-  "285": {
+  "287": {
     "statement": "platinum resistance thermometer ကို 0 ℃ ရှိ ice-water mixture တွင်ထည့်ပါက resistance 10 Ω ဖြစ်သည်။ မသိသော temperature ရှိ furnace တွင်ထည့်ပါက resistance 100 Ω ဖြစ်သည်။ platinum၏ temperature coefficient 0.0036 ℃⁻¹ ဖြစ်ပါက furnace၏ temperature ကို ရှာပါ။",
     "parts": []
   },
-  "286": {
+  "288": {
     "statement": "100 ℃ နှင့် 150 ℃ ရှိ tungsten wire resistance နှိုင်းအချိုး 6/7 ဖြစ်ပါက wire၏ temperature coefficient ကို ရှာပါ။",
     "parts": []
   },
-  "287": {
-    "statement": "electric circuit တွင် resistor များကို ဘာကြောင့်အသုံးပြုသနည်း။",
-    "parts": []
-  },
-  "288": {
-    "statement": "resistor အမျိုးအစားနှစ်မျိုးကို ရေးပါ။",
-    "parts": []
-  },
   "289": {
+    "statement": "electric circuit တွင် resistor များကို ဘာကြောင့်အသုံးပြုသနည်း။",
+    "parts": [],
+    "answer": "electric circuit အတွင်း စီးဆင်းနေသော electric current ကို ထိန်းချုပ်ရန် resistor များကို အသုံးပြုသည်။"
+  },
+  "290": {
+    "statement": "resistor အမျိုးအစားနှစ်မျိုးကို ရေးပါ။",
+    "parts": [],
+    "answer": "resistor အမျိုးအစားနှစ်မျိုးမှာ fixed resistor နှင့် variable resistor တို့ဖြစ်သည်။"
+  },
+  "291": {
     "statement": "variable resistor၏ resistance value ကို 100 Ω မှ 1000 Ω သို့တိုးပါက electric current မည်သို့ပြောင်းမည်နည်း။ variable resistor၏ potential difference ကို constant ထားသည်။",
     "parts": []
   },
-  "290": {
+  "292": {
     "statement": "different resistance ရှိ resistor နှစ်လုံး၏ parallel combination ကို battery နှင့်ဆက်ထားပါက မည်သည့် resistor မှာ current ပိုဖြတ်သွားမည်နည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "R₂ > R₁ ဟု ယူပါစို့။ Ohm's law အရ V₁ = I₁R₁ နှင့် V₂ = I₂R₂ ဖြစ်သည်။ parallel ချိတ်ဆက်ထားသောကြောင့် V₁ = V₂ ဖြစ်သဖြင့် R₂/R₁ = I₁/I₂ ရသည်။ R₂ > R₁ ဖြစ်သောကြောင့် I₁ > I₂ ဖြစ်သည်။ ထို့ကြောင့် resistance ပိုနည်းသော resistor သည် current ပိုများစွာ ဆွဲယူသည်။"
   },
-  "291": {
+  "293": {
     "statement": "6 Ω resistor သုံးလုံးကို",
     "parts": [
       {
@@ -1651,47 +1816,54 @@
       }
     ]
   },
-  "292": {
+  "294": {
     "statement": "1 Ω resistor သုံးလုံးဖြင့် မည်သည့် resistance တန်ဖိုးများ ရရှိနိုင်သနည်း။",
     "parts": []
   },
-  "293": {
+  "295": {
     "statement": "10 Ω resistor တစ်လုံးနှင့် 5 Ω resistor နှစ်လုံးအသုံးပြု၍ 20 Ω နှင့် 12.5 Ω resistance မည်သို့ရနိုင်ကြောင်း diagram ဆွဲပြပါ။",
     "parts": []
   },
-  "294": {
-    "statement": "solenoid ကို မည်သည့်ကိရိယာအမျိုးအစားများတွင် အသုံးပြုနိုင်သနည်း။",
-    "parts": []
-  },
-  "295": {
-    "statement": "current carrying solenoid ကို bar magnet အဖြစ် ဘာကြောင့်စဉ်းစားနိုင်သနည်း။",
-    "parts": []
-  },
   "296": {
-    "statement": "current carrying wire အနီးတွင် compass needle ကိုထားပါက deflect ဖြစ်ရခြင်းအကြောင်းမည်နည်း။",
-    "parts": []
+    "statement": "solenoid ကို မည်သည့်ကိရိယာအမျိုးအစားများတွင် အသုံးပြုနိုင်သနည်း။",
+    "parts": [],
+    "answer": "solenoid ကို electric bell၊ electric motor နှင့် electrical energy ကို mechanical energy အဖြစ် ပြောင်းပေးသော magnetic relay ကဲ့သို့သော လျှပ်စစ်ပစ္စည်းများတွင် အသုံးပြုနိုင်သည်။"
   },
   "297": {
-    "statement": "current carrying solenoid၏ north pole နှင့် south pole ကို မည်သို့ခွဲခြားသိနိုင်မည်နည်း။",
-    "parts": []
+    "statement": "current carrying solenoid ကို bar magnet အဖြစ် ဘာကြောင့်စဉ်းစားနိုင်သနည်း။",
+    "parts": [],
+    "answer": "current စီးနေသော solenoid ၏ magnetic field သည် bar magnet ၏ magnetic field နှင့် တူညီသောကြောင့် solenoid ကို bar magnet တစ်ခုကဲ့သို့ ယူဆနိုင်သည်။"
   },
   "298": {
-    "statement": "electromagnet အသုံးပြုသော devices သုံးမျိုးကို ရေးပါ။",
-    "parts": []
+    "statement": "current carrying wire အနီးတွင် compass needle ကိုထားပါက deflect ဖြစ်ရခြင်းအကြောင်းမည်နည်း။",
+    "parts": [],
+    "answer": "current စီးနေသော wire အနီးရှိ compass needle အပေါ် magnetic force သက်ရောက်သောကြောင့် ၎င်းသည် လွဲသွားသည်။"
   },
   "299": {
+    "statement": "current carrying solenoid၏ north pole နှင့် south pole ကို မည်သို့ခွဲခြားသိနိုင်မည်နည်း။",
+    "parts": [],
+    "answer": "solenoid အဆုံးတစ်ဖက်မှ ကြည့်သောအခါ current သည် clockwise စီးနေပါက ထိုအဆုံးသည် south pole ဖြစ်ပြီး anticlockwise စီးနေပါက north pole ဖြစ်သည်။"
+  },
+  "300": {
+    "statement": "electromagnet အသုံးပြုသော devices သုံးမျိုးကို ရေးပါ။",
+    "parts": [],
+    "answer": "electric bell၊ circuit breaker နှင့် electric motor တို့ဖြစ်သည်။"
+  },
+  "301": {
     "statement": "electromagnet ပါဝင်သော device တစ်ခု၏ diagram ဆွဲပါ။",
     "parts": []
   },
-  "300": {
-    "statement": "ammeter၏ shuntသည် resistance အလွန်နိမ့်ရခြင်းအကြောင်းမည်နည်း။",
-    "parts": []
-  },
-  "301": {
-    "statement": "moving coil galvanometer ကို voltmeter အဖြစ်ပြောင်းရန် မည်သို့ပြင်ဆင်ရမည်နည်း။",
-    "parts": []
-  },
   "302": {
+    "statement": "ammeter၏ shuntသည် resistance အလွန်နိမ့်ရခြင်းအကြောင်းမည်နည်း။",
+    "parts": [],
+    "answer": "current ၏ အများစုသည် shunt မှ စီးပြီး အနည်းစုသာ coil မှ စီးရမည်။ ထို့ကြောင့် ammeter ၏ shunt သည် resistance အလွန်နည်းရပြီး galvanometer coil နှင့် parallel ချိတ်ဆက်ရသည်။"
+  },
+  "303": {
+    "statement": "moving coil galvanometer ကို voltmeter အဖြစ်ပြောင်းရန် မည်သို့ပြင်ဆင်ရမည်နည်း။",
+    "parts": [],
+    "answer": "moving-coil galvanometer ကို voltmeter အဖြစ်ပြောင်းရန် high-resistance resistor (multiplier resistor) နှင့် series ချိတ်ဆက်ရသည်။ voltmeter ၏ range အလိုက် သင့်တော်သော resistance တန်ဖိုးကို ရွေးချယ်ရသည်။"
+  },
+  "304": {
     "statement": "galvanometer၏ resistance 2 Ω ဖြစ်ပြီး 1 mA current ဖြတ်သွားလျှင် full-scale deflection ဖြစ်သည်။ ၎င်းကို အောက်ပါကိစ္စများအတွက် မည်သို့ပြောင်းလဲမည်နည်း။",
     "parts": [
       {
@@ -1704,7 +1876,7 @@
       }
     ]
   },
-  "303": {
+  "305": {
     "statement": "resistance 20 Ω ရှိ moving-coil galvanometer သည် 5 mA ဖြတ်သွားလျှင် full-scale deflection ဖြစ်သည်။",
     "parts": [
       {
@@ -1717,7 +1889,7 @@
       }
     ]
   },
-  "304": {
+  "306": {
     "statement": "moving-coil galvanometer၏ resistance 25 Ω နှင့် full-scale deflection လိုအပ်သော current 0.02 A ဖြစ်သည်။",
     "parts": [
       {
@@ -1730,139 +1902,163 @@
       }
     ]
   },
-  "305": {
-    "statement": "positive hole ဆိုသည်မှာ အဘယ်နည်း။",
-    "parts": []
-  },
-  "306": {
-    "statement": "normal temperature ရှိ pure semiconductor၏ conductivity မကောင်းရခြင်းအကြောင်းမည်နည်း။",
-    "parts": []
-  },
   "307": {
+    "statement": "positive hole ဆိုသည်မှာ အဘယ်နည်း။",
+    "parts": [],
+    "answer": "electron တစ်ခုသည် လုံလောက်သော energy ရရှိသောအခါ atom မှ ထွက်သွားသည်။ semiconductor atom ထဲတွင် electron ထွက်သွားပြီး ကျန်ခဲ့သော နေရာလွတ်ကို positive hole ဟုခေါ်သည်။"
+  },
+  "308": {
+    "statement": "normal temperature ရှိ pure semiconductor၏ conductivity မကောင်းရခြင်းအကြောင်းမည်နည်း။",
+    "parts": [],
+    "answer": "normal temperature တွင် pure semiconductor တစ်ခု၌ electron နှင့် positive hole အရေအတွက် တူညီသော်လည်း ၎င်းတို့၏ အရေအတွက်သည် နည်းပါးသည်။ ထို့ကြောင့် pure semiconductor ၏ conductivity နည်းသည်။"
+  },
+  "309": {
     "statement": "pure semiconductor၏ electrical conductivity ကို မည်သို့တိုးစေနိုင်သနည်း။",
     "parts": []
   },
-  "308": {
-    "statement": "pure semiconductor၏ electrical conductivity ကို မည်သို့တိုးစေနိုင်သနည်း。",
-    "parts": []
-  },
-  "309": {
-    "statement": "n-type semiconductor နှင့် p-type semiconductor ကို မည်သို့ရရှိနိုင်ကြောင်း ရှင်းပြပါ။ အထက် semiconductor များရှိ majority carriers မည်သို့နည်း။",
-    "parts": []
-  },
   "310": {
-    "statement": "p-n junction diode၏ construction ကို ဖော်ပြပါ။",
-    "parts": []
+    "statement": "pure semiconductor၏ electrical conductivity ကို မည်သို့တိုးစေနိုင်သနည်း。",
+    "parts": [],
+    "answer": "pure semiconductor ထဲသို့ impurity atom များ ထည့်ခြင်းဖြင့် ၎င်း၏ electrical conductivity ကို တိုးစေနိုင်သည်။"
   },
   "311": {
-    "statement": "battery မချိတ်ထားသော p-n junction၏ anode နှင့် cathode တို့သည် electric potential တူမလား။",
-    "parts": []
+    "statement": "n-type semiconductor နှင့် p-type semiconductor ကို မည်သို့ရရှိနိုင်ကြောင်း ရှင်းပြပါ။ အထက် semiconductor များရှိ majority carriers မည်သို့နည်း။",
+    "parts": [],
+    "answer": "valence electron ငါးခုရှိသော arsenic atom များကို valence electron လေးခုရှိသော pure semiconductor (Ge၊ Si) ထဲသို့ ထည့်လိုက်သောအခါ conductivity တိုးလာသည်။ ထို semiconductor တွင် electron အရေအတွက်သည် positive hole အရေအတွက်ထက် ပိုများသောကြောင့် n-type semiconductor ဟုခေါ်သည် (n သည် negative ကို ဆိုလိုသည်)။ n-type semiconductor တွင် electron များသည် majority charge carrier များဖြစ်သည်။ valence electron သုံးခုရှိသော indium atom များကို pure semiconductor (Ge၊ Si) ထဲသို့ ထည့်လိုက်သောအခါ positive hole အရေအတွက် ပိုများလာသည်။ ၎င်းကို p-type semiconductor ဟုခေါ်သည် (p သည် positive ကို ဆိုလိုသည်)။ p-type semiconductor တွင် positive hole များသည် majority charge carrier များဖြစ်သည်။"
   },
   "312": {
-    "statement": "forward biased နှင့် reverse biased ဆိုသည် မည်သို့နည်း။ circuit diagram အသုံးပြု၍ ရှင်းပြပါ။",
-    "parts": []
+    "statement": "p-n junction diode၏ construction ကို ဖော်ပြပါ။",
+    "parts": [],
+    "answer": "semiconductor device fabrication လုပ်ငန်းစဉ်ဖြင့် p-type semiconductor နှင့် n-type semiconductor ကြားတွင် boundary သို့မဟုတ် junction တစ်ခု ဖြစ်ပေါ်လာသည်။ ထို junction ကို p-n junction ဟုခေါ်သည်။"
   },
   "313": {
-    "statement": "rectifier ကို မည်သည့် devices တွင်အသုံးပြုသနည်း။",
-    "parts": []
+    "statement": "battery မချိတ်ထားသော p-n junction၏ anode နှင့် cathode တို့သည် electric potential တူမလား။",
+    "parts": [],
+    "answer": "battery နှင့် မချိတ်ဆက်ထားသော p-n junction ၏ anode နှင့် cathode တို့သည် junction တစ်လျှောက် အစပိုင်းကတည်းက potential difference ရှိနေသောကြောင့် electric potential တူညီခြင်းမရှိပါ။"
   },
   "314": {
-    "statement": "diode များကို rectifier အဖြစ် ဘာကြောင့်အသုံးပြုနိုင်သနည်း။",
-    "parts": []
+    "statement": "forward biased နှင့် reverse biased ဆိုသည် မည်သို့နည်း။ circuit diagram အသုံးပြု၍ ရှင်းပြပါ။",
+    "parts": [],
+    "answer": "Forward-biased — battery ၏ positive terminal ကို p-type semiconductor နှင့်၊ negative terminal ကို n-type semiconductor နှင့် ချိတ်ဆက်သောအခါ p-type ဘက်မှ positive hole များသည် junction ကို အလွယ်တကူ ဖြတ်သန်းပြီး current စီးဆင်းသည်။ Reverse-biased — battery ၏ negative terminal ကို p-type နှင့်၊ positive terminal ကို n-type နှင့် ချိတ်ဆက်သောအခါ minority carrier ကြောင့်ဖြစ်သော အလွန်သေးငယ်သည့် reverse current သာ p-n junction diode မှ စီးဆင်းသည်။"
   },
   "315": {
-    "statement": "full-wave rectifier၏ input နှင့် output waveforms ကိုပြသော diagrams ဆွဲပါ။",
-    "parts": []
+    "statement": "rectifier ကို မည်သည့် devices တွင်အသုံးပြုသနည်း။",
+    "parts": [],
+    "answer": "rectifier ၏ အဓိကအသုံးပြုမှုမှာ AC ကို DC အဖြစ်ပြောင်းရန်ဖြစ်သည်။ electronic device အများစုသည် လည်ပတ်ရန် DC power လိုအပ်သောကြောင့် radio၊ television၊ computer နှင့် mobile phone charger စသည့် ပစ္စည်းများ၏ power supply unit များတွင် rectifier ကို အသုံးပြုသည်။"
   },
   "316": {
-    "statement": "half-wave နှင့် full-wave rectification တို့ကို ခွဲခြားပြပါ။",
-    "parts": []
+    "statement": "diode များကို rectifier အဖြစ် ဘာကြောင့်အသုံးပြုနိုင်သနည်း။",
+    "parts": [],
+    "answer": "diode တွင် current သည် anode မှ cathode သို့ တစ်ဖက်တည်းသာ စီးဆင်းသောကြောင့် diode ကို rectifier အဖြစ် အသုံးပြုနိုင်သည်။"
   },
   "317": {
-    "statement": "transistor အမျိုးအစားနှစ်မျိုးကို ရေးပါ။",
-    "parts": []
+    "statement": "full-wave rectifier၏ input နှင့် output waveforms ကိုပြသော diagrams ဆွဲပါ။",
+    "parts": [],
+    "answer": "input waveform များ။ output waveform များ။"
   },
   "318": {
-    "statement": "transistorတွင် electrode မည်မျှရှိသနည်း။ မည်သည့်အမည်များဖြင့်ခေါ်သနည်း။",
-    "parts": []
+    "statement": "half-wave နှင့် full-wave rectification တို့ကို ခွဲခြားပြပါ။",
+    "parts": [],
+    "answer": "Half-wave rectifier တွင် diode တစ်လုံးသာ အသုံးပြုသည်။ cycle ၏ ပထမတစ်ဝက်တွင် a ၏ potential သည် b ထက် မြင့်သောကြောင့် circuit အတွင်း current စီးဆင်းသည်။ ဒုတိယတစ်ဝက်တွင် a ၏ potential သည် b ထက် နိမ့်သွားပြီး current မစီးဆင်းပါ။ ထို့ကြောင့် AC cycle တစ်ခုစီ၏ ပထမတစ်ဝက်တွင်သာ diode မှ current I စီးဆင်းသည်။ Full-wave rectifier တွင် diode နှစ်လုံး အသုံးပြုသည်။ ပထမတစ်ဝက်တွင် a ၏ potential သည် b ထက် မြင့်ပြီး current I₁ သည် diode D₁ မှ စီးကာ D₂ မှ မစီးပါ။ ဒုတိယတစ်ဝက်တွင် b ၏ potential သည် a ထက် မြင့်ပြီး current I₂ သည် D₂ မှ စီးကာ D₁ မှ မစီးပါ။ D₁ နှင့် D₂ တို့သည် AC voltage cycle တစ်ခုအတွင်း အလှည့်ကျ လုပ်ဆောင်သောကြောင့် resistor R မှ current သည် အမြဲစီးဆင်းသည်။ ဆိုလိုသည်မှာ AC voltage ၏ half-cycle နှစ်ခုစလုံးတွင် R မှ current စီးဆင်းသည်။"
   },
   "319": {
-    "statement": "transistor ကို current amplifier အဖြစ်လည်းကောင်း power amplifier အဖြစ်လည်းကောင်း မည်သို့အသုံးပြုနိုင်ကြောင်း ရှင်းပြပါ။",
-    "parts": []
+    "statement": "transistor အမျိုးအစားနှစ်မျိုးကို ရေးပါ။",
+    "parts": [],
+    "answer": "transistor အမျိုးအစားနှစ်မျိုးမှာ pnp transistor နှင့် npn transistor တို့ဖြစ်သည်။"
   },
   "320": {
-    "statement": "transistor biasing circuit တွင် base current I_B သည် I_C နှင့် I_E နှင့် နှိုင်းလျှင် အဘယ်ကြောင့်အလွန်သေးငယ်သနည်း။",
-    "parts": []
+    "statement": "transistorတွင် electrode မည်မျှရှိသနည်း။ မည်သည့်အမည်များဖြင့်ခေါ်သနည်း။",
+    "parts": [],
+    "answer": "transistor တွင် electrode သုံးခုရှိပြီး emitter (E)၊ collector (C) နှင့် base (B) ဟုခေါ်သည်။"
   },
   "321": {
+    "statement": "transistor ကို current amplifier အဖြစ်လည်းကောင်း power amplifier အဖြစ်လည်းကောင်း မည်သို့အသုံးပြုနိုင်ကြောင်း ရှင်းပြပါ။",
+    "parts": [],
+    "answer": "Current amplifier — I_C သည် collector current၊ I_B သည် base current၊ I_E သည် emitter current ဖြစ်ပြီး I_E = I_C + I_B ဖြစ်သည်။ positive hole အများစုသည် base ကိုဖြတ်၍ collector သို့ သွားပြီး ကျန်အနည်းငယ်သာ base တွင် ကျန်သည်။ base သည် အလွန်ပါးသောကြောင့် I_B ≈ 0.02 I_E နှင့် I_C ≈ 0.98 I_E ဖြစ်သည်။ ထို့ကြောင့် base current အနည်းငယ်က collector current အလွန်များစွာကို ထိန်းချုပ်နိုင်ပြီး transistor သည် current amplifier အဖြစ် လုပ်ဆောင်နိုင်သည်။ Power amplifier — forward-biased emitter junction ၏ resistance သည် နည်းပြီး reverse-biased collector junction ၏ resistance သည် များသည်။ I_C သည် I_E နှင့် နီးပါးတူညီသည်။ electric power သည် I²R ဖြစ်သောကြောင့် emitter ဘက်ရှိ power နည်းပြီး collector ဘက်ရှိ power များသည်။ ထို့ကြောင့် transistor သည် power amplifier အဖြစ် လုပ်ဆောင်နိုင်သည်။"
+  },
+  "322": {
+    "statement": "transistor biasing circuit တွင် base current I_B သည် I_C နှင့် I_E နှင့် နှိုင်းလျှင် အဘယ်ကြောင့်အလွန်သေးငယ်သနည်း။",
+    "parts": [],
+    "answer": "base layer ၏ အထူသည် 10⁻³ cm ခန့်သာရှိပြီး အခြား layer နှစ်ခုထက် ပိုပါးသောကြောင့် ဖြစ်သည်။"
+  },
+  "323": {
     "statement": "75₁₀ ကို binary number သို့ပြောင်းပါ။",
     "parts": []
   },
-  "322": {
+  "324": {
     "statement": "decimal fraction 12.75₁₀ ကို ၎င်းနှင့်ညီသော binary fraction သို့ပြောင်းပါ。",
     "parts": []
   },
-  "323": {
+  "325": {
     "statement": "binary 110100₂ ကို decimal equivalent သို့ပြောင်းပါ။",
     "parts": []
   },
-  "324": {
+  "326": {
     "statement": "binary fraction (111011.101)₂ ကို decimal fraction သို့ပြောင်းပါ။",
     "parts": []
   },
-  "325": {
-    "statement": "x-ray၏ အသုံးပြုမှုများကို ရေးပါ。",
-    "parts": []
-  },
-  "326": {
-    "statement": "အလင်းနှင့် x-ray တို့၏ တူညီချက်နှင့် ကွာခြားချက်ကို ရေးပြပါ。",
-    "parts": []
-  },
   "327": {
+    "statement": "x-ray၏ အသုံးပြုမှုများကို ရေးပါ。",
+    "parts": [],
+    "answer": "soft X-ray များ၏ penetrating power နည်းသောကြောင့် လူ့ခန္ဓာကိုယ်၏ အစိတ်အပိုင်းအချို့ကို X-ray photograph ရိုက်ရာတွင် အသုံးပြုသည်။ penetrating power မြင့်သော hard X-ray များကို cancer cell များ ဖျက်ဆီးရန် အသုံးပြုသည်။ welded joint နှင့် metal casting များရှိ ချို့ယွင်းချက်များကို ရှာဖွေရန် စက်မှုလုပ်ငန်းများတွင်လည်း အသုံးပြုသည်။ X-ray များတွင် wave သဘောသဘာဝရှိသောကြောင့် crystal structure ကို သတ်မှတ်ရာတွင် အသုံးပြုသည်။ လက်နက်နှင့် မူးယစ်ဆေးဝါးကဲ့သို့ ဖုံးကွယ်ထားသော တားမြစ်ပစ္စည်းများကို ဖော်ထုတ်ရန် security system များတွင်လည်း အသုံးပြုသည်။"
+  },
+  "328": {
+    "statement": "အလင်းနှင့် x-ray တို့၏ တူညီချက်နှင့် ကွာခြားချက်ကို ရေးပြပါ。",
+    "parts": [],
+    "answer": "တူညီချက်များ — light နှင့် X-ray နှစ်မျိုးစလုံးသည် electromagnetic wave များဖြစ်ပြီး vacuum ထဲတွင် light speed ဖြင့် သွားသည်။ vacuum ကို ဖြတ်သန်းနိုင်ပြီး electric field သို့မဟုတ် magnetic field ကြောင့် လမ်းကြောင်းမလွဲပါ။ ကွာခြားချက်များ — light ကို မြင်နိုင်သော်လည်း X-ray ကို မမြင်နိုင်ပါ။ light ၏ wavelength သည် X-ray ထက် ရှည်ပြီး frequency နှင့် energy သည် ပိုနည်းသည်။ X-ray ၏ penetrating power နှင့် ionizing power သည် light ထက် ပိုမြင့်သည်။"
+  },
+  "329": {
     "statement": "electromagnetic spectrum အတွင်း X-ray များသည် ခန့်မှန်းမည်သည့် wavelength region တွင်ရှိသနည်း။ X-ray photon၏ maximum energy ကို ရှာပါ。",
     "parts": []
   },
-  "328": {
-    "statement": "X-ray ကို မည်သို့ရရှိသည်နည်း။",
-    "parts": []
-  },
-  "329": {
-    "statement": "characteristic X-ray နှင့် continuous X-ray ကို ရှင်းပြပါ。",
-    "parts": []
-  },
   "330": {
-    "statement": "X-ray၏ properties ကို ရေးပြပါ။",
-    "parts": []
+    "statement": "X-ray ကို မည်သို့ရရှိသည်နည်း။",
+    "parts": [],
+    "answer": "X-ray များကို အများအားဖြင့် X-ray tube အတွင်း electron များကို potential difference (voltage drop) ဖြင့် အရှိန်မြှင့်ပြီး target material (tungsten) ပေါ်သို့ ပစ်ခတ်စေခြင်းဖြင့် ထုတ်လုပ်သည်။"
   },
   "331": {
-    "statement": "nucleus တစ်ဝိုက်လှည့်ပတ်နေသော electron သည် nucleus အတွင်း မပျက်မကွက် ရောက်သွားရခြင်းအကြောင်းမည်နည်း။",
-    "parts": []
+    "statement": "characteristic X-ray နှင့် continuous X-ray ကို ရှင်းပြပါ。",
+    "parts": [],
+    "answer": "Characteristic X-ray — cathode မှ ထုတ်လွှတ်သော high-energy electron သည် target material ကို တိုက်မိသောအခါ atom ၏ inner shell ထဲမှ electron တစ်ခုကို ပတ်လမ်းမှ လုံးဝထုတ်ပစ်နိုင်ပြီး vacancy တစ်ခု ကျန်ခဲ့သည်။ energy ပိုမြင့်သော outer-shell electron က ထို vacancy ကို ဖြည့်သောအခါ energy ကို X-ray အဖြစ် ထုတ်လွှတ်သည်။ target element အလိုက် သီးခြား energy ရှိသောကြောင့် ၎င်းတို့ကို characteristic X-ray ဟုခေါ်သည်။ Continuous X-ray — target material ၏ atom များကို ဖြတ်သန်းသွားသော electron သည် nucleus ၏ Coulomb field ကြောင့် retarding force ခံရသည်။ ထိုအခါ electron သည် kinetic energy အချို့ဆုံးရှုံးပြီး ထို energy ကို X-ray အဖြစ် ထုတ်လွှတ်သည်။ X-ray photon ၏ energy သည် သုညမှ incident electron ၏ အများဆုံး kinetic energy အထိ မည်သည့်တန်ဖိုးမဆို ဖြစ်နိုင်သည်။ wavelength များ စဉ်ဆက်မပြတ် ဖြန့်ဝေသောကြောင့် ၎င်းတို့ကို continuous X-ray သို့မဟုတ် white X-ray ဟုခေါ်သည်။ ၎င်းတို့ကို bremsstrahlung radiation (braking radiation) ဟုလည်းခေါ်သည်။"
   },
   "332": {
-    "statement": "atom တစ်ခုသည် radiation ကို မည်သည့်အချိန်တွင်ထုတ်လွှတ်သနည်း။",
-    "parts": []
+    "statement": "X-ray၏ properties ကို ရေးပြပါ။",
+    "parts": [],
+    "answer": "X-ray သည် electromagnetic wave ဖြစ်ပြီး charge မရှိသဖြင့် electric field နှင့် magnetic field နှစ်မျိုးစလုံးတွင် လမ်းကြောင်းမလွဲပါ။ vacuum ထဲတွင် light speed ဖြင့် သွားသည်။ penetrating power မြင့်သောကြောင့် X-ray မှ ကာကွယ်ရန် high-density concrete သို့မဟုတ် lead ကဲ့သို့ ထူထပ်သော shielding လိုအပ်သည်။ soft tissue များသည် X-ray ကို မစုပ်ယူနိုင်သော်လည်း bone ကဲ့သို့ high-density material များက စုပ်ယူသည်။ X-ray သည် atom များမှ electron များကို ဖယ်ထုတ်၍ ionization ဖြစ်စေနိုင်ပြီး biological effect များ ဖြစ်စေနိုင်သည်။ X-ray တွင် electromagnetic wave ၏ energy packet များဖြစ်သော high-energy photon များ ပါဝင်သည်။"
   },
   "333": {
+    "statement": "nucleus တစ်ဝိုက်လှည့်ပတ်နေသော electron သည် nucleus အတွင်း မပျက်မကွက် ရောက်သွားရခြင်းအကြောင်းမည်နည်း။",
+    "parts": [],
+    "answer": "Bohr ၏ postulate အရ atom အတွင်း electron သည် ခွင့်ပြုထားသော circular orbit များတွင်သာ ရွေ့လျားနိုင်သည်။ ထို orbit တစ်ခုတွင် ရွေ့နေစဉ် electron သည် radiation ကို စုပ်ယူခြင်း သို့မဟုတ် ထုတ်လွှတ်ခြင်း မပြုပါ။ ထိုကြောင့် atom သည် သတ်မှတ်ထားသော total energy ရှိသည့် stable state များတွင် ရှိနေနိုင်သည်။"
+  },
+  "334": {
+    "statement": "atom တစ်ခုသည် radiation ကို မည်သည့်အချိန်တွင်ထုတ်လွှတ်သနည်း။",
+    "parts": [],
+    "answer": "electron သည် energy ပိုမြင့်သော orbit မှ energy ပိုနိမ့်သော orbit သို့ ပြောင်းရွှေ့သောအခါ atom သည် radiation ထုတ်လွှတ်သည်။"
+  },
+  "335": {
     "statement": "hydrogen atom သည် n = 3 state မှ n = 1 state သို့ transition လုပ်သောအခါ photon ထုတ်လွှတ်သည်။ ထုတ်လွှတ်သော photon၏ energy ကို electron volt ဖြင့်၊ frequency နှင့် wavelength ကို ရှာပါ။ (h = 6.626 × 10⁻³⁴ J s)",
     "parts": []
   },
-  "334": {
+  "336": {
     "statement": "n = 5 energy level ရှိ excited hydrogen atom၏ electron သည် n = 2 level သို့ transition လုပ်သည်။ emitted photon၏ wavelength ကို ရှာပါ။ ထို wavelength သည် visible region တွင်ရှိသလား။",
     "parts": []
   },
-  "335": {
-    "statement": "photonသည် electric charge မရှိရခြင်းအကြောင်းမည်နည်း။",
-    "parts": []
-  },
-  "336": {
-    "statement": "photoelectric currentသည် incident light၏ intensity ကို မည်သို့ dependent ဖြစ်သနည်း။",
-    "parts": []
-  },
   "337": {
+    "statement": "photonသည် electric charge မရှိရခြင်းအကြောင်းမည်နည်း။",
+    "parts": [],
+    "answer": "photon သည် electromagnetic energy ၏ particle ဖြစ်သောကြောင့် electric charge မရှိပါ။"
+  },
+  "338": {
+    "statement": "photoelectric currentသည် incident light၏ intensity ကို မည်သို့ dependent ဖြစ်သနည်း။",
+    "parts": [],
+    "answer": "photoelectric current သည် incident light ၏ intensity နှင့် တိုက်ရိုက်အချိုးကျသည်။"
+  },
+  "339": {
     "statement": "wavelength 550 nm ရှိ light ကို metal surface တစ်ခုပေါ်သို့ incidence လုပ်သည်။ light အတွင်းရှိ photon၏ energy ကို ရှာပါ。",
     "parts": []
   },
-  "338": {
+  "340": {
     "statement": "အောက်ပါ elements များ၏ mass number နှင့် atomic number မည်သို့နည်း။",
     "parts": [
       {
@@ -1879,28 +2075,60 @@
       }
     ]
   },
-  "339": {
+  "341": {
     "statement": "Hubble’s law ကို ဘယ်အတွက်အသုံးပြုသနည်း။",
-    "parts": []
+    "parts": [],
+    "answer": "လေ့လာထားသော light ၏ redshift ကို သတ်မှတ်ပြီး recession velocity ကို တိုင်းတာခြင်းဖြင့် Hubble's law ကို အသုံးပြုကာ galaxy ၏ အကွာအဝေးကို ရှာနိုင်သည်။ Hubble's constant ကိုလည်း ရှာနိုင်ပြီး ၎င်းကို observable universe ၏ age၊ radius နှင့် volume တို့ကို တွက်ချက်ရာတွင် အသုံးပြုသည်။"
   },
-  "340": {
+  "342": {
     "statement": "ကမ္ဘာမြေမှ အချို့ cluster၏ velocity ကို v = 10³ km s⁻¹ ဟုတိုင်းတာသည်။ ကမ္ဘာမြေမှ မည်မျှအကွာဝေးသနည်း။ H₀ = 72 km s⁻¹ (Mpc)⁻¹၊ 1 Mpc = 3.08 × 10¹⁹ km ဟုယူဆပါ။",
     "parts": []
   },
-  "341": {
-    "statement": "Hubble’s law အသုံးမဝင်သော အခြေအနေများမည်သို့နည်း။",
-    "parts": []
-  },
-  "342": {
-    "statement": "Hubble’s law သည် အဘယ်ကြောင့်အလွန်အရေးကြီးသနည်း။",
-    "parts": []
-  },
   "343": {
-    "statement": "Hubble’s constant မသေချာရခြင်းအကြောင်းမည်နည်း။",
-    "parts": []
+    "statement": "Hubble’s law အသုံးမဝင်သော အခြေအနေများမည်သို့နည်း။",
+    "parts": [],
+    "answer": "Hubble's law သည် Milky Way galaxy နှင့် အလွန်နီးသော galaxy များ၏ velocity ကို တိုင်းတာရာတွင် မသက်ဆိုင်ပါ။ gravity ကြောင့် ထို galaxy များသည် ကျွန်ုပ်တို့၏ galaxy မှ ဝေးရာသို့ မရွေ့ဘဲ နီးကပ်လာနိုင်သည်။"
   },
   "344": {
+    "statement": "Hubble’s law သည် အဘယ်ကြောင့်အလွန်အရေးကြီးသနည်း။",
+    "parts": [],
+    "answer": "ယခင်က Universe သည် တည်ငြိမ်ပြီး မပြောင်းလဲဟု ယူဆခဲ့ကြသော်လည်း Universe သည် ချဲ့ထွင်နေကြောင်း ပထမဆုံး သက်သေပြခဲ့ခြင်းသည် ထိုအချိန်က အံ့အားသင့်စရာ ရလဒ်ဖြစ်သည်။"
+  },
+  "345": {
+    "statement": "Hubble’s constant မသေချာရခြင်းအကြောင်းမည်နည်း။",
+    "parts": [],
+    "answer": "Universe သည် ချဲ့ထွင်နေသောကြောင့် အချိန်မတူသည့်အခါ Hubble's constant ၏ တန်ဖိုးလည်း ကွဲပြားနိုင်သည်။ ထို့ကြောင့် Hubble's constant ၏ တန်ဖိုးသည် မသေချာပါ။"
+  },
+  "346": {
     "statement": "celestial objects များ၏ distance နှင့် recession velocity data set ကို အောက်တွင်ပေးထားသည်။ ပေးထားသော data ဖြင့် graph ပုံစံဆွဲပါ။ graph၏ သဘောသဘာဝမည်သို့နည်း။ graph၏ slope ကိုရှာပြီး universe၏ age ကိုခန့်မှန်းပါ။ graphနှင့်ဆက်စပ်သော သက်ဆိုင်ရာ commentများပေးပါ။",
     "parts": []
+  },
+  "160": {
+    "statement": "progressive wave နှင့် stationary wave တို့တွင် အမှတ်တစ်ခုစီ၏ amplitude ကွာခြားပုံကို မည်သို့ ခွဲခြားနိုင်သနည်း။",
+    "parts": [],
+    "answer": "progressive wave တွင် အမှတ်တိုင်းသည် amplitude တူညီစွာ တုန်ခါသည်။ stationary wave တွင်မူ အမှတ်တစ်ခုစီ၏ amplitude မတူညီပါ။"
+  },
+  "161": {
+    "statement": "",
+    "parts": [
+      {
+        "label": "i",
+        "text": "ပထမ resonance length သည် 0.12 m၊ နောက်ထပ် resonance length သည် 0.37 m ဖြစ်ပါက vibration frequency ကိုရှာပါ။ air ထဲရှိ sound speed ကို 340 m s⁻¹ ဟုယူပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "resonance position တစ်နေရာတည်းကိုသာ စောင့်ကြည့်ခဲ့ပါက အဖြေသည် အဘယ်ကြောင့် မှားယွင်းနိုင်သနည်း။"
+      }
+    ],
+    "answerKind": "mixed",
+    "answer": {
+      "statement": "",
+      "parts": [
+        {
+          "label": "ii",
+          "text": "resonance position တစ်နေရာတည်းကိုသာ ကြည့်ပါက အဖြေမှားနိုင်သည်။ stationary wave ၏ antinode သည် tube ၏ open end တွင် တိတိကျကျ မဖြစ်ပေါ်ဘဲ အပြင်ဘက်အနည်းငယ်တွင် ဖြစ်ပေါ်သည်။ ထိုအကွာအဝေးကို end correction ဟုခေါ်သည်။"
+        }
+      ]
+    }
   }
 }

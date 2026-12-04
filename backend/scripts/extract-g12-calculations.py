@@ -215,7 +215,11 @@ def record_label(text: str):
     # A few source headings follow text embedded in a diagram/table. Match the
     # capitalized source label and discard everything before it as figure text.
     match=LABEL.search(text)
-    if not match: return None
+    if not match:
+        match=re.match(r"^\s*(\d+)\.\s+",text)
+        if not match: return None
+        number=match.group(1)
+        return f"No. {number}",match.end(),0
     prefix=text[:match.start()]
     if prefix and (re.search(r"\s",prefix) or re.search(r"[^A-Za-z0-9]",prefix)):
         return None
@@ -448,6 +452,51 @@ def has_final_source_answer(lines) -> bool:
     return bool(re.search(r"\d",text) and re.search(r"(?:\b(?:m|s|N|V|C|kg|Hz|J|A|W|Pa|K)\b|°|Ω)",text))
 
 
+def group_solution_lines(lines):
+    grouped=[]
+    index=0
+    while index<len(lines):
+        if index+2<len(lines) and lines[index+1][0].strip()=="=":
+            grouped.append(lines[index][1]+" = "+lines[index+2][1])
+            index+=3
+            continue
+        if index+1<len(lines):
+            next_markup=lines[index+1][1]
+            next_text=visible_markup_text(next_markup)
+            equals_index=next_text.find("=")
+            if equals_index>=0 and not next_text[:equals_index].strip():
+                left_text=visible_markup_text(lines[index][1]).strip()
+                if left_text and "=" not in left_text and not left_text.endswith((".", "?", "!", ":")):
+                    right_start=equals_index+1
+                    while right_start<len(next_text) and next_text[right_start].isspace():
+                        right_start+=1
+                    right=paragraph_html_between_visible_offsets(next_markup,right_start,len(next_text))
+                    grouped.append(lines[index][1]+" = "+right)
+                    index+=2
+                    continue
+        if lines[index][0].strip()=="=" and index+1<len(lines):
+            grouped.append("= "+lines[index+1][1])
+            index+=2
+        else:
+            grouped.append(lines[index][1])
+            index+=1
+    return grouped
+
+
+def is_short_answer(given_sections, solution_sections) -> bool:
+    if given_sections or not solution_sections:
+        return False
+    calculated_value=re.compile(r"=\s*[+-]?\s*\d|[×÷]|\b\d+(?:\.\d+)?\s*[+*/−-]\s*\d",re.I)
+    numeric_result=re.compile(r"\s*[+-]?\d+(?:\.\d+)?(?:\s*(?:π|pi))?\s+(?:m|s|N|V|C|kg|Hz|J|A|W|Pa|K|rad|years?)\b",re.I)
+    return all(
+        not calculated_value.search(text)
+        and not numeric_result.fullmatch(text)
+        and not re.fullmatch(r"\s*[+-]?\d+(?:\.\d+)?\s*",text)
+        for section in solution_sections
+        for text,markup in section["steps"]
+    )
+
+
 def build_cards(files: list[Path], translations: dict[str, str], grade: int = 12):
     records=[]
     for file in files:
@@ -551,6 +600,22 @@ def build_cards(files: list[Path], translations: dict[str, str], grade: int = 12
             if shared_given else [])
         given_sections.extend(section for section in answer_sections if section["given"] or section["find"])
         solution_sections=[section for section in answer_sections if section["steps"]]
+        answer_translation=translation.get("answer","") if isinstance(translation,dict) else ""
+        if isinstance(answer_translation,dict):
+            answer_statement=str(answer_translation.get("statement","")).strip()
+            raw_answer_parts=answer_translation.get("parts",[])
+            if not isinstance(raw_answer_parts,list): raw_answer_parts=[]
+            answer_parts={
+                str(part.get("label","")).strip().strip("()").lower():str(part.get("text","")).strip()
+                for part in raw_answer_parts
+                if isinstance(part,dict)
+            }
+        else:
+            answer_statement=str(answer_translation).strip()
+            answer_parts={}
+        has_answer_translation=bool(answer_statement or any(answer_parts.values()))
+        answer_kind_setting=str(translation.get("answerKind","")).strip().lower() if isinstance(translation,dict) else ""
+        short_answer=is_short_answer(given_sections,solution_sections) or (has_answer_translation and answer_kind_setting!="mixed")
         source_warnings=[]
         if question_image: source_warnings.append("question-contains-image")
         if answer_image: source_warnings.append("answer-contains-image")
@@ -558,7 +623,8 @@ def build_cards(files: list[Path], translations: dict[str, str], grade: int = 12
         if unmatched_answer_content: source_warnings.append("unmatched-answer-content")
         if source_warnings: record["sourceWarnings"]=source_warnings
         title=record["title"]
-        details=['<article class="problem-card g12-calculation-card">',f'<div class="problem-number"><span>{html.escape(title)}</span></div>',f'<div class="problem-question">{question}</div>']
+        answer_kind=' data-answer-kind="short"' if short_answer else ''
+        details=[f'<article class="problem-card g12-calculation-card"{answer_kind}>',f'<div class="problem-number"><span>{html.escape(title)}</span></div>',f'<div class="problem-question">{question}</div>']
         has_answer=bool(answer_sections or translation_text or translation)
         if has_answer:
             details.append('<div class="problem-content"><details><summary>အဖြေနှင့် တွက်နည်းကြည့်ရန်</summary><div class="answer-content">')
@@ -594,10 +660,27 @@ def build_cards(files: list[Path], translations: dict[str, str], grade: int = 12
                     details.append('<div class="find-values">'+''.join(f'<div>{line}</div>' for line in section["find"])+'</div>')
                 details.append('</section>')
         if solution_sections:
-            details.append('<h4 class="solution-heading">အဆင့်လိုက် ဖြေရှင်းချက်</h4><div class="solution-steps">')
+            if short_answer:
+                details.append('<section class="short-answer"><h4>အဖြေ</h4>')
+                if answer_statement:
+                    details.append(f'<p class="short-answer-translation">{html.escape(answer_statement)}</p>')
+                for section in solution_sections:
+                    label=section["label"]
+                    if label:
+                        details.append(f'<div class="short-answer-part"><span class="question-index">({html.escape(label)})</span>')
+                    translated_answer=answer_parts.get(label,"")
+                    if translated_answer:
+                        details.append(f'<p class="short-answer-translation">{html.escape(translated_answer)}</p>')
+                    for _,markup in section["steps"]:
+                        details.append(f'<p class="short-answer-source">{markup}</p>')
+                    if label:
+                        details.append('</div>')
+                details.append('</section>')
+            else:
+                details.append('<h4 class="solution-heading">အဆင့်လိုက် ဖြေရှင်းချက်</h4><div class="solution-steps">')
             final_answers={}
             has_labeled_solutions=any(section["label"] is not None for section in solution_sections)
-            for section in solution_sections:
+            for section in ([] if short_answer else solution_sections):
                 label=section["label"]
                 lines=section["steps"]
                 badge=label or '•'
@@ -606,15 +689,10 @@ def build_cards(files: list[Path], translations: dict[str, str], grade: int = 12
                 heading=re.sub(r'[?？.\u104b]+\s*$','',heading)
                 heading=re.sub(r'\s*(ကို\s*)?(ရှာ|တွက်|ဖော်ပြ)ပါ$',' ကို ရှာရန်',heading)
                 details.append(f'<article class="solution-step"><span class="step-number">{html.escape(badge)}</span><h4>{heading}</h4><div class="equation-lines">')
-                grouped=[]; j=0
-                while j<len(lines):
-                    if j+2<len(lines) and lines[j+1][0].strip()=='=':
-                        grouped.append(lines[j][1]+' = '+lines[j+2][1]); j+=3
-                    elif lines[j][0].strip()=='=' and j+1<len(lines):
-                        grouped.append('= '+lines[j+1][1]); j+=2
-                    else:
-                        grouped.append(lines[j][1]); j+=1
-                for line in grouped: details.append(f'<div class="equation">{line}</div>')
+                for line in group_solution_lines(lines): details.append(f'<div class="equation">{line}</div>')
+                mixed_answer=answer_parts.get(label,"") if label else answer_statement
+                if answer_kind_setting=="mixed" and mixed_answer:
+                    details.append(f'<p class="answer-translation">{html.escape(mixed_answer)}</p>')
                 last_answer=next(((text,line) for text,line in reversed(lines) if '<strong>' in line or 'mathvariant="bold"' in line),None)
                 if last_answer:
                     answer_text,answer_markup=last_answer
@@ -635,10 +713,10 @@ def build_cards(files: list[Path], translations: dict[str, str], grade: int = 12
                         if cleaned==answer_value: break
                         answer_value=cleaned
                     answer_value=answer_value.strip()
-                    if answer_value and not re.fullmatch(r"[.…\s]*",answer_text) and not (label is None and has_labeled_solutions):
+                    if answer_value and not re.fullmatch(r"[.…\s]*",answer_text) and not (label is None and has_labeled_solutions) and not (answer_kind_setting=="mixed" and label in answer_parts):
                         final_answers[label]=(label,heading,answer_value)
                 details.append('</div></article>')
-            details.append('</div>')
+            if not short_answer: details.append('</div>')
             if final_answers:
                 details.append('<section class="result-card"><h4>အဖြေ</h4>')
                 part_order={label:index for index,(label,_) in enumerate(translated_parts)}
@@ -681,6 +759,24 @@ def main():
         missing=[record["sortOrder"] for record in records if not has_translation(translations.get(str(record["sortOrder"])))]
         if missing:
             print(f"Missing or incomplete translations for source records: {missing}",file=sys.stderr)
+            raise SystemExit(2)
+        def has_answer_translation(record):
+            markup=record["content"]["html"]
+            if 'data-answer-kind="short"' not in markup: return True
+            parts=re.findall(r'<div class="short-answer-part">(.*?)</div>',markup,re.S)
+            start=markup.find('<section class="short-answer">')
+            first_part=markup.find('<div class="short-answer-part">',start)
+            shared_translation='class="short-answer-translation"' in markup[start:first_part if first_part>=0 else None]
+            return shared_translation or (
+                bool(parts) and all('class="short-answer-translation"' in part for part in parts)
+            ) or (not parts and 'class="short-answer-translation"' in markup[start:])
+        missing_answers=[
+            record["sortOrder"] for record in records
+            if 'data-answer-kind="short"' in record["content"]["html"]
+            and not has_answer_translation(record)
+        ]
+        if missing_answers:
+            print(f"Missing Burmese short-answer translations for source records: {missing_answers}",file=sys.stderr)
             raise SystemExit(2)
     expected_count=args.expected if args.expected is not None else (225 if args.grade==12 else None)
     if expected_count is not None and len(records)!=expected_count:

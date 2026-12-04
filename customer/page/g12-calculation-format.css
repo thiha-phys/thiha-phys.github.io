@@ -138,6 +138,42 @@
   margin-top: 8px;
 }
 
+.g12-calculation-card .short-answer {
+  margin-top: 18px;
+  color: #34445e;
+}
+
+.g12-calculation-card .short-answer h4 {
+  margin: 0 0 8px;
+  color: #1f477f;
+  font-size: 15px;
+}
+
+.g12-calculation-card .short-answer-part {
+  margin-top: 14px;
+}
+
+.g12-calculation-card .short-answer-part > .question-index {
+  display: inline-block;
+  margin-bottom: 5px;
+}
+
+.g12-calculation-card .short-answer p {
+  margin: 0 0 10px;
+  line-height: 1.85;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.g12-calculation-card .short-answer-translation {
+  color: #34445e;
+}
+
+.g12-calculation-card .short-answer-source {
+  color: #71809a;
+  font-size: 13px;
+}
+
 .g12-calculation-card .answer-questions {
   display: grid;
   gap: 12px;

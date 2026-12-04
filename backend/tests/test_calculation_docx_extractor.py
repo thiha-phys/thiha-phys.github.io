@@ -33,6 +33,112 @@ def make_docx(path, paragraphs):
 
 
 class CalculationDocxExtractorTests(unittest.TestCase):
+    def test_equation_continuation_keeps_lhs_equals_rhs_in_one_line(self):
+        lines = [
+            ("Δr", "<math><mi>Δr</mi></math>"),
+            ("= √109", "= <math><msqrt><mn>109</mn></msqrt></math>"),
+            ("= 10.44 m", "= <strong>10.44 m</strong>"),
+        ]
+        grouped = EXTRACTOR.group_solution_lines(lines)
+        self.assertEqual(len(grouped), 2)
+        self.assertIn("</math> = <math>", grouped[0])
+        self.assertTrue(grouped[1].startswith("= <strong>"))
+        self.assertIn("</strong>", grouped[1])
+
+    def test_symbolic_relation_in_a_conceptual_answer_is_not_a_calculation(self):
+        conceptual = [{"steps": [("v₀ₓ = vₓ", "<math><mi>v</mi></math>")]}]
+        numerical = [{"steps": [("a = 2 m s-2", "<p>a = 2 m s-2</p>")]}]
+        self.assertTrue(EXTRACTOR.is_short_answer([], conceptual))
+        self.assertFalse(EXTRACTOR.is_short_answer([], numerical))
+
+    def test_short_answer_is_translated_as_paragraph_without_calculation_card(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "1.2 sol.docx"
+            make_docx(path, [
+                ("No.1.Why does the mercury column remain unchanged?", False),
+                ("Ans:", False),
+                ("The mercury column is unaffected.", False),
+            ])
+            translation = {
+                "1": {
+                    "statement": "mercury column သည် အဘယ်ကြောင့် မပြောင်းလဲသနည်း။",
+                    "parts": [],
+                    "answer": "mercury column သည် သက်ရောက်မှုမရှိဘဲ မပြောင်းလဲပါ။",
+                }
+            }
+            record = EXTRACTOR.build_cards([path], translation, grade=11)[0]
+            markup = record["content"]["html"]
+            ET.fromstring(markup)
+            self.assertIn('data-answer-kind="short"', markup)
+            self.assertIn(
+                '<p class="short-answer-translation">mercury column သည် သက်ရောက်မှုမရှိဘဲ မပြောင်းလဲပါ။</p>',
+                markup,
+            )
+            self.assertIn('<p class="short-answer-source">The mercury column is unaffected.</p>', markup)
+            self.assertNotIn("အဆင့်လိုက် ဖြေရှင်းချက်", markup)
+            self.assertNotIn("တြက္ချက်မှု", markup)
+            self.assertNotIn('class="result-card"', markup)
+
+    def test_shared_short_answer_translation_covers_labeled_source_steps(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "1.2 sol.docx"
+            make_docx(path, [
+                ("No.1.State the conditions of equilibrium.", False),
+                ("Ans:", False),
+                ("(i) Resultant force = 0", False),
+                ("(ii) Resultant torque = 0", False),
+            ])
+            translation = {
+                "1": {
+                    "statement": "equilibrium အခြေအနေများကို ဖော်ပြပါ။",
+                    "parts": [],
+                    "answer": "equilibrium အတွက် resultant force နှင့် resultant torque နှစ်ခုစလုံး သုညဖြစ်ရမည်။",
+                }
+            }
+            record = EXTRACTOR.build_cards([path], translation, grade=11)[0]
+            markup = record["content"]["html"]
+            self.assertIn(
+                '<p class="short-answer-translation">equilibrium အတွက် resultant force နှင့် resultant torque နှစ်ခုစလုံး သုညဖြစ်ရမည်။</p>',
+                markup,
+            )
+            self.assertIn("(i)", markup)
+            self.assertIn("(ii)", markup)
+            self.assertNotIn('class="result-card"', markup)
+
+    def test_mixed_calculation_and_conceptual_part_keeps_only_numeric_result_card(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "1.2 sol.docx"
+            make_docx(path, [
+                ("1. (i) Find the frequency. (ii) Why can the result be in error?", False),
+                ("Ans:", False),
+                ("v = 340 m s-1, f = ?", False),
+                ("(i)", False),
+                ("f = 680 Hz", False, True),
+                ("(ii)", False),
+                ("The result can be in error because of end correction.", False),
+            ])
+            translation = {
+                "1": {
+                    "statement": "",
+                    "parts": [
+                        {"label": "i", "text": "frequency ကို ရှာပါ။"},
+                        {"label": "ii", "text": "အဖြေသည် အဘယ်ကြောင့် မှားနိုင်သနည်း။"},
+                    ],
+                    "answerKind": "mixed",
+                    "answer": {
+                        "statement": "",
+                        "parts": [{"label": "ii", "text": "end correction ကြောင့် အဖြေသည် မှားနိုင်သည်။"}],
+                    },
+                }
+            }
+            record = EXTRACTOR.build_cards([path], translation, grade=11)[0]
+            markup = record["content"]["html"]
+            self.assertNotIn('data-answer-kind="short"', markup)
+            self.assertIn('<p class="answer-translation">end correction ကြောင့် အဖြေသည် မှားနိုင်သည်။</p>', markup)
+            result = markup.split('<section class="result-card">', 1)[1]
+            self.assertEqual(result.count('class="result-row"'), 1)
+            self.assertIn('<strong>680 Hz</strong>', result)
+
     def test_preserves_translation_parts_and_answer_steps(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "1.2 sol.docx"
@@ -163,7 +269,8 @@ class CalculationDocxExtractorTests(unittest.TestCase):
                     ],
                 }
             }
-            record = EXTRACTOR.build_cards([path], translation, grade=11)[0]
+            records = EXTRACTOR.build_cards([path], translation, grade=11)
+            record = records[0]
             markup = record["content"]["html"]
             result = markup.split('<section class="result-card">', 1)[1]
             self.assertEqual(result.count('class="result-row"'), 2)
@@ -172,7 +279,9 @@ class CalculationDocxExtractorTests(unittest.TestCase):
             self.assertIn('<strong>5.10 m</strong>', result)
             self.assertNotIn('<strong>10 m</strong>', result)
             self.assertNotIn("unrelated question", markup)
-            self.assertIn("unmatched-answer-content", record["sourceWarnings"])
+            self.assertNotIn("unmatched-answer-content", record.get("sourceWarnings", []))
+            self.assertEqual(records[1]["title"], "No. 1")
+            self.assertIn("unrelated question", records[1]["content"]["html"])
             self.assertIn("u = 20 m s-1, θ = 30°", markup)
 
     def test_inline_marker_slicing_preserves_native_mathml(self):
