@@ -153,7 +153,7 @@
   };
   const run = async () => {
     if (!category) return;
-    if (category === 'calculations' && chapter && ['G11','G12'].includes(grade)) {
+    if (category === 'calculations' && chapter && ['G10','G11','G12'].includes(grade)) {
       await loadStyle('/page/g12-calculation-format.css');
     }
     if (category === 'old_questions' && /^G12oqSet\.html$/i.test(path)) {
@@ -322,9 +322,9 @@
         card.append(number, question, body);
         list.append(card);
       });
-      if (['G11','G12'].includes(grade)) await loadScript('/page/g12-calculation-layout.js?phase=prepare');
+      if (['G10','G11','G12'].includes(grade)) await loadScript('/page/g12-calculation-layout.js?phase=prepare');
       await loadScript('/page/calculation-format.js');
-      if (['G11','G12'].includes(grade)) await loadScript('/page/g12-calculation-layout.js?phase=finish');
+      if (['G10','G11','G12'].includes(grade)) await loadScript('/page/g12-calculation-layout.js?phase=finish');
       if (grade === 'G11') {
         list.querySelectorAll('.problem-number span').forEach((label) => {
           const match = label.textContent.trim().match(/^(Eg|Rev|No)\.?\s*(\d+)$/i);

@@ -45,6 +45,11 @@
   overflow-wrap: anywhere;
 }
 
+.g12-calculation-card .problem-question em,
+.g12-calculation-card .short-answer-source em {
+  font-style: normal;
+}
+
 .g12-calculation-card .problem-question > p {
   margin: 0 0 12px;
 }
@@ -170,7 +175,7 @@
 }
 
 .g12-calculation-card .short-answer-source {
-  color: #71809a;
+  color: #1e293b;
   font-size: 13px;
 }
 
@@ -200,10 +205,79 @@
 .g12-calculation-card .given-values,
 .g12-calculation-card .find-values {
   display: grid;
-  gap: 7px;
+  column-gap: 0;
+  row-gap: 7px;
   color: #38516f;
   font-size: 13px;
   line-height: 1.75;
+}
+
+.g12-calculation-card .given-values {
+  grid-template-columns: minmax(0, 1fr) 1.35em minmax(0, 1fr);
+}
+
+.g12-calculation-card .given-values > div:has(> .equation-left) {
+  display: contents;
+}
+
+.g12-calculation-card .given-values > div:not(:has(> .equation-left)) {
+  grid-column: 1 / -1;
+}
+
+.g12-calculation-card .given-values .equation-leading > .equation-left,
+.g12-calculation-card .equation-leading > .equation-left {
+  display: none;
+}
+
+.g12-calculation-card .given-values .equation-leading > .equation-main,
+.g12-calculation-card .equation-leading > .equation-main {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 .45em;
+}
+
+.g12-calculation-card .given-values .equation-leading .equation-right,
+.g12-calculation-card .equation-leading .equation-right {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+.g12-calculation-card .given-values .equation-left,
+.g12-calculation-card .given-values .equation-equals,
+.g12-calculation-card .given-values .equation-right {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.g12-calculation-card .given-values .equation-left {
+  justify-self: end;
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.g12-calculation-card .given-values .equation-equals {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.g12-calculation-card .given-values .equation-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .35em;
+  row-gap: 0;
+  justify-self: start;
+  text-align: left;
+  white-space: normal;
+}
+
+.g12-calculation-card .given-values .equation-result {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .g12-calculation-card .given-values p,
@@ -275,7 +349,7 @@
 .g12-calculation-card .equation-lines {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: max-content 1.35em minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 1.35em minmax(0, 1fr);
   justify-content: center;
   align-items: baseline;
   column-gap: 0;
@@ -285,7 +359,7 @@
   margin: 0 auto;
   padding: 18px 0 0;
   text-align: left;
-  overflow-x: auto;
+  overflow: visible;
   box-sizing: border-box;
 }
 
@@ -300,6 +374,10 @@
   display: contents;
 }
 
+.g12-calculation-card .equation-main {
+  display: contents;
+}
+
 .g12-calculation-card .equation-left,
 .g12-calculation-card .equation-equals,
 .g12-calculation-card .equation-right {
@@ -311,17 +389,29 @@
 .g12-calculation-card .equation-left {
   justify-self: end;
   text-align: right;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .g12-calculation-card .equation-equals {
   text-align: center;
+  white-space: nowrap;
 }
 
 .g12-calculation-card .equation-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .45em;
+  row-gap: 0;
   justify-self: start;
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
+}
+
+.g12-calculation-card .equation-result {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .g12-calculation-card .equation:not(:has(> .equation-left)) {
@@ -389,5 +479,61 @@
 
   .g12-calculation-card .solution-step {
     grid-template-columns: 30px minmax(0, 1fr);
+  }
+
+  .g12-calculation-card .equation-lines {
+    grid-template-columns: minmax(0, 1fr) 1.1em minmax(0, 1fr);
+    column-gap: 2px;
+    row-gap: 10px;
+  }
+
+  .g12-calculation-card .equation-long-label > .equation-left {
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-align: left;
+  }
+
+  .g12-calculation-card .equation-long-label > .equation-main {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: baseline;
+    gap: 0 .45em;
+  }
+
+  .g12-calculation-card .equation-long-label .equation-right {
+    flex: 1 1 0;
+  }
+
+  .g12-calculation-card .given-values {
+    grid-template-columns: minmax(0, 1fr) 1.1em minmax(0, 1fr);
+    column-gap: 2px;
+  }
+
+  .g12-calculation-card .given-values .equation-long-label > .equation-left {
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-align: left;
+  }
+
+  .g12-calculation-card .given-values .equation-long-label > .equation-main {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: baseline;
+    gap: 0 .35em;
+  }
+
+  .g12-calculation-card .given-values .equation-long-label .equation-right {
+    flex: 1 1 0;
+  }
+
+  .g12-calculation-card .result-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .g12-calculation-card .result-row strong {
+    max-width: 100%;
+    text-align: left;
+    white-space: normal;
   }
 }

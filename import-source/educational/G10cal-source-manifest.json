@@ -1,0 +1,1607 @@
+{
+  "grade": 10,
+  "category": "calculations",
+  "totalItems": 263,
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceFile": "1.2 sol.docx",
+      "itemCount": 21,
+      "items": [
+        {
+          "sortOrder": 1,
+          "title": "No. 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 2,
+          "title": "Review Exercise 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 3,
+          "title": "No. 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 4,
+          "title": "Review Exercise 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 5,
+          "title": "Review Exercise 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 6,
+          "title": "Review Exercise 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 7,
+          "title": "No. 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 8,
+          "title": "No. 8",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 9,
+          "title": "No. 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 10,
+          "title": "No. 6",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 11,
+          "title": "No. 7",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 12,
+          "title": "No. 9",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 13,
+          "title": "No. 11",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 14,
+          "title": "No. 12",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 15,
+          "title": "Review Exercise 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 16,
+          "title": "No. 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 17,
+          "title": "No. 10",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 18,
+          "title": "No. 13",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 19,
+          "title": "No. 14",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 20,
+          "title": "No. 15",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 21,
+          "title": "No. 16",
+          "sourceWarnings": []
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceFile": "2.2 sol.docx",
+      "itemCount": 28,
+      "items": [
+        {
+          "sortOrder": 22,
+          "title": "No. 3",
+          "sourceWarnings": [
+            "question-contains-image",
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 23,
+          "title": "Review Exercise 2",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 24,
+          "title": "Example 1",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 25,
+          "title": "Example 2",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 26,
+          "title": "No. 4",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 27,
+          "title": "Review Exercise 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 28,
+          "title": "Review Exercise 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 29,
+          "title": "No. 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 30,
+          "title": "Example 3",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 31,
+          "title": "No. 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 32,
+          "title": "No. 6",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 33,
+          "title": "No. 8",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 34,
+          "title": "No. 9",
+          "sourceWarnings": [
+            "question-contains-image",
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 35,
+          "title": "No. 7",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 36,
+          "title": "Review Exercise 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 37,
+          "title": "No. 13",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 38,
+          "title": "No. 10",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 39,
+          "title": "No. 14",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 40,
+          "title": "No. 12",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 41,
+          "title": "Example 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 42,
+          "title": "No. 17",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 43,
+          "title": "No. 11",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 44,
+          "title": "Example 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 45,
+          "title": "Review Exercise 6",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 46,
+          "title": "Example 6",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 47,
+          "title": "No. 15",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 48,
+          "title": "No. 16",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 49,
+          "title": "No. 18",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceFile": "3.2 sol.docx",
+      "itemCount": 42,
+      "items": [
+        {
+          "sortOrder": 50,
+          "title": "Review Exercise 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 51,
+          "title": "Review Exercise 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 52,
+          "title": "Review Exercise 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 53,
+          "title": "No. 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 54,
+          "title": "Example 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 55,
+          "title": "Example 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 56,
+          "title": "No. 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 57,
+          "title": "No. 4",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 58,
+          "title": "Example 3",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 59,
+          "title": "No. 5",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 60,
+          "title": "No. 6",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 61,
+          "title": "No. 8",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 62,
+          "title": "No. 9",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 63,
+          "title": "No. 7",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 64,
+          "title": "Review Exercise 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 65,
+          "title": "No. 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 66,
+          "title": "Review Exercise 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 67,
+          "title": "No. 10",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 68,
+          "title": "No. 11",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 69,
+          "title": "No. 12",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 70,
+          "title": "Example 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 71,
+          "title": "Example 5",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 72,
+          "title": "Review Exercise 6",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 73,
+          "title": "No. 14",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 74,
+          "title": "Example 7",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 75,
+          "title": "Example 6",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 76,
+          "title": "No. 13",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 77,
+          "title": "No. 15",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 78,
+          "title": "Review Exercise 7",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 79,
+          "title": "Review Exercise 8",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 80,
+          "title": "Example 8",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 81,
+          "title": "No. 16",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 82,
+          "title": "Example 9",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 83,
+          "title": "No. 17",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 84,
+          "title": "No. 18",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 85,
+          "title": "Example 10",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 86,
+          "title": "No. 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 87,
+          "title": "No. 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 88,
+          "title": "No. 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 89,
+          "title": "No. 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 90,
+          "title": "No. 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 91,
+          "title": "No. 6",
+          "sourceWarnings": []
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceFile": "4.2 sol.docx",
+      "itemCount": 17,
+      "items": [
+        {
+          "sortOrder": 92,
+          "title": "No. 6",
+          "sourceWarnings": [
+            "question-contains-image",
+            "no-text-answer"
+          ]
+        },
+        {
+          "sortOrder": 93,
+          "title": "Review Exercise 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 94,
+          "title": "Example 3",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 95,
+          "title": "Example 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 96,
+          "title": "No. 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 97,
+          "title": "Example 1",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 98,
+          "title": "No. 2",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 99,
+          "title": "No. 3",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 100,
+          "title": "Example 2",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 101,
+          "title": "No. 4",
+          "sourceWarnings": [
+            "question-contains-image",
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 102,
+          "title": "Review Exercise 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 103,
+          "title": "Example 5",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 104,
+          "title": "Example 6",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 105,
+          "title": "Review Exercise 3",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 106,
+          "title": "No. 6",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 107,
+          "title": "Review Exercise 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 108,
+          "title": "No. 5",
+          "sourceWarnings": []
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceFile": "5.2 sol.docx",
+      "itemCount": 23,
+      "items": [
+        {
+          "sortOrder": 109,
+          "title": "Example 1",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 110,
+          "title": "Review Exercise 1",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 111,
+          "title": "Example 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 112,
+          "title": "No. 8",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 113,
+          "title": "No. 10",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 114,
+          "title": "No. 9",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 115,
+          "title": "Example 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 116,
+          "title": "No. 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 117,
+          "title": "No. 5",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 118,
+          "title": "No. 6",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 119,
+          "title": "Example 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 120,
+          "title": "No. 11",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 121,
+          "title": "Example 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 122,
+          "title": "No. 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 123,
+          "title": "No. 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 124,
+          "title": "Review Exercise 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 125,
+          "title": "Review Exercise 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 126,
+          "title": "Review Exercise 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 127,
+          "title": "Example 6",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 128,
+          "title": "Example 7",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 129,
+          "title": "No. 12",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 130,
+          "title": "No. 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 131,
+          "title": "No. 7",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceFile": "6.2 sol.docx",
+      "itemCount": 18,
+      "items": [
+        {
+          "sortOrder": 132,
+          "title": "No. 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 133,
+          "title": "Review Exercise 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 134,
+          "title": "No. 2",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 135,
+          "title": "Review Exercise 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 136,
+          "title": "Example 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 137,
+          "title": "Example 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 138,
+          "title": "No. 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 139,
+          "title": "No. 7",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 140,
+          "title": "No. 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 141,
+          "title": "Example 4",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 142,
+          "title": "No. 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 143,
+          "title": "Example 3",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 144,
+          "title": "No. 8",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 145,
+          "title": "No. 9",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 146,
+          "title": "No. 10",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 147,
+          "title": "No. 6",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 148,
+          "title": "Example 5",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 149,
+          "title": "Review Exercise 5",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "sourceFile": "7.2 sol.docx",
+      "itemCount": 33,
+      "items": [
+        {
+          "sortOrder": 150,
+          "title": "No. 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 151,
+          "title": "No. 10",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 152,
+          "title": "Review Exercise 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 153,
+          "title": "Example 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 154,
+          "title": "Example 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 155,
+          "title": "Example 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 156,
+          "title": "No. 4",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 157,
+          "title": "Example 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 158,
+          "title": "Example 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 159,
+          "title": "No. 7",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 160,
+          "title": "No. 14",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 161,
+          "title": "No. 15",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 162,
+          "title": "No. 17",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 163,
+          "title": "No. 16",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 164,
+          "title": "No. 11",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 165,
+          "title": "No. 12",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 166,
+          "title": "Review Exercise 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 167,
+          "title": "Review Exercise 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 168,
+          "title": "No. 22",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 169,
+          "title": "No. 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 170,
+          "title": "No. 6",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 171,
+          "title": "Review Exercise 6",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 172,
+          "title": "Review Exercise 7",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 173,
+          "title": "No. 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 174,
+          "title": "No. 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 175,
+          "title": "No. 9",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 176,
+          "title": "No. 13",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 177,
+          "title": "No. 8",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 178,
+          "title": "No. 18",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 179,
+          "title": "No. 19",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 180,
+          "title": "No. 20",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 181,
+          "title": "No. 21",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 182,
+          "title": "Example 6",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceFile": "8.2 sol.docx",
+      "itemCount": 27,
+      "items": [
+        {
+          "sortOrder": 183,
+          "title": "No. 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 184,
+          "title": "Review Exercise 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 185,
+          "title": "No. 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 186,
+          "title": "Review Exercise 2",
+          "sourceWarnings": [
+            "question-contains-image",
+            "no-text-answer"
+          ]
+        },
+        {
+          "sortOrder": 187,
+          "title": "Review Exercise 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 188,
+          "title": "Review Exercise 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 189,
+          "title": "No. 7",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 190,
+          "title": "No. 3",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 191,
+          "title": "Example 1",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 192,
+          "title": "No. 4",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 193,
+          "title": "No. 5",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 194,
+          "title": "No. 6",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 195,
+          "title": "No. 8",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 196,
+          "title": "No. 10",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 197,
+          "title": "No. 11",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 198,
+          "title": "Example 2",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 199,
+          "title": "No. 12",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 200,
+          "title": "Example 3",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 201,
+          "title": "No. 18",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 202,
+          "title": "Example 4",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 203,
+          "title": "No. 14",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 204,
+          "title": "No. 15",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 205,
+          "title": "Example 5",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 206,
+          "title": "No. 17",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 207,
+          "title": "No. 13",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 208,
+          "title": "No. 9",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 209,
+          "title": "No. 16",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceFile": "9.2 sol.docx",
+      "itemCount": 13,
+      "items": [
+        {
+          "sortOrder": 210,
+          "title": "Review Exercise 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 211,
+          "title": "Review Exercise 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 212,
+          "title": "No. 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 213,
+          "title": "No. 5",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 214,
+          "title": "No. 6",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 215,
+          "title": "Review Exercise 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 216,
+          "title": "Review Exercise 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 217,
+          "title": "Review Exercise 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 218,
+          "title": "Review Exercise 6",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 219,
+          "title": "Review Exercise 7",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 220,
+          "title": "No. 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 221,
+          "title": "No. 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 222,
+          "title": "No. 4",
+          "sourceWarnings": []
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceFile": "10.2 sol.docx",
+      "itemCount": 14,
+      "items": [
+        {
+          "sortOrder": 223,
+          "title": "Review Exercise 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 224,
+          "title": "Review Exercise 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 225,
+          "title": "Review Exercise 4",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 226,
+          "title": "No. 2",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 227,
+          "title": "Review Exercise 5",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 228,
+          "title": "No. 4",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 229,
+          "title": "Review Exercise 6",
+          "sourceWarnings": [
+            "question-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 230,
+          "title": "No. 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 231,
+          "title": "No. 6",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 232,
+          "title": "No. 7",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 233,
+          "title": "No. 8",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 234,
+          "title": "No. 9",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 235,
+          "title": "No. 10",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 236,
+          "title": "No. 11",
+          "sourceWarnings": [
+            "question-contains-image",
+            "answer-contains-image"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "sourceFile": "11.2 sol.docx",
+      "itemCount": 27,
+      "items": [
+        {
+          "sortOrder": 237,
+          "title": "Review Exercise 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 238,
+          "title": "Review Exercise 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 239,
+          "title": "Review Exercise 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 240,
+          "title": "Review Exercise 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 241,
+          "title": "Review Exercise 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 242,
+          "title": "No. 12",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 243,
+          "title": "No. 13",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 244,
+          "title": "No. 14",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 245,
+          "title": "No. 16",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 246,
+          "title": "No. 17",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 247,
+          "title": "No. 18",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 248,
+          "title": "Review Exercise 6",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 249,
+          "title": "Example 1",
+          "sourceWarnings": [
+            "answer-contains-image"
+          ]
+        },
+        {
+          "sortOrder": 250,
+          "title": "Example 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 251,
+          "title": "No. 11",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 252,
+          "title": "No. 15",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 253,
+          "title": "Review Exercise 7",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 254,
+          "title": "No. 1",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 255,
+          "title": "No. 2",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 256,
+          "title": "No. 3",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 257,
+          "title": "No. 4",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 258,
+          "title": "No. 5",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 259,
+          "title": "No. 6",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 260,
+          "title": "No. 7",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 261,
+          "title": "No. 8",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 262,
+          "title": "No. 9",
+          "sourceWarnings": []
+        },
+        {
+          "sortOrder": 263,
+          "title": "No. 10",
+          "sourceWarnings": []
+        }
+      ]
+    }
+  ]
+}

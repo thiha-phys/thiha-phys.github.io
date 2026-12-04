@@ -29,19 +29,126 @@
   };
 
   const mergeEquationContinuations = (card) => {
-    card.querySelectorAll('.equation-lines').forEach((lines) => {
-      const equations = [...lines.querySelectorAll(':scope > .equation')];
+    card.querySelectorAll('.given-values > div').forEach((row) => {
+      const text = row.textContent;
+      const commas = [...text.matchAll(/,/g)].map((match) => match.index);
+      if (!commas.length || !text.split(',').every((part) => part.includes('='))) return;
+      const boundaries = [...commas.map((index) => index + 1), text.length];
+      let start = 0;
+      const rows = boundaries.map((end) => {
+        const line = document.createElement('div');
+        line.append(splitRange(row, start, end));
+        start = end;
+        return line;
+      });
+      row.replaceWith(...rows);
+    });
+
+    const mergeRows = (container, equations) => {
       for (let index = 0; index < equations.length - 1; index += 1) {
         const left = equations[index];
         const right = equations[index + 1];
         const leftText = left.textContent.trim();
         const rightText = right.textContent.trim();
-        if (!leftText || leftText.includes('=') || /[.!?:]$/.test(leftText) || !rightText.startsWith('=')) continue;
+        if (!leftText || /[.!?:]$/.test(leftText) || !rightText.startsWith('=')) continue;
+        if (rightText === '=' && equations[index + 2]) {
+          const continuation = equations[index + 2];
+          left.append(document.createTextNode(' '));
+          while (right.firstChild) left.append(right.firstChild);
+          left.append(document.createTextNode(' '));
+          while (continuation.firstChild) left.append(continuation.firstChild);
+          right.remove();
+          continuation.remove();
+          equations.splice(index + 1, 2);
+          index -= 1;
+          continue;
+        }
+        if (leftText.includes('=')) {
+          left.append(document.createTextNode(' '));
+          while (right.firstChild) left.append(right.firstChild);
+          right.remove();
+          equations.splice(index + 1, 1);
+          index -= 1;
+          continue;
+        }
         left.append(document.createTextNode(' '));
         while (right.firstChild) left.append(right.firstChild);
         right.remove();
         equations.splice(index + 1, 1);
+        index -= 1;
       }
+    };
+    card.querySelectorAll('.equation-lines').forEach((lines) => {
+      mergeRows(lines, [...lines.querySelectorAll(':scope > .equation')]);
+    });
+    card.querySelectorAll('.given-values').forEach((values) => {
+      mergeRows(values, [...values.children]);
+    });
+  };
+
+  const alignEquations = (card) => {
+    card.querySelectorAll('.equation-lines > .equation, .given-values > div').forEach((equation) => {
+      if (equation.querySelector(':scope > .equation-left, :scope > .equation-equals')) return;
+      const positions = [];
+      const walker = document.createTreeWalker(equation, NodeFilter.SHOW_TEXT);
+      let offset = 0;
+      let node;
+      while ((node = walker.nextNode())) {
+        let index = node.textContent.indexOf('=');
+        while (index >= 0) {
+          positions.push(offset + index);
+          index = node.textContent.indexOf('=', index + 1);
+        }
+        offset += node.textContent.length;
+      }
+      if (!positions.length) return;
+
+      const text = equation.textContent;
+      const fragmentBetween = (start, end) => {
+        while (start < end && /\s/.test(text[start])) start += 1;
+        while (end > start && /\s/.test(text[end - 1])) end -= 1;
+        const fragment = splitRange(equation, start, end) || document.createDocumentFragment();
+        fragment.querySelectorAll('p').forEach((paragraph) => paragraph.replaceWith(...paragraph.childNodes));
+        return fragment;
+      };
+      const makePart = (className, start, end) => {
+        const part = document.createElement('span');
+        part.className = className;
+        part.append(fragmentBetween(start, end));
+        return part;
+      };
+      const equalityGroups = [];
+      for (let index = 0; index < positions.length; index += 1) {
+        const start = positions[index];
+        let end = start + 1;
+        while (index + 1 < positions.length && !text.slice(end, positions[index + 1]).trim()) {
+          index += 1;
+          end = positions[index] + 1;
+        }
+        equalityGroups.push({ start, end });
+      }
+      const equations = equalityGroups.map((equality, index) => {
+        const row = equation.cloneNode(false);
+        if (index > 0) row.classList.add('equation-continuation-row');
+        const leftStart = index === 0 ? 0 : equalityGroups[index - 1].end;
+        const left = makePart('equation-left', leftStart, equality.start);
+        const equals = makePart('equation-equals', equality.start, equality.end);
+        const right = document.createElement('span');
+        right.className = 'equation-right';
+        right.append(makePart(
+          'equation-result',
+          equality.end,
+          equalityGroups[index + 1]?.start ?? text.length
+        ));
+        const main = document.createElement('span');
+        main.className = 'equation-main';
+        main.append(equals, right);
+        row.replaceChildren(left, main);
+        if (!left.textContent.trim()) row.classList.add('equation-leading');
+        else if (left.textContent.trim().length > 24) row.classList.add('equation-long-label');
+        return row;
+      });
+      equation.replaceWith(...equations);
     });
   };
 
@@ -74,6 +181,7 @@
 
   cards.forEach((card) => {
     mergeEquationContinuations(card);
+    alignEquations(card);
     if (card.dataset.answerKind === 'short') {
       card.querySelector('.result-card')?.remove();
       return;
@@ -144,7 +252,8 @@
       step.querySelectorAll('.equation').forEach((equation) => {
         const lhs = equation.querySelector('.equation-left')?.textContent.trim()
           || equation.textContent.split('=')[0].trim();
-        if (equation.querySelector('.equation-equals') || equation.textContent.includes('=')) {
+        if (!equation.classList.contains('equation-continuation-row')
+            && (equation.querySelector('.equation-equals') || equation.textContent.includes('='))) {
           const normalized = normalizeVariable(lhs);
           if (normalized && (requested.has(normalized) || (!requested.size && isVariableLabel(lhs)))) {
             activeVariable = normalized;

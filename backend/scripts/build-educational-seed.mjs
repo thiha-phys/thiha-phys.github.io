@@ -6,6 +6,12 @@ const root = process.cwd();
 const pages = path.join(root, 'customer/page');
 const sourcePages = path.join(root, 'import-source/educational');
 const seedDirectory = path.join(root, 'backend/seeds');
+const gradeArgument = process.argv[2];
+const selectedGrade = gradeArgument === undefined ? null : Number(gradeArgument);
+if (selectedGrade !== null && ![10, 11, 12].includes(selectedGrade)) {
+  throw new Error(`Unsupported grade: ${gradeArgument}`);
+}
+const shouldBuildGrade = (grade) => selectedGrade === null || selectedGrade === grade;
 const rows = [];
 const gradeNumber = (value) => Number(String(value).replace(/\D/g, ''));
 
@@ -75,15 +81,11 @@ grade12Calculations.forEach((record) => {
   add(12, 'calculations', record.chapter, record.title, record.content, record.sortOrder);
 });
 
-// Grade 10 retains its current source cards until its DOCX source is supplied.
-for (let chapter = 1; chapter <= 11; chapter += 1) {
-  const file = `G10cal${chapter}.html`;
-  if (!fs.existsSync(path.join(sourcePages, file))) continue;
-  extractCards(fs.readFileSync(path.join(sourcePages, file), 'utf8')).forEach((card, index) => {
-    const label = card.match(/class="problem-number"[^>]*>[\s\S]*?<span[^>]*>([\s\S]*?)<\/span>/i)?.[1]?.replace(/<[^>]+>/g,'').trim() || `Problem ${index + 1}`;
-    add(10, 'calculations', chapter, label, { html: card }, index + 1);
-  });
-}
+// Grade 10 calculations are rebuilt from the supplied editable DOCX content.
+const g10Calculations = JSON.parse(fs.readFileSync(path.join(sourcePages, 'G10cal-data.json'), 'utf8'));
+g10Calculations.forEach((record) => {
+  add(10, 'calculations', record.chapter, record.title, record.content, record.sortOrder);
+});
 const g11Calculations = JSON.parse(fs.readFileSync(path.join(sourcePages, 'G11cal-data.json'), 'utf8'));
 g11Calculations.forEach((record) => {
   add(11, 'calculations', record.chapter, record.title, record.content, record.sortOrder);
@@ -106,6 +108,7 @@ const samplePaper = setData.find((paper) => paper.sample === true || /sample/i.t
 if (samplePaper) add(12, 'old_questions', 'Set 2024 · SQ', '2024 Sample Question', { html: '', paper: samplePaper }, 0);
 
 for (const grade of [10, 11, 12]) {
+  if (!shouldBuildGrade(grade)) continue;
   const seedPath = path.join(seedDirectory, `003_educational_content_g${grade}.sql`);
   const gradeRows = rows.filter((row) => row.grade === grade);
   const values = gradeRows.map((row) => {
@@ -123,11 +126,12 @@ for (const grade of [10, 11, 12]) {
     ? '-- Generated from educational source data. Grade 12 calculations come from DOCX-derived G12cal-data.json.\n'
     : grade === 11
       ? '-- Generated from educational source data. Grade 11 calculations come from DOCX-derived G11cal-data.json.\n'
-      : '-- Generated from the existing customer educational source files.\n';
+      : '-- Generated from educational source data. Grade 10 calculations come from DOCX-derived G10cal-data.json.\n';
   fs.writeFileSync(seedPath, `${sourceNote}-- Run migration 005 before this seed.\n-- One-time import: do not rerun after editing these records in the admin app.\nBEGIN;\n${sqlText}\nCOMMIT;\n`);
   console.log(`Wrote ${gradeRows.length} Grade ${grade} rows to ${path.relative(root, seedPath)}.`);
 }
 
+if (shouldBuildGrade(12)) {
 // Existing production databases need a scoped replacement, not a full Grade
 // 12 reseed. Keep this migration generated from the same DOCX-derived records.
 const g12CalculationRows = rows.filter((row) => row.grade === 12 && row.category === 'calculations');
@@ -144,7 +148,9 @@ for (let index = 0; index < g12CalculationValues.length; index += 25) {
 const migrationPath = path.join(root, 'backend/migrations/021_rebuild_g12_calculations_worked_example_layout.sql');
 fs.writeFileSync(migrationPath, `-- Replaces only Grade 12 calculation content, sourced from the supplied DOCX files.\n-- Run after migration 018. The transaction restores the old rows if any insert fails.\nBEGIN;\nDELETE FROM educational_content WHERE grade=12 AND category='calculations';\n${g12CalculationInserts.join('\n')}\nCOMMIT;\n\nSELECT chapter, COUNT(*) AS calculation_count\nFROM educational_content\nWHERE grade=12 AND category='calculations' AND active=true\nGROUP BY chapter ORDER BY chapter::integer;\n`);
 console.log(`Wrote ${g12CalculationRows.length} Grade 12 calculation replacement rows to ${path.relative(root, migrationPath)}.`);
+}
 
+if (shouldBuildGrade(11)) {
 // Rebuild only Grade 11 calculations from the supplied DOCX-derived records.
 const g11CalculationRows = rows.filter((row) => row.grade === 11 && row.category === 'calculations');
 const g11CalculationValues = g11CalculationRows.map((row) => {
@@ -160,4 +166,23 @@ for (let index = 0; index < g11CalculationValues.length; index += 25) {
 const g11MigrationPath = path.join(root, 'backend/migrations/022_rebuild_g11_calculations_from_docx.sql');
 fs.writeFileSync(g11MigrationPath, `-- Replaces only Grade 11 calculation content, extracted from the supplied DOCX files.\n-- The transaction restores the old rows if any insert fails; safe to rerun without duplicates.\nBEGIN;\nDELETE FROM educational_content WHERE grade=11 AND category='calculations';\n${g11CalculationInserts.join('\n')}\nCOMMIT;\n\nSELECT chapter, COUNT(*) AS calculation_count\nFROM educational_content\nWHERE grade=11 AND category='calculations' AND active=true\nGROUP BY chapter ORDER BY chapter::integer;\n`);
 console.log(`Wrote ${g11CalculationRows.length} Grade 11 calculation replacement rows to ${path.relative(root, g11MigrationPath)}.`);
+}
+
+if (shouldBuildGrade(10)) {
+// Rebuild only Grade 10 calculations from the supplied DOCX-derived records.
+const g10CalculationRows = rows.filter((row) => row.grade === 10 && row.category === 'calculations');
+const g10CalculationValues = g10CalculationRows.map((row) => {
+  const chapter = String(row.chapter).replaceAll("'", "''");
+  const title = row.title.replaceAll("'", "''");
+  const content = JSON.stringify(row.content).replaceAll("'", "''");
+  return `(10,'calculations','${title}','${chapter}','${content}'::jsonb,${row.sortOrder},true)`;
+});
+const g10CalculationInserts = [];
+for (let index = 0; index < g10CalculationValues.length; index += 25) {
+  g10CalculationInserts.push(`INSERT INTO educational_content (grade,category,title,chapter,content,sort_order,active) VALUES\n${g10CalculationValues.slice(index,index+25).join(',\n')};`);
+}
+const g10MigrationPath = path.join(root, 'backend/migrations/023_rebuild_g10_calculations_from_docx.sql');
+fs.writeFileSync(g10MigrationPath, `-- Replaces only Grade 10 calculation content, extracted from the supplied DOCX files.\n-- The transaction restores the old rows if any insert fails; safe to rerun without duplicates.\nBEGIN;\nDELETE FROM educational_content WHERE grade=10 AND category='calculations';\n${g10CalculationInserts.join('\n')}\nCOMMIT;\n\nSELECT chapter, COUNT(*) AS calculation_count\nFROM educational_content\nWHERE grade=10 AND category='calculations' AND active=true\nGROUP BY chapter ORDER BY chapter::integer;\n`);
+console.log(`Wrote ${g10CalculationRows.length} Grade 10 calculation replacement rows to ${path.relative(root, g10MigrationPath)}.`);
+}
 console.log(`Total: ${rows.length} rows (${setFiles.length} old-question paper files found).`);
