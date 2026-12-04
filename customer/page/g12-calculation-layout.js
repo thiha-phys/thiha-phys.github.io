@@ -60,6 +60,14 @@
       part.querySelector('.question-index')?.textContent.trim().replace(/[()]/g, '').toLowerCase(),
       part.querySelector('span:last-child')?.textContent.trim() || ''
     ]));
+    const requested = new Set();
+    const findText = [...card.querySelectorAll('.find-values')].map((node) => node.textContent).join(' ');
+    for (const match of findText.matchAll(/([A-Za-zα-ωΑ-Ωϕφ0-9′']+)\s*=\s*\?/g)) {
+      const key = match[1].toLowerCase().replace(/[^a-zα-ωϕφ]/g, '');
+      if (key) requested.add(key);
+    }
+    const questionText = card.querySelector('.problem-question')?.textContent || '';
+    if (/\bdirection\b/i.test(questionText)) requested.add('phi');
 
     card.querySelectorAll('.result-row').forEach((row) => {
       const label = row.querySelector('span');
@@ -92,6 +100,31 @@
     });
 
     if (phase === 'prepare') return;
+    const equationAnswers = new Map();
+    card.querySelectorAll('.solution-step').forEach((step) => {
+      let activeVariable = '';
+      step.querySelectorAll('.equation').forEach((equation) => {
+        const lhs = equation.querySelector('.equation-left')?.textContent.trim()
+          || equation.textContent.split('=')[0].trim();
+        if (equation.querySelector('.equation-equals') || equation.textContent.includes('=')) {
+          const normalized = lhs.toLowerCase().replace(/\s+/g, '');
+          if (normalized) {
+            if (/(?:phi|ϕ|φ)/.test(normalized)) activeVariable = 'phi';
+            else activeVariable = normalized.replace(/[^a-zα-ω]/g, '');
+          }
+        }
+        if (!activeVariable || !requested.has(activeVariable) || !equation.querySelector('strong')) return;
+        const right = equation.querySelector('.equation-right');
+        const value = document.createElement('span');
+        if (right) {
+          [...right.childNodes].forEach((child) => value.append(child.cloneNode(true)));
+        } else {
+          value.append(equation.querySelector('strong').cloneNode(true));
+        }
+        if (value.textContent.trim()) equationAnswers.set(activeVariable, value);
+      });
+    });
+
     let resultCard = card.querySelector('.result-card');
     if (resultCard && !resultCard.querySelector('.result-row')) resultCard.remove();
     resultCard = card.querySelector('.result-card');
@@ -102,8 +135,25 @@
       resultCard.className = 'result-card';
       answer.append(resultCard);
     }
-    if (!resultCard.querySelector('.result-row')) {
-      resultCard.innerHTML = '<h4>အဖြေ</h4><p class="result-note">မူရင်း DOCX တွင် အဖြေစာသားမပါဘဲ ပုံအဖြစ်သာ ပါသောကြောင့် ဤနေရာတွင် မဖြည့်ထားပါ။</p>';
+    if (equationAnswers.size) {
+      resultCard.replaceChildren();
+      const heading = document.createElement('h4');
+      heading.textContent = 'အဖြေ';
+      resultCard.append(heading);
+      equationAnswers.forEach((value, variable) => {
+        const row = document.createElement('div');
+        row.className = 'result-row';
+        const label = document.createElement('span');
+        label.textContent = variable === 'phi' ? 'φ' : variable;
+        const result = document.createElement('strong');
+        [...value.childNodes].forEach((child) => result.append(child.cloneNode(true)));
+        row.append(label, result);
+        resultCard.append(row);
+      });
+    } else if (!resultCard.querySelector('h4')) {
+      const heading = document.createElement('h4');
+      heading.textContent = 'အဖြေ';
+      resultCard.prepend(heading);
     }
   });
 })();

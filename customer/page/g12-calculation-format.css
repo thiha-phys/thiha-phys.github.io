@@ -330,15 +330,6 @@
   min-width: 0;
 }
 
-.g12-calculation-card .result-note {
-  margin: 0;
-  padding-top: 8px;
-  border-top: 1px solid #d9f0e5;
-  color: #46665a;
-  font-size: 13px;
-  line-height: 1.75;
-}
-
 .g12-calculation-card math {
   font-size: 1.05em;
 }
