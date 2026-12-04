@@ -65,6 +65,36 @@
     });
     return template.content;
   };
+  const normalizeLegacyCalculationCard = (card) => {
+    card.classList.add('g12-calculation-card');
+    const question = card.querySelector('.problem-question');
+    const content = card.querySelector('.problem-content');
+    if (question && content) {
+      card.insertBefore(question, content);
+      question.querySelectorAll(':scope > strong').forEach((label) => {
+        if (/^Q\s*:/i.test(label.textContent.trim())) label.remove();
+      });
+    }
+    content?.querySelectorAll(':scope > hr').forEach((rule) => rule.remove());
+    const details = content?.querySelector(':scope > details');
+    const summary = details?.querySelector(':scope > summary');
+    if (summary) summary.textContent = 'အဖြေနှင့် တွက်နည်းကြည့်ရန်';
+    const answer = details?.querySelector('.problem-answer');
+    if (answer) {
+      answer.classList.add('answer-content');
+      answer.querySelectorAll('strong').forEach((label) => {
+        if (/^Ans\s*:?$/i.test(label.textContent.trim())) label.remove();
+      });
+      const walker = document.createTreeWalker(answer, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        node.textContent = node.textContent.replace(/^\s*Ans\s*:\s*/i, '');
+      }
+      answer.querySelectorAll('p').forEach((paragraph) => {
+        if (!paragraph.textContent.trim() && !paragraph.children.length) paragraph.remove();
+      });
+    }
+  };
   const groupChapterRecords = (records) => {
     const groups = new Map();
     records.forEach((record) => {
@@ -123,7 +153,7 @@
   };
   const run = async () => {
     if (!category) return;
-    if (category === 'calculations' && grade === 'G12' && chapter) {
+    if (category === 'calculations' && chapter && ['G11','G12'].includes(grade)) {
       await loadStyle('/page/g12-calculation-format.css');
     }
     if (category === 'old_questions' && /^G12oqSet\.html$/i.test(path)) {
@@ -254,7 +284,10 @@
       records.forEach((record) => {
         const content = record.content || {};
         if (content.html) {
-          list.append(safeHtml(content.html));
+          const fragment = safeHtml(content.html);
+          const card = fragment.querySelector('.problem-card');
+          if (grade === 'G11' && card) normalizeLegacyCalculationCard(card);
+          list.append(fragment);
           return;
         }
         if (!content.question) return;
@@ -289,9 +322,18 @@
         card.append(number, question, body);
         list.append(card);
       });
-      if (grade === 'G12') await loadScript('/page/g12-calculation-layout.js?phase=prepare');
+      if (['G11','G12'].includes(grade)) await loadScript('/page/g12-calculation-layout.js?phase=prepare');
       await loadScript('/page/calculation-format.js');
-      if (grade === 'G12') await loadScript('/page/g12-calculation-layout.js?phase=finish');
+      if (['G11','G12'].includes(grade)) await loadScript('/page/g12-calculation-layout.js?phase=finish');
+      if (grade === 'G11') {
+        list.querySelectorAll('.problem-number span').forEach((label) => {
+          const match = label.textContent.trim().match(/^(Eg|Rev|No)\.?\s*(\d+)$/i);
+          if (!match) return;
+          const kind = match[1].toLowerCase();
+          label.textContent = kind === 'eg' ? `Example ${match[2]}`
+            : kind === 'rev' ? `Review Exercise ${match[2]}` : `No. ${match[2]}`;
+        });
+      }
       await typesetMath(list);
       return;
     }

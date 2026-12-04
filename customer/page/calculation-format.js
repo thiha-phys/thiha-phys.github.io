@@ -164,6 +164,11 @@ document.querySelectorAll('.g12-calculation-card').forEach((card) => {
         part.querySelector('.question-index')?.textContent.trim().replace(/[()]/g, '').toLowerCase(),
         part.querySelector('span:last-child')?.textContent.trim() || ''
     ]));
+    const resultPartCounts = new Map();
+    card.querySelectorAll('.result-row span').forEach((label) => {
+        const part = label.textContent.match(/\((i{1,3}|iv|v|vi{0,3}|ix|x|[a-z])\)/i)?.[1]?.toLowerCase();
+        if (part) resultPartCounts.set(part, (resultPartCounts.get(part) || 0) + 1);
+    });
     card.querySelectorAll('.result-row').forEach((row) => {
         const label = row.querySelector('span');
         const value = row.querySelector('strong');
@@ -171,10 +176,11 @@ document.querySelectorAll('.g12-calculation-card').forEach((card) => {
             row.remove();
             return;
         }
-        const part = label.textContent.match(/\((i{1,3}|iv|v|vi{0,3}|ix|x)\)/i)?.[1]?.toLowerCase();
+        const part = label.textContent.match(/\((i{1,3}|iv|v|vi{0,3}|ix|x|[a-z])\)/i)?.[1]?.toLowerCase();
         const question = parts.get(part);
         if (!question) {
-            if (!part || part === '•') row.remove();
+            if (part === '•') row.remove();
+            else if (!part) label.textContent = label.textContent.trim() || 'Result';
             else label.textContent = `(${part})`;
             return;
         }
@@ -187,7 +193,12 @@ document.querySelectorAll('.g12-calculation-card').forEach((card) => {
             .replace(/\b(?:the|a|an)\b/gi, '')
             .replace(/\s+/g, ' ')
             .trim();
-        label.textContent = `(${part}) ${concise || 'Result'}`;
+        if ((resultPartCounts.get(part) || 0) > 1) {
+            const variable = label.textContent.replace(/^\s*\([^)]+\)\s*/, '').trim();
+            label.textContent = `(${part}) ${variable || concise || 'Result'}`;
+        } else {
+            label.textContent = `(${part}) ${concise || 'Result'}`;
+        }
     });
     const resultCard = card.querySelector('.result-card');
     if (resultCard && !resultCard.querySelector('.result-row')) resultCard.remove();

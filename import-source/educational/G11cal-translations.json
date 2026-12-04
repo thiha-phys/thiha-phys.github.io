@@ -1,0 +1,1906 @@
+{
+  "84": {
+    "statement": "အဆင့် stair နှစ်ခုတစ်ပြိုင်တက်ပြီးအချိန်တူတူအထိအထွတ်ရောက်သော ကျောင်းသားနှစ်ဦး၏ weightမတူသည်။ မည်သူက power ပိုလုပ်မည်နည်း။",
+    "parts": []
+  },
+  "85": {
+    "statement": "လုပ်ခဲ့သော work ပမာဏအရ wagesပေးခြင်းနှင့် powerအရ wagesပေးခြင်းအနက် မည်သည့်နည်းကပိုအားသာသနည်း။",
+    "parts": []
+  },
+  "86": {
+    "statement": "70 kg manသည် 3 m မြင့်သော stairကို 2 sအတွင်းတက်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "manလုပ်သည့် work"
+      },
+      {
+        "label": "ii",
+        "text": "man၏ power"
+      }
+    ]
+  },
+  "87": {
+    "statement": "Water-pumpတစ်ခုသည် 200 kg waterကို 6 m အမြင့်သို့ 10 sအတွင်းတင်ပေးနိုင်သည်။ Pump၏ powerကို ရှာပါ။",
+    "parts": []
+  },
+  "88": {
+    "statement": "40 kg အလေးချိန်ရှိသော အမျိုးသမီးသည် 8 m ရှည် ropeကို 15 sအတွင်း constant velocityဖြင့်ဆွဲတက်သည်။ အမျိုးသမီး၏ power outputကို ရှာပါ။",
+    "parts": []
+  },
+  "89": {
+    "statement": "200 m depthရှိ wellမှ water pumpဖြင့်တင်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "1 kg waterတင်ရန် pumpလုပ်ရမည့် work"
+      },
+      {
+        "label": "ii",
+        "text": "10 kg min⁻¹နှုန်းဖြင့်pumpလျှင် power output"
+      }
+    ]
+  },
+  "90": {
+    "statement": "Washing machine၏ electric motor power outputသည် 1 kW ဖြစ်သည်။ 20 minအတွင်းလုပ်သည့် workကို ရှာပါ။",
+    "parts": []
+  },
+  "91": {
+    "statement": "5 hp ဖန်တီးသော steam engineသည် 2000 lb loadကို liftသည်။ 10 sအတွင်းမည်မျှမြင့်တင်မည်နည်း။",
+    "parts": []
+  },
+  "92": {
+    "statement": "Tug-of-warတွင် A-teamက B-teamကိုရှေ့ဆွဲနေသည်။ Ropeသည် A-teamဘက်သို့ 0.01 m s⁻¹ constant speedဖြင့်ရွေ့သည်။ Rope tension 4000 N ဖြစ်လျှင် A-team၏ power outputကိုရှာပါ။",
+    "parts": []
+  },
+  "93": {
+    "statement": "Mass 1200 kgရှိ carသည် 37.5 m s⁻¹ constant velocityဖြင့်ရွေ့ပြီး 450 N resistive forceခံရသည်။ Car engine၏ powerကိုရှာပါ။",
+    "parts": []
+  },
+  "94": {
+    "statement": "Craneသည် 500 lb pianoကို 2 ft s⁻¹ velocityဖြင့်liftသည်။ Crane၏ powerကို hp ဖြင့်ဖော်ပြပါ။",
+    "parts": []
+  },
+  "95": {
+    "statement": "Crane motor၏ power outputသည် 2 kW ဖြစ်သည်။ 1000 kg loadကိုမည်သည့်speedဖြင့်liftနိုင်မည်နည်း။",
+    "parts": []
+  },
+  "96": {
+    "statement": "ပထမ worker၏ work rateသည် ဒုတိယ workerထက်နှစ်ဆဖြစ်သည်။ ဒုတိယ worker၏နေ့လုပ်ချိန်သည် ပထမ worker၏နေ့လုပ်ချိန်၏ ၂.၅ ဆဖြစ်သည်။ မည်သူကပိုလုပ်နိုင်သနည်း။",
+    "parts": []
+  },
+  "97": {
+    "statement": "100% efficiency ရှိသော machineတည်ဆောက်နိုင်သလား။ ရှင်းပြပါ။",
+    "parts": []
+  },
+  "98": {
+    "statement": "Block-and-tackleဖြင့် 720 N loadကို effort 200 Nဖြင့်liftနိုင်သည်။ Mechanical advantageကိုရှာပါ။",
+    "parts": []
+  },
+  "99": {
+    "statement": "Velocity ratio 25ရှိသော lever systemသည် 165 N effortဖြင့် 3300 N resistanceကိုကျော်လွှားသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "mechanical advantage"
+      },
+      {
+        "label": "ii",
+        "text": "efficiency"
+      }
+    ]
+  },
+  "100": {
+    "statement": "Velocity ratio 8ရှိသော machineသည် 500 N loadကို vertical 1 m liftရန် 1000 J workလိုသည်။ Efficiencyနှင့် mechanical advantageကိုရှာပါ။",
+    "parts": []
+  },
+  "101": {
+    "statement": "Craneသည် 100 kg concrete blockကို vertical height 16 m အထိ 20 sတွင်liftသည်။ Crane motorအား 1 kW ပေးလျှင် motor၏ efficiencyကိုရှာပါ။",
+    "parts": []
+  },
+  "102": {
+    "statement": "40 kg boxကို length 13.0 m၊ height 5.0 m ရှိ inclined planeပေါ်တင်သည်။ Applied force 200 N သည် inclined planeနှင့် parallel ဖြစ်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "MA"
+      },
+      {
+        "label": "ii",
+        "text": "VR"
+      },
+      {
+        "label": "iii",
+        "text": "output work နှင့် input work"
+      },
+      {
+        "label": "iv",
+        "text": "efficiency"
+      }
+    ]
+  },
+  "103": {
+    "statement": "Elastic bodyများ၏ elastic limitမတူကြသလား။ Threadsနှင့် rubber bandsတွင် elasticityရှိသလား။",
+    "parts": []
+  },
+  "104": {
+    "statement": "Unstretched spring၏အလျားသည် 12.0 cm ဖြစ်သည်။ Spring constantသည် 100 N m⁻¹ ဖြစ်လျှင် အလျားကို 15 cm ထိတိုးရန်လိုအပ်သော loadကိုရှာပါ။",
+    "parts": []
+  },
+  "105": {
+    "statement": "Springသည် အလျား 4 cm တိုးရန် 25 N loadလိုသည်။ Hooke’s law ကိုလိုက်နာသည်။ Spring constantကိုရှာပါ။ အလျား 12 cm တိုးရန်လိုအပ်သော loadကိုရှာပါ။",
+    "parts": []
+  },
+  "106": {
+    "statement": "Spring constant 100 N m⁻¹ ရှိသော springကို rest positionမှ 0.4 m တိုးရန်မည်မျှ workလိုမည်နည်း။",
+    "parts": []
+  },
+  "107": {
+    "statement": "Renewable နှင့် non-renewable energyဆိုတာဘာလဲ။",
+    "parts": []
+  },
+  "108": {
+    "statement": "Renewable energy sources အမည်များကိုရေးပါ။",
+    "parts": []
+  },
+  "109": {
+    "statement": "အဘယ်ကြောင့် energy unitကို heat unitအဖြစ်အသုံးပြုနိုင်သနည်း။",
+    "parts": []
+  },
+  "110": {
+    "statement": "2 Btu သည် kilocalorie မည်မျှနှင့်ညီမည်နည်း။",
+    "parts": []
+  },
+  "111": {
+    "statement": "Substance၏ temperature မည်သည့်အခါတိုးမည်နည်း။",
+    "parts": []
+  },
+  "112": {
+    "statement": "Gasကို heatပေးလျှင် internal energyမည်သို့ပြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "113": {
+    "statement": "Eggတွင် average food energy 8×10⁴ cal ရှိသည်။ Physical science၌ calorieကို thermal unitအဖြစ်ယူလျှင် egg၏ energyကို joulesဖြင့်ဖော်ပြပါ။ (1 cal = 4.184 J)",
+    "parts": []
+  },
+  "114": {
+    "statement": "Thermal energyနှင့် temperature changeတို့၏ဆက်စပ်ပုံကိုရှင်းပါ။",
+    "parts": []
+  },
+  "115": {
+    "statement": "Iron pieceကို 70 °C မှ 40 °C သို့coolလျှင် released thermal energyသည် 700 J ဖြစ်သည်။ ၎င်း၏ thermal capacityကိုရှာပါ။",
+    "parts": []
+  },
+  "116": {
+    "statement": "Copper piece၏ heat capacityသည် 200 J °C⁻¹ ဖြစ်သည်။ Temperatureကို 25 °C မှ 80 °C သို့တိုးရန်လိုအပ်သော heatပမာဏကိုရှာပါ။",
+    "parts": []
+  },
+  "117": {
+    "statement": "Large lakeနားရှိဒေသ၏ climateကို water၏ specific heat capacityမည်သို့ညှိနှိုင်းသနည်း။",
+    "parts": []
+  },
+  "118": {
+    "statement": "Massတူညီသော copperနှင့် iron samplesကို heatတူတူပေးလျှင် temperaturesမတူ။ မည်သည့်sample temperatureပိုမြင့်မည်နည်း။",
+    "parts": []
+  },
+  "119": {
+    "statement": "220 g water၏ temperatureကို 25 °C မှ 100 °C သို့တိုးရန်လိုအပ်သော heatပမာဏကိုရှာပါ။ Water၏ specific heat capacityသည် 4184 J kg⁻¹ K⁻¹ ဖြစ်သည်။",
+    "parts": []
+  },
+  "120": {
+    "statement": "0.15 kg helium၏ temperatureကို volumeမပြောင်းဘဲ 30 °C မှ 80 °C သို့တိုးရန် မည်မျှ heatထည့်ရမည်နည်း။ (Helium specific heat capacity = 5.18×10³ J kg⁻¹ K⁻¹)",
+    "parts": []
+  },
+  "121": {
+    "statement": "0.4 kg calorimeter၏ specific heat capacityသည် 627.6 J kg⁻¹ K⁻¹ ဖြစ်သည်။ Calorimeterထဲတွင် 0.55 kg substanceရှိသည်။ Energy 2450 J ထည့်လျှင် calorimeter temperature 4 K တိုးသည်။ Substance၏ specific heat capacityကိုရှာပါ။",
+    "parts": []
+  },
+  "122": {
+    "statement": "10 °C ရှိ calorimeterထဲတွင် carbon 0.1 kg ရှိသည်။ Calorimeterသည် aluminiumဖြစ်ပြီး mass 0.02 kg ဖြစ်သည်။ Energy 1000 J ထည့်လျှင် temperature 30 °C သို့တိုးသည်။ Aluminium specific heat capacityသည် 898 J kg⁻¹ K⁻¹ ဖြစ်သည်။ Carbon၏ specific heat capacityကိုရှာပါ။",
+    "parts": []
+  },
+  "123": {
+    "statement": "0 °C ရှိ waterမှ heatကိုဖယ်ရှားနိုင်သလား။",
+    "parts": []
+  },
+  "124": {
+    "statement": "100 °C ရှိ steamက 100 °C ရှိ hot waterထက်အဘယ်ကြောင့်ပိုလောင်ကျွမ်းနည်း။",
+    "parts": []
+  },
+  "125": {
+    "statement": "100 °C ရှိ water 5 kg ကို steamသို့ပြောင်းရန်မည်မျှ heatလိုမည်နည်း။ (Specific latent heat of vaporization Lv = 2.255×10⁶ J kg⁻¹)",
+    "parts": []
+  },
+  "126": {
+    "statement": "0 °C ရှိ ice 5 kg ကို meltရန်မည်မျှ heatလိုမည်နည်း။ (Ice၏ specific latent heat of fusion Lf = 3.335×10⁵ J kg⁻¹)",
+    "parts": []
+  },
+  "127": {
+    "statement": "Lead bulletသည် 327 °C တွင် steel plateသို့ထိသွားပြီး meltသည်။ Bulletသည်မည်သည့် velocityဖြင့်steel plateကိုထိသနည်း။ (Lead၏ latent heat of fusion = 24.52×10³ J kg⁻¹၊ melting point = 327 °C။ Hint: bullet၏ kinetic energyအားလုံး heat energyသို့ပြောင်းသည်။)",
+    "parts": []
+  },
+  "128": {
+    "statement": "10 kg copper blockကို 50 m heightမှ drop လုပ်သည်။ Potential energyအားလုံး heatသို့ပြောင်းသည်ဟုယူဆလျှင် groundထိကျသည့်အခါ temperatureမည်မျှတိုးမည်နည်း။ (Copper specific heat capacity = 385 J kg⁻¹ K⁻¹၊ g = 9.8 m s⁻²)",
+    "parts": []
+  },
+  "129": {
+    "statement": "30 °C ရှိ water 0.5 kg ကို average rate 25 J s⁻¹ ဖြင့် heatဖယ်ရှားနိုင်သော refrigeratorထဲထားသည်။ 5 °C သို့coolရန်ကြာချိန်ကိုရှာပါ။ (Water specific heat capacity = 4184 J kg⁻¹ K⁻¹)",
+    "parts": []
+  },
+  "130": {
+    "statement": "-10 °C ရှိ ice 10 kg ကို meltရန်လိုအပ်သော heatကိုရှာပါ။ (Ice latent heat of fusion = 3.335×10⁵ J kg⁻¹၊ ice specific heat capacity = 2089 J kg⁻¹ K⁻¹)",
+    "parts": []
+  },
+  "131": {
+    "statement": "0 °C ရှိ ice 0.15 kg ကို 20 °C ရှိ water 0.25 kgထဲထည့်သည်။ Iceအားလုံး meltသလား။ Final temperatureကို ရှာပါ။",
+    "parts": []
+  },
+  "132": {
+    "statement": "100 °C ရှိ water 1 L ကို 20 °C ရှိ water 4 L ထဲထည့်သည်။ Final temperatureကိုရှာပါ။ (Water specific heat capacity = 4184 J kg⁻¹ K⁻¹)",
+    "parts": []
+  },
+  "133": {
+    "statement": "80 °C ရှိ coffee 0.2 kg ကို 20 °C ရှိ glass 0.5 kg ထဲထည့်သည်။ Coffee၏ final temperatureကိုရှာပါ။ (Water specific heat capacity = 4184 J kg⁻¹ K⁻¹၊ glass specific heat capacity = 837 J kg⁻¹ K⁻¹)",
+    "parts": []
+  },
+  "134": {
+    "statement": "-196 °C ရှိ liquid nitrogenထဲ -196 °C ရှိ containerဖြစ်နေရာ accidentalဖြင့် 0 °C ရှိ water 0.2 kg ထည့်လိုက်သည်။ မည်မျှ nitrogen vaporizeမည်နည်း။ Nitrogen boiling point = -196 °C၊ latent heat of vaporization = 200800 J kg⁻¹။",
+    "parts": []
+  },
+  "135": {
+    "statement": "-10 °C ရှိ ice cubes စုစုပေါင်း mass 0.045 kg ကို 30 °C ရှိ tea 0.3 kgနှင့်ရောသည်။ Final equilibrium temperatureကိုရှာပါ။ (Tea specific heat capacityသည် waterနှင့်တူသည်။ Ice specific heat capacity cice = 2089 J kg⁻¹ K⁻¹)",
+    "parts": []
+  },
+  "136": {
+    "statement": "Pressureအပေါ်မူတည်၍ ice melting pointနှင့် water boiling point မည်သို့ပြောင်းသနည်း။",
+    "parts": []
+  },
+  "137": {
+    "statement": "Stationary wavesကို မည်သို့ဖန်တီးနိုင်သနည်း။",
+    "parts": []
+  },
+  "138": {
+    "statement": "Stationary waveတွင် antinodeနှင့် node များကိုမည်သို့ဖန်တီးသနည်း။",
+    "parts": []
+  },
+  "139": {
+    "statement": "Stationary waveတွင်ရွေ့လျားမှုမရှိသော pointsရှိသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "ဤpointsကိုမည်သို့ခေါ်သနည်း။"
+      },
+      {
+        "label": "ii",
+        "text": "ဆက်စပ်သော pointsနှစ်ခုကြား distanceနှင့် wavelength၏ဆက်နွယ်မှု"
+      }
+    ]
+  },
+  "140": {
+    "statement": "Stretched stringရှိ stationary wave၏ consecutive nodesကြား distanceသည် 0.5 m ဖြစ်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "ဆက်စပ် antinodesနှစ်ခုကြား distance"
+      },
+      {
+        "label": "ii",
+        "text": "nodeနှင့်အနီးဆုံး antinodeကြား distance"
+      }
+    ]
+  },
+  "141": {
+    "statement": "Stretched stringတွင်ဆက်စပ် nodesကြား distanceသည် 0.4 m ဖြစ်သည်။ Stationary wave၏ wavelengthကိုရှာပါ။ Frequency 105 Hz ဖြစ်လျှင် stringထဲရှိ wave velocityကိုရှာပါ။",
+    "parts": []
+  },
+  "142": {
+    "statement": "Both ends firmly fixed ရှိ stringထဲဖန်တီးသော stationary wave၏ velocityသည် tensionနှင့် mass per unit lengthအပေါ်မည်သို့မူတည်သနည်း။",
+    "parts": []
+  },
+  "143": {
+    "statement": "Stretched stringအတွက် f–T ဆက်နွယ်မှုကိုကောင်းစွာဖော်ပြသော graphကိုဆွဲပါ။ (f = string frequency၊ T = tension)",
+    "parts": []
+  },
+  "144": {
+    "statement": "Grand piano၏အရှည်ဆုံးstring၏ပထမ harmonics သုံးခု frequencyကိုရှာပါ။ Stringအလျား = 1.98 m၊ wave velocity = 130 m s⁻¹။",
+    "parts": []
+  },
+  "145": {
+    "statement": "Violin string၏အမြင့်ဆုံး frequency wave velocityသည် 435 m s⁻¹၊ အလျား l = 0.33 m ဖြစ်သည်။ Violin playerက string၏ one endမှ l/3 အကွာတွင်ဖြည်းဖြည်းထိလျှင် nodeဖွဲ့သည်။ ယခု stringကဖန်တီးနိုင်သော lowest frequencyကိုရှာပါ။",
+    "parts": []
+  },
+  "146": {
+    "statement": "1 m အလျားရှိ string massသည် 0.3 g၊ tensionသည် 48 N ဖြစ်သည်။ Wave velocityနှင့် fundamental (lowest) frequencyကိုရှာပါ။",
+    "parts": []
+  },
+  "147": {
+    "statement": "Piano၏အမြင့်ဆုံးနှင့်အနိမ့်ဆုံး frequency strings၏ fundamentalများသည် f_H = 4186 Hz နှင့် f_l = 32.8 Hz ဖြစ်သည်။ အလျားများသည် 0.051 m နှင့် 1.98 m ဖြစ်သည်။ Tensionတူညီလျှင် masses per unit lengthကိုနှိုင်းယှဉ်ပါ။",
+    "parts": []
+  },
+  "148": {
+    "statement": "Violin stringသည် fundamental frequency 440 Hz ဖြစ်ရန်လိုအပ်သော tensionကိုရှာပါ။ Stringအလျား = 0.33 m၊ diameter = 0.05 cm၊ material density = 3.5×10³ kg m⁻³ ဖြစ်သည်။",
+    "parts": []
+  },
+  "149": {
+    "statement": "Sound velocityတိုးလာလျှင် organ pipe၏ fundamental frequencyကိုမည်သို့ပြောင်းသနည်း။",
+    "parts": []
+  },
+  "150": {
+    "statement": "အလျား 4.5 m၊ diameter 2.5 cm ရှိ open tube၏ fundamental frequencyကိုရှာပါ။ (Sound velocity = 340 m s⁻¹)",
+    "parts": []
+  },
+  "151": {
+    "statement": "အလျား 0.4 m ရှိ closed organ pipeတွင်ဖွဲ့မည့် harmonicsကိုရှာပါ။ Sound velocity = 340 m s⁻¹။",
+    "parts": []
+  },
+  "152": {
+    "statement": "Closed organ pipe၏ fundamental frequencyသည် 256 Hz ဖြစ်သည်။ Pipe၏အလျားကိုရှာပါ။ Sound velocity = 340 m s⁻¹။",
+    "parts": []
+  },
+  "153": {
+    "statement": "Tuning forkကို resonance tube၏ open endပေါ်တင်သည်။ Resonancesသည် air column 17.9 cm နှင့် 56.7 cm အလျားများတွင်ဖြစ်လျှင် တန်ဖိုးများမှ sound velocityကိုရှာပါ။ Tuning fork frequency = 440 Hz။",
+    "parts": []
+  },
+  "154": {
+    "statement": "Frequency 512 Hz နှင့် 516 Hz ရှိ tuning forks နှစ်ခုတစ်ပြိုင်နက်တုန်လှုပ်လျှင် beat frequencyကိုရှာပါ။",
+    "parts": []
+  },
+  "155": {
+    "statement": "Frequency 256 Hz နှင့် 260 Hz ရှိ tonesနှစ်ခု၏ beat frequencyကိုရှာပါ။",
+    "parts": []
+  },
+  "156": {
+    "statement": "A stringအတွက် perfectly tuned violist (f = 440 Hz)က အခြား violistနှင့်တူတူတီးလျှင် beat frequency 2 Hz ကြားရသည်။ အခြား violin၏ frequencyကိုရှာပါ။ Possibility တစ်ခုတည်းသာရှိသလား။",
+    "parts": []
+  },
+  "157": {
+    "statement": "Point source of soundမှ distanceကို သုံးဆတိုးလျှင် sound intensity မည်မျှဆလျော့မည်နည်း။",
+    "parts": []
+  },
+  "158": {
+    "statement": "25 watt sound boxမှ 2 metre အကွာတွင်ထိုင်နေသူ၏ sound intensityကိုရှာပါ။",
+    "parts": []
+  },
+  "159": {
+    "statement": "Cliffမှကွာဝေးသော valleyပေါ် picnicလုပ်နေသော ကျောင်းသူသည် radioနားထောင်ပြီး cliffမှ faint echoကြားရသည်။ Hands ခေါက်ပြီး 1.5 s အတွင်း echoပြန်ရောက်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "Sound speedသည် 343 m s⁻¹ ဖြစ်လျှင် cliff မည်မျှဝေးသနည်း။"
+      },
+      {
+        "label": "ii",
+        "text": "Radioမှ 1.0 m အကွာ intensityသည် 1.0×10⁻⁵ W m⁻² ဖြစ်လျှင် cliffသို့ရောက်သော radio music intensityကိုရှာပါ။"
+      }
+    ]
+  },
+  "1": {
+    "statement": "ဘောလုံးတစ်လုံးကို ground နှင့်ထောင့်တစ်ခုဖြင့် kick လိုက်သည်။ ဘောလုံးသည် 3 s အတွင်း အလျားလိုက် 10 m နှင့် ဒေါင်လိုက် 3 m ကိုဖြတ်သွားသည်။ 3 s အတွင်း displacement နှင့် average velocity ကို ရှာပါ။",
+    "parts": []
+  },
+  "2": {
+    "statement": "curved path ပေါ်ရွေ့နေသော object၏ velocity direction ကိုပြသည့် diagramကိုဆွဲပါ။ Starting point P တွင် x နှင့် y directions ရှိ velocity components ကိုပြသည့် vector diagramကိုလည်းဆွဲပါ။ v⃗ = direction of velocity, v⃗ₓ = x component of velocity, v⃗ᵧ = y component of velocity",
+    "parts": []
+  },
+  "3": {
+    "statement": "ကျောက်တုံးတစ်လုံးကို mountain cliffထက်မှ အလျားလိုက် 30° ထောင့်ဖြင့် initial speed 20 m s⁻¹ ဖြင့်ပစ်သည်။ Initial velocity၏ x နှင့် y components ကို တွက်ပါ။",
+    "parts": []
+  },
+  "4": {
+    "statement": "Projectile၏ horizontal motionကို uniform motionအဖြစ်ယူဆရသည့်အကြောင်းဘာကြောင့်နည်း။",
+    "parts": []
+  },
+  "5": {
+    "statement": "အဘယ်အခြေအနေများတွင် two-dimensional motionနှင့် one-dimensional acceleration ဖြစ်နိုင်သနည်း။",
+    "parts": []
+  },
+  "6": {
+    "statement": "Objectတစ်ခုကို 30° launch angleနှင့် initial speed 40 m s⁻¹ ဖြင့် upward ပစ်သည်။",
+    "parts": []
+  },
+  "7": {
+    "statement": "ကျောက်တုံးတစ်လုံးကို 20 m s⁻¹ speedနှင့် horizontal 30° ထောင့်ဖြင့်ပစ်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "horizontal range"
+      },
+      {
+        "label": "ii",
+        "text": "maximum height"
+      },
+      {
+        "label": "iii",
+        "text": "time of flight"
+      }
+    ]
+  },
+  "8": {
+    "statement": "Footballerကဘောလုံးကို initial velocity 20 m s⁻¹၊ 60° ထောင့်ဖြင့်ကန်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "ဘောလုံးသည် airတွင်ကြာချိန်"
+      },
+      {
+        "label": "ii",
+        "text": "range နှင့် maximum height"
+      }
+    ]
+  },
+  "9": {
+    "statement": "Cannon ballကို initial velocity 141.4 m s⁻¹၊ 45° angle of inclinationဖြင့်ပစ်သည်။ 5 s တွင် positionနှင့် velocityကို ရှာပါ။",
+    "parts": []
+  },
+  "10": {
+    "statement": "50 m s⁻¹ horizontal speedဖြင့်ရွေ့နေသော airplaneမှ bombတစ်လုံးကိုdropသည်။ Bombသည် 5 sအတွင်း groundရောက်မည်ဆိုလျှင် airplane၏ altitudeကိုရှာပါ။ Air resistanceကိုလျစ်လျူရှုပါ။",
+    "parts": []
+  },
+  "11": {
+    "statement": "ဘောလုံးတစ်လုံးကို 80 m cliffမှ initial speed 10 m s⁻¹ဖြင့် horizontally ပစ်သည်။ Groundရောက်ရန်ကြာချိန်ကိုရှာပါ။",
+    "parts": []
+  },
+  "12": {
+    "statement": "ကျောက်တုံးတစ်လုံးကို 100 ft အမြင့် cliffမှ horizontally ပစ်သည်။ Initial velocityသည် 20 ft s⁻¹ ဖြစ်သည်။ Cliff baseမှဘောလုံးgroundထိကျသည့်အကွာအဝေးကိုရှာပါ။",
+    "parts": []
+  },
+  "13": {
+    "statement": "45 rpm (revolutions per minute) record turntable၏ angular velocityကို radians per secondဖြင့်ဖော်ပြပါ။",
+    "parts": []
+  },
+  "14": {
+    "statement": "Rotating disc၏ angular velocityသည် 10 sအတွင်း 2 rad s⁻¹မှ 5 rad s⁻¹သို့တိုးသည်။ Average angular accelerationကိုရှာပါ။",
+    "parts": []
+  },
+  "15": {
+    "statement": "Angular speed 10 rad s⁻¹ရှိ discကို uniform angular accelerationဖြင့် 3 sအတွင်း 4 rad s⁻¹သို့နှေးစေသည်။ Angular accelerationကိုရှာပါ။",
+    "parts": []
+  },
+  "16": {
+    "statement": "Circular discသည် initially at rest ဖြစ်ပြီး uniform angular acceleration 0.25 rad s⁻²ခံရသည်။ 10 sလည်ပြီးနောက် angular speedကိုရှာပါ။",
+    "parts": []
+  },
+  "17": {
+    "statement": "Clock၏ second handနှင့် minute handတို့၏ angular speedကို rad s⁻¹ဖြင့်တွက်ပါ။",
+    "parts": []
+  },
+  "18": {
+    "statement": "Uniform angular speed 2 rev s⁻¹ဖြင့်လည်နေသော discအတွင်း particleတစ်ခုသည် axis of rotationမှ 0.2 mအကွာတွင်ရှိသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "particle၏ tangential speed"
+      },
+      {
+        "label": "ii",
+        "text": "3 sအတွင်းလည်သွားသော angle"
+      }
+    ]
+  },
+  "19": {
+    "statement": "Food blender bladeအဖျားများသည် radius 0.053 mရှိစက်ဝိုင်းပေါ်တွင် constant speed 21 m s⁻¹ဖြင့်ရွေ့သည်။ Bladeတစ် revolutionပြုလုပ်ရန်ကြာချိန်ကိုရှာပါ။",
+    "parts": []
+  },
+  "20": {
+    "statement": "Forceနှင့် displacementသည် vector quantitiesဖြစ်သော်လည်း workသည် scalar quantityဖြစ်ရသည့်အကြောင်းပြပါ။",
+    "parts": []
+  },
+  "21": {
+    "statement": "A⃗ နှင့် B⃗၏ magnitudeများသည် 5 unitsနှင့် 8 units၊ ၎င်းတို့အကြား angleသည် 60°ဖြစ်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "A⃗ ⋅ B⃗"
+      },
+      {
+        "label": "ii",
+        "text": "A⃗ × B⃗"
+      }
+    ]
+  },
+  "22": {
+    "statement": "Force၏ turning effectကိုတိုင်းတာသော quantityမည်သနည်း။",
+    "parts": []
+  },
+  "23": {
+    "statement": "Force၏ turning effectပိုကြီးစေရန် applied forceကိုမည်သို့သက်ရောက်စေရမည်နည်း။",
+    "parts": []
+  },
+  "24": {
+    "statement": "Beam AB၏အလျားသည် 2 m၊ point Bတွင်သက်ရောက်သော force Fသည် 10 N ဖြစ်သည်။ ပုံတွင် point Aအကြောင်း moment armနှင့် torque (moment of force)၏ magnitudeကိုရှာပါ။",
+    "parts": []
+  },
+  "25": {
+    "statement": "ပုံတွင် 10 N forceဖြင့် nutကို tightenရန် 0.2 mအလျားရှိ spannerအသုံးပြုသည်။ Forceသက်ရောက်သော momentကို",
+    "parts": [
+      {
+        "label": "i",
+        "text": "spannerအဆုံးတွင်"
+      },
+      {
+        "label": "ii",
+        "text": "spannerအလယ်တွင်"
+      }
+    ]
+  },
+  "26": {
+    "statement": "Radius 0.2 mရှိ pulleyကို 40 N forceဖြင့် ropeဆွဲသည်။ Pulleyပေါ်သက်ရောက်သော torqueကိုရှာပါ။",
+    "parts": []
+  },
+  "27": {
+    "statement": "0.5 kg bob၊ အလျား80 cmရှိ simple pendulumကို rigid clampမှချိတ်ထားသည်။ Pendulumကို vertical lineမှ 20° ကွေ့လျှင် suspension pointအကြောင်း bob weight၏ torqueကိုရှာပါ။",
+    "parts": []
+  },
+  "28": {
+    "statement": "Moment of inertia၏ physical meaningကိုဖော်ပြပါ။",
+    "parts": []
+  },
+  "29": {
+    "statement": "Rodကို perpendicular axisဖြင့် centerနှင့် one endတွင်လှည့်နိုင်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "မည်သည့်အခြေအနေတွင် moment of inertiaပိုကြီးမည်နည်း။"
+      },
+      {
+        "label": "ii",
+        "text": "မည်မျှပိုကြီးမည်နည်း။"
+      }
+    ]
+  },
+  "30": {
+    "statement": "Two ballsကို negligible massရှိ rigid rodဖြင့်ချိတ်ထားသည်။ ပုံပြ axisအတွက် moment of inertiaကိုရှာပါ။ Axisသည် rodနှင့် perpendicularဖြစ်သည်။",
+    "parts": []
+  },
+  "31": {
+    "statement": "Axisကို 5 kg massရှိ rodအဆုံးသို့ရွှေ့ပါက example 2.4ရှိ system၏ moment of inertiaကိုရှာပါ။",
+    "parts": []
+  },
+  "32": {
+    "statement": "Earth၏ axis of rotationအကြောင်း moment of inertiaကိုတွက်ပါ။ Earth mass = 5.91×10²⁴ kg၊ radius = 6.38×10⁶ m။ Solid sphere၏ formula: I = 2/5 MR²။",
+    "parts": []
+  },
+  "33": {
+    "statement": "Parallel forces များသက်ရောက်နေသော body၏ static equilibrium conditionsကိုဖော်ပြပါ။",
+    "parts": []
+  },
+  "34": {
+    "statement": "Constant angular velocityဖြင့်လည်နေသော rotating objectပေါ်တွင် net torqueရှိသလား။",
+    "parts": []
+  },
+  "35": {
+    "statement": "Negligible massရှိ half-metre ruleဖြင့် turning effect experimentပြုလုပ်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "Ruleကို 40 cm markတွင် horizontal holdပြီး 15 cm markတွင် 5 N weightချထားလျှင် handအကြောင်း weight၏ moment"
+      },
+      {
+        "label": "ii",
+        "text": "Weightကို 5 cm markသို့ရွှေ့လျှင် ruleကို horizontalထိန်းရန်ပိုခက်သည့်အကြောင်း"
+      }
+    ]
+  },
+  "36": {
+    "statement": "Uniform metre rule weight 4 Nကို 20 cm markတွင် pivotလုပ်ပြီး right-hand end 100 cm markတွင် vertical threadဖြင့်ထောက်ထားသည်။ Thread၏ tensionကိုရှာပါ။",
+    "parts": []
+  },
+  "37": {
+    "statement": "ပုံတွင်balancedထားသော uniform metre rule ABအကြောင်း၊",
+    "parts": [
+      {
+        "label": "i",
+        "text": "metre rule၏ weight"
+      },
+      {
+        "label": "ii",
+        "text": "reaction R"
+      }
+    ]
+  },
+  "38": {
+    "statement": "1 mအလျား uniform beamကို midpoint pivotတွင် horizontalထားပြီး 15 cm markမှ 1 N weightနှင့် 90 cm markမှ weight wကိုချထားသည်။ wကိုတွက်ပါ။ Calculationတွင် beam weightကိုမထည့်ရသည့်အကြောင်းရှင်းပါ။",
+    "parts": []
+  },
+  "39": {
+    "statement": "45 kg girlနှင့် 65 kg boyသည် equilibriumရှိသော see-sawပေါ်တွင်ထိုင်ထားသည်။ Boyသည် fulcrumမှ 0.7 mအကွာရှိလျှင် girlမည်သည့်အကွာတွင်ထိုင်ရမည်နည်း။",
+    "parts": []
+  },
+  "40": {
+    "statement": "4500 N weight၊ 16 mအလျား uniform wooden beamဖြင့် streamပေါ် bridgeတည်ဆောက်ထားသည်။ Aနှင့်Bအဆုံးများကို boulderပေါ်ထောက်သည်။ 800 N manသည် Aမှ4 mအကွာ bridgeပေါ်ရပ်လျှင်",
+    "parts": [
+      {
+        "label": "i",
+        "text": "Aအောက်ရှိboulder၏reaction"
+      },
+      {
+        "label": "ii",
+        "text": "Bအောက်ရှိboulder၏reaction"
+      }
+    ]
+  },
+  "41": {
+    "statement": "Ice skaterသည် armနှင့် legကိုခန္ဓာကိုယ်နီးစွာပိတ်တွန့်ထားလျှင် angular velocityမည်သို့ပြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "42": {
+    "statement": "Objectတစ်ခုသည် angular speed ωဖြင့်လည်သည်။ External torqueမသက်ရောက်ဘဲ moment of inertiaကို2ဆတိုးလျှင် angular speedအသစ်ကိုရှာပါ။",
+    "parts": []
+  },
+  "43": {
+    "statement": "Mass30 kgရှိ childသည် 1 rad s⁻¹ speedဖြင့်လည်နေသော small merry-go-round၏edgeတွင်ရပ်ထားသည်။ Merry-go-roundသည် radius2.5 m၊ mass100 kgရှိ discဖြစ်သည်။ Childသည် centerဘက်သို့လျှောက်၍ centerမှ0.5 mအကွာတွင်ရပ်လျှင် merry-go-round၏ angular velocityကိုရှာပါ။ (Frictionကိုလျစ်လျူရှုပါ။)",
+    "parts": []
+  },
+  "44": {
+    "statement": "Atmospheric pressureသည် မည်သည့်factorsအပေါ်မူတည်သနည်း။",
+    "parts": []
+  },
+  "45": {
+    "statement": "Atmospheric pressureကိုအဘယ်ကြောင့်ခံနိုင်သနည်း။",
+    "parts": []
+  },
+  "46": {
+    "statement": "အဘယ်ကြောင့်နှာခေါင်းသွေးထွက်သနည်း။",
+    "parts": []
+  },
+  "47": {
+    "statement": "Earth surfaceပေါ်ရှိ area 3 m²ကို atmosphereမှသက်ရောက်သော forceကိုရှာပါ။ Earth surfaceရှိ atmospheric pressure၏ magnitudeသည် 100 kN m⁻²ခန့်ဖြစ်သည်။",
+    "parts": []
+  },
+  "48": {
+    "statement": "Manနှင့် childသည်အပြိုင်ရပ်လျှင်၎င်းတို့၏ atmospheric pressuresနှင့် forcesကိုနှိုင်းယှဉ်ပါ။",
+    "parts": []
+  },
+  "49": {
+    "statement": "Glass tube၏ internal diameterကိုပြောင်းလျှင် mercury columnပေါ်မည်သို့သက်ရောက်မည်နည်း။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "internal diameterပိုသေးသောအခါ"
+      },
+      {
+        "label": "ii",
+        "text": "internal diameterအနည်းငယ်ပိုကြီးသောအခါ"
+      }
+    ]
+  },
+  "50": {
+    "statement": "2 atm pressureကို mmHgနှင့် barsဖြင့်ဖော်ပြပါ။",
+    "parts": []
+  },
+  "51": {
+    "statement": "Sea levelတွင် atmosphereကထောက်ပံနိုင်သော water column heightကိုတွက်ပါ။ (Water density = 1000 kg m⁻³)",
+    "parts": []
+  },
+  "52": {
+    "statement": "Waterကို mercuryအစားအသုံးပြုလျှင် column၏ heightအသစ်ကိုရှာပါ။ (Mercuryသည် waterထက်13.6ဆပိုหนักသည်)",
+    "parts": []
+  },
+  "53": {
+    "statement": "Hazardous substanceဖြစ်သော mercuryကို waterအစား barometerတွင်သုံးရသည့်အကြောင်းဘာကြောင့်နည်း။",
+    "parts": []
+  },
+  "54": {
+    "statement": "5.0 cm mercuryနှင့်တူညီသော pressureရှိ turpentine column heightကိုရှာပါ။ (Turpentine density = 840 kg m⁻³, mercury density = 13600 kg m⁻³)",
+    "parts": []
+  },
+  "55": {
+    "statement": "Sea levelတွင် atmospheric pressureသည်76 cm Hgဖြစ်သည်။ 120 m ascentတိုင်း pressure10 mm Hgလျော့သည်ဟုယူဆလျှင် barometer 70.5 cm Hgဖတ်သည့် mountain heightကိုရှာပါ။",
+    "parts": []
+  },
+  "56": {
+    "statement": "Liquid pressureသည်မည်သည့်factorsအပေါ်မူတည်သနည်း။",
+    "parts": []
+  },
+  "57": {
+    "statement": "Dam၏အထူသည်အောက်ဘက်သို့တိုးလာရသည့်အကြောင်းရှင်းပါ။",
+    "parts": []
+  },
+  "58": {
+    "statement": "Tankအောက်ခြေရှိ total pressureသည်3 atmဖြစ်သည်။ Tankထဲwaterကိုမည်သည့်heightထိfilledထားသနည်း။",
+    "parts": []
+  },
+  "59": {
+    "statement": "Water surfaceအောက်5 mအနက်ရှိ diverပေါ်သက်ရောက်သော pressureကိုရှာပါ။",
+    "parts": []
+  },
+  "60": {
+    "statement": "Sea water densityသည်1025 kg m⁻³ဖြစ်သည်။ Sea surfaceအောက်2 km depthရှိ pressureသည် atmospheric pressure၏မည်မျှဆနည်း။",
+    "parts": []
+  },
+  "61": {
+    "statement": "Floorမှ1 mအမြင့်တွင် pressureသည် normal atmospheric pressure1.01×10⁵ Paဖြစ်သည်။ 0 ℃တွင် floorနှင့်1 m heightကြား pressureကွာခြားချက်ကိုရှာပါ။ (Air density =1.29 kg m⁻³)",
+    "parts": []
+  },
+  "62": {
+    "statement": "Manometerတွင် liquid levelsနှစ်ခုကြား height differenceသည် tube diameterအပေါ်မူတည်သလား။",
+    "parts": []
+  },
+  "63": {
+    "statement": "Mercury manometerကို gas supplyနှင့်ချိတ်ထားသည်။ Mercury column height differenceသည်5 cmဖြစ်လျှင် gas pressureကိုတွက်ပါ။ Mercury density=13.6×10³ kg m⁻³။",
+    "parts": []
+  },
+  "64": {
+    "statement": "Fishသည် bucket of waterအောက်ခြေတွင်အနားယူပြီး bucketကို scaleဖြင့်ချိန်နေသည်။ Fishကူးသန်းလျှင် scale readingပြောင်းမည်လား။ ရှင်းပါ။",
+    "parts": []
+  },
+  "65": {
+    "statement": "Beakerနှင့်waterကို panတစ်ဖက်တွင်weightနှင့် balanceထားသည်။ Beakerကိုမထိဘဲ fingerကို waterထဲနှစ်မြုပ်လျှင်မည်သို့ဖြစ်မည်နည်း။",
+    "parts": []
+  },
+  "66": {
+    "statement": "Bodyကို liquidထဲနှစ်မြုပ်လျှင် weightလျော့ရသည့်အကြောင်းရှင်းပါ။",
+    "parts": []
+  },
+  "67": {
+    "statement": "Bodyတစ်ခု liquidပေါ်တွင်floatနိုင်ရန်မည်သည့်အခြေအနေလိုအပ်သနည်း။",
+    "parts": []
+  },
+  "68": {
+    "statement": "Body weightသည် airတွင်300 N၊ waterထဲနှစ်မြုပ်လျှင်200 Nဖြစ်သည်။ Densityနှင့် volumeကိုရှာပါ။",
+    "parts": []
+  },
+  "69": {
+    "statement": "Density2×10³ kg m⁻³ရှိ objectကို completely submerged weighလျှင် airတွင်weightထက်100 Nလျော့သည်။ Actual weightကိုရှာပါ။",
+    "parts": []
+  },
+  "70": {
+    "statement": "Steel blockသည် mercuryတွင်floatပြီး waterတွင်sinkသည်။ Steel shipသည် waterတွင်ဘယ်လိုfloatနိုင်သနည်း။",
+    "parts": []
+  },
+  "71": {
+    "statement": "Ocean-linerကို Yangon portတွင်loadedထားသည်။ Oceanထဲရောက်လျှင်ပိုနက်မည်လား။ (Seawater densityသည် freshwaterထက်ကြီးသည်)",
+    "parts": []
+  },
+  "72": {
+    "statement": "Swimming poolထက် seaတွင်floatပိုလွယ်ရသည့်အကြောင်းရှင်းပါ။",
+    "parts": []
+  },
+  "73": {
+    "statement": "Icebergသည် freshwater iceဖြစ်ပြီး density 0.92×10³ kg m⁻³၊ 0 ℃ဖြစ်သည်။ Ocean water densityသည်1.025×10³ kg m⁻³ခန့်ဖြစ်သည်။ Iceberg၏မည်သည့်အချိုးသည်surfaceအောက်တွင်ရှိမည်နည်း။",
+    "parts": []
+  },
+  "74": {
+    "statement": "Lead block density11.5 g cm⁻³ဖြစ်ပြီး mercury density13.6 g cm⁻³တွင်floatသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "Mercuryတွင်immersedဖြစ်သော lead blockအပိုင်း"
+      },
+      {
+        "label": "ii",
+        "text": "Lead block mass2 kgဖြစ်လျှင်လုံးဝimmersedရန်လိုအပ်သောforce"
+      }
+    ]
+  },
+  "75": {
+    "statement": "Plastic cubeတစ်ဖက်အလျား30 cm၊ mass20 kgဖြစ်ပြီး waterတွင်floatသည်။ Cube volume၏မည်မျှအချိုးသည်surfaceအထက်တွင်ရှိမည်နည်း။ (Water density=1000 kg m⁻³)",
+    "parts": []
+  },
+  "76": {
+    "statement": "Weighted rodသည်အလျား၏6 cmကို waterအောက်တွင်floatထားသည်။ (Water density=1000 kg m⁻³) Brineတွင်floatလျှင်surfaceအောက်ရှိအလျားမည်မျှနည်း။ (Brine density=1200 kg m⁻³)",
+    "parts": []
+  },
+  "77": {
+    "statement": "Helium balloonသည်1000 kg loadခံနိုင်ရန်ဒီဇိုင်းပြုထားသည်။ Balloonကိုheliumဖြည့်လျှင်volumeမည်မျှဖြစ်ရမည်နည်း။ Helium massသည် net load1000 kgတွင်မပါဝင်။ (Air density=1.29 kg m⁻³, helium density=0.18 kg m⁻³)",
+    "parts": []
+  },
+  "78": {
+    "statement": "30 kg balloonကို100 m³hydrogenဖြည့်ထားသည်။ Balloon risingကိုကာကွယ်ရန်လိုအပ်သောforceကိုရှာပါ။ (Hydrogen density=0.09 kg m⁻³)",
+    "parts": []
+  },
+  "79": {
+    "statement": "နေ့စဉ်ဘဝတွင် Pascal’s lawအပေါ်အခြေခံသော machinesမည်သို့နည်း။",
+    "parts": []
+  },
+  "80": {
+    "statement": "Hydraulic lift၏ small piston areaသည်3×10⁻⁴ m²၊ large piston areaသည်2×10⁻² m²ဖြစ်သည်။ Weight15 kNရှိloadliftရန် small pistonပေါ်သက်ရောက်ရမည့် downward forceကိုရှာပါ။",
+    "parts": []
+  },
+  "81": {
+    "statement": "Hydraulic press piston areasသည်2 in²နှင့်10 in²ဖြစ်သည်။ Large pistonပေါ်တွင်500 lb upward forceဖန်တီးရန် small pistonပေါ်သက်ရောက်ရမည့် effortကိုရှာပါ။",
+    "parts": []
+  },
+  "82": {
+    "statement": "Hydraulic (water power) pressတွင်1 cmနှင့်5 cm diameter pistonsရှိသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "10 N load liftရန် small pistonပေါ်သက်ရောက်ရမည့် force"
+      },
+      {
+        "label": "ii",
+        "text": "Small piston0.1 mရွေ့လျှင်loadtက်မည့်height"
+      }
+    ]
+  },
+  "83": {
+    "statement": "Simple hydraulic press pistonတစ်ခုတွင်15 N forceသက်ရောက်သည်။ ၎င်း၏area0.025 m²၊ အခြားpistonarea0.50 m²ဖြစ်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "small pistonမှliquidပေါ်pressure"
+      },
+      {
+        "label": "ii",
+        "text": "large pistonပေါ်pressure"
+      },
+      {
+        "label": "iii",
+        "text": "large pistonပေါ်force"
+      },
+      {
+        "label": "iv",
+        "text": "large pistonweight50 Nဖြစ်လျှင်liftနိုင်သောmaximum load weight"
+      }
+    ]
+  },
+  "160": {
+    "statement": "အလင်း၏ သဘောသဘာဝနှင့် ပတ်သက်၍ ဒဿက ၁၇ ရာစု အလယ်ပိုင်းတွင် မိတ်ဆက်ခဲ့သော theory နှစ်မျိုး၏ အမည်များကို ရေးပါ။ ထို theory နှစ်မျိုး၏ အဓိကကွာခြားချက်မည်နည်း။",
+    "parts": []
+  },
+  "161": {
+    "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ A. အလင်းသည် particle nature သာ ရှိသည်။ B. အလင်းသည် wave nature သာ ရှိသည်။ C. အလင်းသည် particle nature နှင့် wave nature နှစ်မျိုးစလုံး ရှိသည်။",
+    "parts": []
+  },
+  "162": {
+    "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ A. optical phenomena အားလုံးကို Huygen’s wave theory ဖြင့် ရှင်းပြနိုင်သည်။ B. optical phenomena အားလုံးကို Newton၏ corpuscular theory ဖြင့် ရှင်းပြနိုင်သည်။ C. A နှင့် B တို့ပေးသော statement နှစ်ခုလုံး မှားသည်။",
+    "parts": []
+  },
+  "163": {
+    "statement": "Newton၏ corpuscular theory ဖြင့် မရှင်းပြနိုင်သော optical phenomena များကို ရေးပါ။",
+    "parts": []
+  },
+  "164": {
+    "statement": "အလင်း၏ bending ကို မမြင်ရဘဲ water waves၏ bending ကို မြင်နိုင်ရခြင်းမှာ အဘယ်ကြောင့်နည်း။",
+    "parts": []
+  },
+  "165": {
+    "statement": "အရာဝတ္ထုတစ်ခုသည် အလင်း၏ velocity ထက် ကြီးသော velocity ဖြင့် ရွေ့နိုင်သလား။",
+    "parts": []
+  },
+  "166": {
+    "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ c₁ သည်နေမှလာသော အလင်း၏ velocity၊ c₂ သည် candle flame မှလာသော အလင်း၏ velocity ဖြစ်ပါက (A) c₁ > c₂ (B) c₁ < c₂ (C) c₁ = c₂",
+    "parts": []
+  },
+  "167": {
+    "statement": "အလင်း၏ velocity ကို တိုင်းတာရာတွင် Galileo မအောင်မြင်ရခြင်း အကြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "168": {
+    "statement": "နေနှင့် ကမ္ဘာကြားအကွာအဝေးသည် 1.5 × 10¹¹ m ဖြစ်လျှင် အလင်းသည် နေမှ ကမ္ဘာသို့ ရောက်ရန် မည်မျှကြာသနည်း။",
+    "parts": []
+  },
+  "169": {
+    "statement": "အလင်း၏ refraction နှင့် reflection တစ်ပြိုင်နက် ဖြစ်နိုင်သလား။ ဖြစ်ပါက ray diagram ဖြင့် သရုပ်ဖော်ပါ။",
+    "parts": []
+  },
+  "170": {
+    "statement": "တုတ်ချောင်း၏ အချို့အပိုင်းကို ရေအောက်တွင် ထားထားသောအခါ တုတ်ချောင်းကွေးပုံကို ပြသရန် ray diagram ဆွဲပါ။",
+    "parts": []
+  },
+  "171": {
+    "statement": "အလင်းသည် medium တစ်ခုတည်းအတွင်းတွင် refraction ဖြစ်နိုင်သလား။ ရှင်းပြပါ။",
+    "parts": []
+  },
+  "172": {
+    "statement": "အလင်းရောင်တန်းတစ်ခုသည် medium 1 မှ transparent medium 2 သို့ ကျော်လွန်သွားသည်။ medium 2 ရှိ အလင်း၏ speed သည် medium 1 ထက်နည်းပါက ရောင်တန်းသည် normal မျက်နှာသို့ ငုံ့သွားမည်လား။ ray diagram ဆွဲပါ။",
+    "parts": []
+  },
+  "173": {
+    "statement": "refraction ဖြစ်စဉ်တွင် အလင်းရောင်တန်းများသည် principle of reversibility of light ကို လိုက်နာသလား။ သင့်တော်သော ray diagram ဖြင့် ရှင်းပြပါ။",
+    "parts": []
+  },
+  "174": {
+    "statement": "အလင်းရောင်တန်းသည် optically denser medium မှ less dense medium သို့ ရောက်သောအခါ refracted ray သည် normal မှ ဝေးသို့ ကွေးသွားသလား။",
+    "parts": []
+  },
+  "175": {
+    "statement": "“The refractive index of glass is 1.5” ဆိုသော စကားရပ်ကို ရှင်းပြပါ။",
+    "parts": []
+  },
+  "176": {
+    "statement": "အလင်းသည် medium အတွင်း၌ 2.3 × 10⁸ m s⁻¹ velocity ဖြင့် သွားပါက ထို medium၏ refractive index ကို ရှာပါ။",
+    "parts": []
+  },
+  "177": {
+    "statement": "ရေအတွင်းရှိ အလင်းရောင်တန်း၏ wavelength 4.42 × 10⁻⁷ m ဖြစ်သည်။ ထိုရောင်တန်းသည် ice အတွင်းသို့ ရောက်လျှင် wavelength မည်မျှဖြစ်မည်။ (nₙ = 1.33, nice = 1.31)",
+    "parts": []
+  },
+  "178": {
+    "statement": "လေထဲရှိ အလင်းရောင်တန်း၏ wavelength မှာ 5 × 10⁻⁷ m ဖြစ်သည်။ refractive index 2.42 ရှိ diamond အတွင်းသို့ ထိုရောင်တန်းသည် မည်သည့် velocity ဖြင့် သွားမည်နည်း။ diamond အတွင်းရှိ wavelength ကိုလည်း ရှာပါ။",
+    "parts": []
+  },
+  "179": {
+    "statement": "Snell’s law အသုံးပြု၍ မည်သည့်အတိုင်းအတာကို သတ်မှတ်နိုင်သနည်း။",
+    "parts": []
+  },
+  "180": {
+    "statement": "အလင်းရောင်တန်းသည် air မှ transparent medium x သို့ 30° incidence angle ဖြင့် ကျရောက်ပြီး refraction angle 19°28′ ဖြစ်သည်။ အခြားရောင်တန်းသည် ထို medium သို့ 35° incidence angle ဖြင့် ကျရောက်လျှင် refraction angle ကို ရှာပါ။",
+    "parts": []
+  },
+  "181": {
+    "statement": "အလင်းရောင်တန်းသည် glass slab မျက်နှာပြင်သို့ ကျရောက်သောအခါ reflection နှင့် refraction နှစ်မျိုးစလုံးဖြစ်သည်။ incidence angle 30° နှင့် glass refractive index 1.5 ဖြစ်ပါက reflected ray နှင့် refracted ray အကြား angle ကို ရှာပါ။",
+    "parts": []
+  },
+  "182": {
+    "statement": "အရည်၏ refractive index 1.32 နှင့် ဖန်၏ refractive index 1.5 ဖြစ်သည်။ အလင်းရောင်တန်းသည် အရည်မှ ဖန်သို့ 30° incidence angle ဖြင့် ဝင်ရောက်ပါက refraction angle ကို ရှာပါ။",
+    "parts": []
+  },
+  "183": {
+    "statement": "အလင်းရောင်တန်းတစ်ခုသည် 4 cm ထူသော glass slab၏ မျက်နှာပြင်သို့ 60° incidence angle ဖြင့် လေထဲမှ ကျရောက်ပြီး slab၏ အခြားဖက်မှ ထွက်သွားကာ လေထဲသို့ ရောက်သည်။ glass refractive index 1.5 ဖြစ်ပါက incident ray နှင့် emergent ray အကြား lateral displacement ကို ရှာပါ။",
+    "parts": []
+  },
+  "184": {
+    "statement": "အရာဝတ္ထု O ကို medium y အတွင်းထားပြီး observer ကို လေထဲတွင်ထားသည်။ nᵧ = real depth/apparent depth ဖြစ်ကြောင်း ပြပါ။",
+    "parts": []
+  },
+  "185": {
+    "statement": "ဖန် slab 6 cm ထူရှိ အောက်ခြေတွင် ink drop တစ်စက်ကို အထက်မှကြည့်ရာ အောက်ခြေမှ 2 cm အထက်အမှတ်တွင် မြင်ရသည်။ glass၏ refractive index ကို ရှာပါ။",
+    "parts": []
+  },
+  "186": {
+    "statement": "",
+    "parts": [
+      {
+        "label": "i",
+        "text": "refractive index 1.32 ရှိ အရည်၏ critical angle ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "critical angle 24°27′ ရှိ diamond၏ refractive index ကို ရှာပါ။"
+      }
+    ]
+  },
+  "187": {
+    "statement": "refractive index 1.31 ရှိ ice cube ကို refractive index 1.6 ရှိ glass slab ပေါ်တွင်ထားသည်။ အလင်းရောင်တန်းသည် glass slab မှ ice သို့ 35° incidence angle ဖြင့် သွားပါက ရောင်တန်းသည် ice အတွင်းသို့ ဝင်ရမည်လား။",
+    "parts": []
+  },
+  "188": {
+    "statement": "Lucite-glass interface ရှိ critical angle မည်မျှနည်း။ Lucite refractive index 1.49 နှင့် glass refractive index 1.66 ဖြစ်သည်။ အလင်းရောင်တန်းသည် မည်သည့် medium မှ စတင်ရပါက total reflection ဖြစ်မည်နည်း။",
+    "parts": []
+  },
+  "189": {
+    "statement": "အလင်းရောင်တန်းတစ်ခုသည် ice block၏ ထောင့်တစ်ဖက်အလွန် ဖြတ်သွားပုံကို အောက်တွင်ပြထားသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "face AB ပေါ်ရှိ incidence angle ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "ထို face ပေါ်ရှိ angle of refraction ကို ရှာပါ။"
+      },
+      {
+        "label": "iii",
+        "text": "ice၏ refractive index ကို ရှာပါ။"
+      },
+      {
+        "label": "iv",
+        "text": "iceအတွက် critical angle ကို ရှာပါ။"
+      },
+      {
+        "label": "v",
+        "text": "အလင်းရောင်တန်းသည် ice block မှ ထွက်သွားမည်လား ဆုံးဖြတ်ပါ။"
+      }
+    ]
+  },
+  "190": {
+    "statement": "ရေငုပ်သမားတစ်ဦးသည် vertical နှင့် 42.5° angle ဖြင့် ရေအောက်မှ flashlight ဖြင့် အပေါ်သို့ လင်းသည်။ အလင်းသည် ရေမှ ထွက်သွားမည်လား။ (ရေ၏ refractive index = 4/3)",
+    "parts": []
+  },
+  "191": {
+    "statement": "total internal reflection ဖြစ်နိုင်ရန် မည်သည့်အခြေအနေများ လိုအပ်သနည်း။",
+    "parts": []
+  },
+  "192": {
+    "statement": "total reflecting prism ဖြင့် ray deviation ပုံကို ဆွဲပါ။ total reflecting prism၏ reflection percent မည်မျှနည်း။ အသုံးဝင်သည့်အချို့နမူနာများကို ရေးပါ။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "90° deviation case"
+      },
+      {
+        "label": "ii",
+        "text": "180° deviation case"
+      }
+    ]
+  },
+  "193": {
+    "statement": "angle 60° ရှိ prism၏ မျက်နှာတစ်ဖက်မှ air အလင်းရောင်တန်းသည် ဝင်ရောက်ပြီး အခြားမျက်နှာမှ air သို့ ထွက်သည်။ emergent ray သည် prism မျက်နှာပြင်အပေါ်၌ရှိပါက incidence angle ကို ရှာပါ။ glass refractive index 1.5 ဖြစ်သည်။",
+    "parts": []
+  },
+  "194": {
+    "statement": "",
+    "parts": [
+      {
+        "label": "i",
+        "text": "glass prism၏ angle 60° နှင့် minimum deviation angle 39° ဖြစ်ပါက glass၏ refractive index ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "glass၏ refractive index 1.66 နှင့် prism angle 60° ဖြစ်ပါက minimum deviation angle ကို ရှာပါ။"
+      }
+    ]
+  },
+  "195": {
+    "statement": "radius 6 cm နှင့် refractive index 1.5 ရှိ glass sphere၏ အလယ်ဗဟိုတွင် air bubble တစ်ခုရှိသည်။ အပြင်ဘက်မှကြည့်သောအခါ image၏အကွာအဝေးကို ရှာပါ။",
+    "parts": []
+  },
+  "196": {
+    "statement": "ရေအတွင်းစိုစွတ်နေသော lens၏ lens-makers’ equation ကို ရေးပါ။",
+    "parts": []
+  },
+  "197": {
+    "statement": "ပေးထားသောပုံတွင် မျက်နှာပြင်နှစ်ဖက်၏ radius of curvature တန်ဖိုးများသည် 20 cm နှင့် 10 cm ဖြစ်သည်။ refractive index 1.5 ရှိ lens၏ focal length ကို ရှာပါ။",
+    "parts": []
+  },
+  "198": {
+    "statement": "",
+    "parts": [
+      {
+        "label": "a",
+        "text": "lens ဆိုသည်မှာ အဘယ်နည်း။ အသုံးဝင်ပုံအချို့ကို ပြောပါ။"
+      },
+      {
+        "label": "b",
+        "text": "convex lens၏ focus နှင့် concave lens၏ focus ဟူသည်ကို ရှင်းပြပါ။"
+      }
+    ]
+  },
+  "199": {
+    "statement": "lensများအတွက် sign convention ကို ရေးပြပါ။",
+    "parts": []
+  },
+  "200": {
+    "statement": "convex lens ဖြင့် ဖန်တီးသော real image နှင့် virtual image တို့၏ ကွာခြားချက်များ မည်သို့နည်း။",
+    "parts": []
+  },
+  "201": {
+    "statement": "convex lens ဖြင့် real image နှင့် virtual image တို့ကို မည်သို့ဖန်တီးနိုင်ကြောင်း ray diagram နှစ်မျိုး ဆွဲပြပါ။",
+    "parts": []
+  },
+  "202": {
+    "statement": "အောက်ပါ magnification တန်ဖိုးများအတွက် lensက ဖန်တီးသော image၏ သဘောသဘာဝကို ဆုံးဖြတ်ပါ။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "magnification သည် -1 နှင့် 0 ကြားရှိသည်"
+      },
+      {
+        "label": "ii",
+        "text": "magnification သည် 0 နှင့် 1 ကြားရှိသည်"
+      },
+      {
+        "label": "iii",
+        "text": "magnification သည် +1 ထက်ကြီးသည်"
+      }
+    ]
+  },
+  "203": {
+    "statement": "",
+    "parts": [
+      {
+        "label": "a",
+        "text": "concave lensဖြင့် ဖန်တီးသော image၏ properties ကို ရေးပြပါ။"
+      },
+      {
+        "label": "b",
+        "text": "focal length 10 cm ရှိ concave lens မှ 4 cm အကွာတွင် image ရရှိရန် အရာဝတ္ထုကို lensမှ မည်မျှအကွာတွင်ထားရမည်နည်း။ image ဖန်တီးပုံကို ray diagram ဖြင့်ပြပါ။"
+      }
+    ]
+  },
+  "204": {
+    "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ အရာဝတ္ထုသည် lens မှ 10 cm အကွာတွင်ရှိသည်။ image ကို အရာဝတ္ထု၏ဘက်တူတွင်ဖန်တီးပြီး imageသည် အရာဝတ္ထုမှ 10 cm အကွာတွင်ရှိပါက focal length ကိုရှာပါ။ A. +6.7 cm B. -6.7 cm C. +20 cm D. -20 cm",
+    "parts": []
+  },
+  "205": {
+    "statement": "",
+    "parts": [
+      {
+        "label": "i",
+        "text": "အရာဝတ္ထုကို focal length 10 cm ရှိ convex lens မှ 30 cm အကွာတွင်ထားပါက image၏ တည်နေရာနှင့် magnification ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "အရာဝတ္ထုကို focal length 10 cm ရှိ concave lens မှ 30 cm အကွာတွင်ထားပါက image၏ တည်နေရာနှင့် magnification ကို ရှာပါ။"
+      }
+    ]
+  },
+  "206": {
+    "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ 10 cm အရှည်ရှိ ခဲတံကို focal length +50 cm ရှိ lens မှ 100 cm အကွာတွင်ဒေါင်လိုက်ထားသောအခါ imageသည် A. erect နှင့် 5 cm မြင့်၊ B. inverted နှင့် 5 cm မြင့်၊ C. erect နှင့် 10 cm မြင့်၊ D. inverted နှင့် 10 cm မြင့် ဖြစ်သည်။",
+    "parts": []
+  },
+  "207": {
+    "statement": "3 cm မြင့်သောအရာဝတ္ထုကို focal length 20 cm ရှိ convex lens မှ 30 cm အကွာတွင်ထားသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "image၏အရွယ်အစားနှင့် image distance ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "အရာဝတ္ထုကို lensမှ 5 cm ပိုနီးစေရန် ရွှေ့ပါက imageသည် မည်မျှအကွာအဝေးသို့ ရွေ့မည်နည်း။"
+      }
+    ]
+  },
+  "208": {
+    "statement": "virtual image တစ်ခုသည် focal length 8 cm ရှိ lensမှ 24 cm အကွာတွင်ဖန်တီးသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "အရာဝတ္ထုနှင့် lensကြားအကွာအဝေးကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "ယခင်ရရှိခဲ့သော virtual imageနှင့် အရွယ်အစားတူသော real image ကိုရရန် အရာဝတ္ထုကို lensမှ မည်မျှအကွာတွင်ထားရမည်နည်း။"
+      }
+    ]
+  },
+  "209": {
+    "statement": "focal length 9 cm ရှိ magnifying glass ဖြင့် အရာဝတ္ထု၏ image ကို အရွယ်အစားသုံးဆအရွယ် ဖန်တီးသည်။ magnifying glass ကို အရာဝတ္ထုမှ မည်မျှအကွာတွင်ထားရမည်နည်း။",
+    "parts": []
+  },
+  "210": {
+    "statement": "focal length 10 cm ရှိ convex lens ဖြင့် အရာဝတ္ထု၏ imageကို image size ပေါင်းတစ်ဆယ်အရွယ်ဖြင့် ကုတင်ပေါ်တွင်ဖန်တီးသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "အရာဝတ္ထုသည် lensမှ မည်မျှအကွာတွင်ရှိသနည်း။"
+      },
+      {
+        "label": "ii",
+        "text": "ကန့်ကပ်ပေါ်သို့ မည်မျှအကွာတွင်ရှိသနည်း။"
+      }
+    ]
+  },
+  "211": {
+    "statement": "human eye၏ lens focal length +5 cm ဖြစ်သည်။ eye၏ power ကို ရှာပါ။",
+    "parts": []
+  },
+  "212": {
+    "statement": "အရာဝတ္ထုသည် lensမှ 30 cm အကွာတွင်ရှိပြီး imageသည် အရာဝတ္ထုနှင့်တူဘက်တွင် lensမှ 10 cm အကွာတွင်ဖန်တီးသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "lens၏အမျိုးအစားနှင့် focal length ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "lens၏ power ကို ရှာပါ။"
+      }
+    ]
+  },
+  "213": {
+    "statement": "convex lensဖြင့် screenမှ 60 cm အကွာတွင် image ဖန်တီးသည်။ image၏အမြင့်သည် အရာဝတ္ထုအမြင့်၏ အစိတ်လေးပုံတစ်ပုံဖြစ်ပါက lens၏ power ကို ရှာပါ။",
+    "parts": []
+  },
+  "214": {
+    "statement": "အရာဝတ္ထု၏ဘက်တူတွင် အရာဝတ္ထု၏ အဆငါးဆ image ကို power +2 D ရှိ convex lens ဖြင့် ဖန်တီးရန် အရာဝတ္ထုကို lensမှ မည်မျှအကွာတွင်ထားရမည်နည်း။",
+    "parts": []
+  },
+  "215": {
+    "statement": "အရာဝတ္ထုကို convex lensမှ 12 cm အကွာတွင်ထားပါက အရာဝတ္ထု၏ အဆသုံးဆရဲ့ real image ရရှိသည်။ အရာဝတ္ထု၏ အဆလေးဆreal image ရရန် အရာဝတ္ထုကို မည်မျှအကွာတွင် ရွှေ့ရမည်နည်း။",
+    "parts": []
+  },
+  "216": {
+    "statement": "အရာဝတ္ထုသည် screenမှ 18 cm အကွာတွင်ရှိသည်။ screenနှင့်အရာဝတ္ထုကြားတွင် focal length 4 cm ရှိ lensကို မည်သည့်နေရာတွင်ထားရမည်နည်း။",
+    "parts": []
+  },
+  "217": {
+    "statement": "အရာဝတ္ထုကို screen၏အရှေ့တွင် 60 cm အကွာထားသည်။ focal length 15 cm ရှိ convex lensကို screenနှင့်အရာဝတ္ထုကြားတွင်တစ်နေရာတွင်ထား၍ screenပေါ်တွင် အရာဝတ္ထုအရွယ်ထက်ကြီးသော imageကို ရရှိနိုင်သလား။ တွက်ချက်၍ဖြေကြားပါ။ အရာဝတ္ထုနှင့် screen တည်နေရာကို ဖလှယ်ပါက မည်သည့်အပြောင်းအလဲများ ဖြစ်နိုင်သနည်း။",
+    "parts": []
+  },
+  "218": {
+    "statement": "1.05 cm မြင့်သောအရာဝတ္ထုသည် screenမှ 80 cm အကွာရှိပြီး screenပေါ်ရှိ image၏အရွယ်သည် 0.35 cm ဖြစ်သည်။ lens၏ တည်နေရာနှင့် focal length ကို ရှာပါ။",
+    "parts": []
+  },
+  "219": {
+    "statement": "နှစ် charge အကြားအကွာအဝေးကို နှစ်ဆတိုးပါက electric force မည်မျှပြောင်းလဲမည်နည်း။",
+    "parts": []
+  },
+  "220": {
+    "statement": "charge နှစ်ခုအကြားအကွာအဝေး 5 cm ဖြစ်လျှင် repulsive force 0.1 N ဖြစ်သည်။ အကွာအဝေး ပြောင်းသည့်အခါ repulsive force ကို ရှာပါ။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "အကွာအဝေး 10 cm ဖြစ်သောအခါ repulsive force ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "အကွာအဝေး 50 cm ဖြစ်သောအခါ repulsive force ကို ရှာပါ။"
+      },
+      {
+        "label": "iii",
+        "text": "အကွာအဝေး 1 cm ဖြစ်သောအခါ repulsive force ကို ရှာပါ။"
+      }
+    ]
+  },
+  "221": {
+    "statement": "1 C စီရှိ charge နှစ်ခုကို 1 m ဝေးထားသောအခါ electric force ကို ရှာပါ။",
+    "parts": []
+  },
+  "222": {
+    "statement": "",
+    "parts": [
+      {
+        "label": "i",
+        "text": "vacuum တွင် 50 cm ဝေးကွာပြီး 0.1 N ဖြင့် repulsion ဖြစ်စေသော equal charge နှစ်ခု၏ တန်ဖိုးကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "vacuum ၏ permittivity ထက် 10 ဆရှိ liquid တွင် 50 cm ဝေးကွာပြီး 0.1 N ဖြင့် repulsion ဖြစ်စေသော equal charge နှစ်ခု၏ တန်ဖိုးကို ရှာပါ။"
+      }
+    ]
+  },
+  "223": {
+    "statement": "+50 × 10⁻⁸ C charge မှ 6 cm အကွာရှိ charge Q ပေါ်သက်ရောက်သော electric force 0.24 N ဖြစ်ပါက Q၏ magnitude ကို ရှာပါ။",
+    "parts": []
+  },
+  "224": {
+    "statement": "positive charge 4.0 C သည် 25 cm ဝေးသော ဒုတိယ charge တစ်ခုအပေါ် 7.2 N repulsion force exert လုပ်သည်။ ဒုတိယ charge၏ sign နှင့် magnitude ကို ရှာပါ။",
+    "parts": []
+  },
+  "225": {
+    "statement": "-5 × 10⁻⁵ C test charge ကို အခြား charge နှစ်ခုကြားတွင်ထားပြီး -3 × 10⁻⁵ C charge မှ 5 cm၊ -6 × 10⁻⁵ C charge မှ 10 cm အကွာတွင်ထားသည်။ charge သုံးခုစလုံး တည့်တည့်မျဉ်းပေါ်တွင်ရှိပါက test charge ပေါ်သက်ရောက်သော electric force၏ magnitude နှင့် direction ကို ရှာပါ။",
+    "parts": []
+  },
+  "226": {
+    "statement": "+1 × 10⁻⁴ C နှင့် -1 × 10⁻⁴ C charge နှစ်ခုသည် 40 cm အကွာရှိသည်။ +6 × 10⁻⁵ C charge သယ်ဆောင်သောအမှုန်သည် အလယ်ဗဟိုတွင်ရှိသည်။ charge သုံးခုစလုံး တည့်တည့်မျဉ်းပေါ်တွင်ရှိပါက အလယ်တွင်ရှိ charge ပေါ်သက်ရောက်သော force ကို ရှာပါ။",
+    "parts": []
+  },
+  "227": {
+    "statement": "အရွယ်တူသတ္တု sphere နှစ်လုံးအနက် တစ်လုံးတွင် +20 C charge၊ အခြားတစ်လုံးတွင် -10 C charge ရှိပြီး 10 cm ဝေးကွာသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "၂လုံးကြား force ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "sphere နှစ်လုံးကို တိုက်ဆက်ပြီး 10 cm အကွာပြန်ခွဲပါက ယခု ၂လုံးကြား force ကို ရှာပါ။"
+      }
+    ]
+  },
+  "228": {
+    "statement": "electron တစ်ခုစီသည် အခြား electron အပေါ် exert လုပ်သော force ၎င်း၏ weight နှင့်ညီမည်ဆိုပါက electron နှစ်ခုအကြား မည်မျှဝေးသနည်း။ (g = 9.8 m s⁻²)",
+    "parts": []
+  },
+  "229": {
+    "statement": "electric field intensity က vector ဖြစ်ရခြင်းအကြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "230": {
+    "statement": "charge တစ်ခုမှ 2 cm အကွာရှိ electric field intensity၏ magnitude 10⁵ N C⁻¹ ဖြစ်သည်။ charge မှ 1 cm အကွာရှိ electric field intensity၏ တန်ဖိုးကို ရှာပါ။",
+    "parts": []
+  },
+  "231": {
+    "statement": "electric field တစ်ခုအတွင်းရှိ နေရာတစ်ခု၏ electric field intensity magnitude 2 × 10⁵ N C⁻¹ ဖြစ်သည်။ magnitude 5 × 10⁻⁶ C charge ကို ထိုနေရာတွင်ထားပါက electric force၏ magnitude ကို ရှာပါ။",
+    "parts": []
+  },
+  "232": {
+    "statement": "electron ကို electric field ဖြင့် 10⁸ m s⁻² acceleration ပေးသည်။ field၏ direction နှင့် magnitude ကို ရှာပါ။",
+    "parts": []
+  },
+  "233": {
+    "statement": "electron ကို uniform electric field ဖြင့် အနားယူနေသည်မှ 10⁶ m s⁻¹ velocity သို့ accelerate လုပ်သည်။ accelerating region အရှည် 0.2 m ဖြစ်ပါက electric field၏ magnitude ကို ရှာပါ။",
+    "parts": []
+  },
+  "234": {
+    "statement": "charge 1.6 × 10⁻¹⁹ C ရှိ electron တစ်ခုကို intensity 1.2 × 10⁵ N C⁻¹ ရှိ uniform electric field တွင်ထားသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "electron ပေါ်ရှိ force ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "electron၏ acceleration ကို ရှာပါ။"
+      },
+      {
+        "label": "iii",
+        "text": "electron အနားယူနေသည်မှ 20 mm ရွေ့ရန် မည်မျှကြာသနည်း။"
+      }
+    ]
+  },
+  "235": {
+    "statement": "charge +Q မှ 9 m အကွာရှိ electric field intensity၏ magnitude 2 × 10³ N C⁻¹ ဖြစ်ပါက",
+    "parts": [
+      {
+        "label": "i",
+        "text": "+Q၏ magnitude ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "+Q မှ 18 m အကွာရှိ electric field intensity၏ magnitude ကို ရှာပါ။"
+      }
+    ]
+  },
+  "236": {
+    "statement": "+2 C နှင့် -5 C charge နှစ်ခုကို 6 m အကွာတွင်ထားသည်။ charge နှစ်ခုကြားအလယ် P နေရာတွင် electric field intensity ကို ရှာပါ။",
+    "parts": []
+  },
+  "237": {
+    "statement": "+4 × 10⁻⁶ C နှင့် +8 × 10⁻⁶ C charge နှစ်ခုကို 2 m အကွာတွင်ထားသည်။ ၂ခုကြားအလယ်ရှိ electric field intensity ကို ရှာပါ။",
+    "parts": []
+  },
+  "238": {
+    "statement": "+1.5 × 10⁻⁶ C charge တစ်ခုသည် အခြား +6 × 10⁻⁶ C charge မှ 0.2 m ဝေးကွာသည်။ charge နှစ်ခု၏အနီးရှိ electric field သုညဖြစ်သော နေရာကို ရှာပါ။",
+    "parts": []
+  },
+  "239": {
+    "statement": "-20 × 10⁻⁶ C နှင့် +5 × 10⁻⁶ C charge နှစ်ခုကို 2 m ဝေးထားသည်။ charge နှစ်ခု၏အနီးရှိ electric field intensity သုညဖြစ်သော နေရာကို ရှာပါ။",
+    "parts": []
+  },
+  "240": {
+    "statement": "electric lines of force တစ်ခုနှင့်တစ်ခု မကျော်မကွေ့ရခြင်းအကြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "241": {
+    "statement": "တစ်ခုတည်းသော နှုတ် charge ဝန်းကျင်ရှိ electric lines of force ကို ရေးဆွဲပါ။",
+    "parts": []
+  },
+  "242": {
+    "statement": "mass 10⁻⁶ kg ရှိ +10⁻⁶ C charge သယ်ထားသော body တစ်ခုကို electric field ဖြင့် ground အထက် တစ်နေရာတွင် equilibrium အခြေအနေဖြင့် suspend လုပ်ထားသည်။ electric field၏ magnitude ကို ရှာပါ။ electric field magnitude ကို နှစ်ဆတိုးပါက body၏ motion direction မည်သို့ဖြစ်မည်နည်း။ (g = 9.8 m s⁻²)",
+    "parts": []
+  },
+  "243": {
+    "statement": "electron တစ်သန်းကို solid copper sphere တစ်လုံးပေါ်တွင်ထားသောအခါ electronများကို မည်သို့ဖြန့်ဝေမည်နည်း။",
+    "parts": []
+  },
+  "244": {
+    "statement": "non-uniform electric field ကိုပြသော electric lines of force နှင့် uniform electric field ကိုပြသော lines of force တို့၏ ကွာခြားချက်မည်နည်း။",
+    "parts": []
+  },
+  "245": {
+    "statement": "charged conductor အတွင်း electric field intensity သုညဖြစ်ရခြင်းအကြောင်း ရှင်းပြပါ။",
+    "parts": []
+  },
+  "246": {
+    "statement": "electric potential နှင့် electric potential energy တို့၏ ဆက်နွယ်မှုမည်သို့နည်း။",
+    "parts": []
+  },
+  "247": {
+    "statement": "electric potential သည် scalar quantity ဖြစ်ရခြင်းအကြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "248": {
+    "statement": "electron တစ်ခုသည် lower electric potential အမှတ်မှ higher electric potential အမှတ်သို့ မိမိဘာသာရွေ့နိုင်သလား။ အဘယ်ကြောင့်နည်း။",
+    "parts": []
+  },
+  "249": {
+    "statement": "positive charge သေးငယ်တစ်ခုသည် higher electric potential အမှတ်မှ lower electric potential အမှတ်သို့ ရွေ့ပါက electric potential energy ရရှိသလား ဆုံးရှုံးသလား။ အဘယ်ကြောင့်နည်း။",
+    "parts": []
+  },
+  "250": {
+    "statement": "unit positive charge ကို higher electric potential အမှတ်မှ lower electric potential အမှတ်သို့ သယ်ယူရာတွင် work လုပ်ပုံနှင့် lower မှ higher သို့ သယ်ယူရာတွင် work လုပ်ပုံကို ရှင်းပြပါ။",
+    "parts": []
+  },
+  "251": {
+    "statement": "electric field တစ်ခုအတွင်း နေရာတစ်ခု၏ electric field intensity သုညဖြစ်ပါက ထိုနေရာ၏ electric potential လည်း မဖြစ်မနေ သုညဖြစ်ရမည်လား။",
+    "parts": []
+  },
+  "252": {
+    "statement": "",
+    "parts": [
+      {
+        "label": "i",
+        "text": "+6.0 × 10⁻⁹ C point charge မှ 3 m အကွာရှိ point တစ်ခု၏ electric potential ကို ရှာပါ。"
+      },
+      {
+        "label": "ii",
+        "text": "-3.0 × 10⁻⁹ C point charge မှ 6 m အကွာရှိ point တစ်ခု၏ electric potential ကို ရှာပါ。"
+      }
+    ]
+  },
+  "253": {
+    "statement": "+4.0 × 10⁻⁸ C နှင့် -3.0 × 10⁻⁸ C point charge နှစ်ခုကို 1 m ဝေးထားသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "charge နှစ်ခုကြားအလယ် P နေရာရှိ electric potential ကို ရှာပါ。"
+      },
+      {
+        "label": "ii",
+        "text": "+3 × 10⁻⁹ C charge ကို infinity မှ P သို့သယ်ယူရာတွင် လုပ်ဆောင်သော work ကို ရှာပါ。"
+      }
+    ]
+  },
+  "254": {
+    "statement": "A နှင့် B အမှတ်များသည် +5.0 × 10⁻⁹ C charge မှ အသီးသီး 0.5 m နှင့် 1 m အကွာတွင်ရှိသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "A နှင့် B အကြား electric potential difference ကို ရှာပါ。"
+      },
+      {
+        "label": "ii",
+        "text": "+2.0 × 10⁻⁹ C charge ကို B မှ A သို့သယ်ယူရာတွင် လုပ်ဆောင်သော work ကို ရှာပါ。"
+      }
+    ]
+  },
+  "255": {
+    "statement": "uranium nucleus၏ charge 92e ဖြစ်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "nucleus မှ 10⁻¹⁰ m အကွာရှိ electric field intensity၏ direction နှင့် magnitude ကို ရှာပါ。"
+      },
+      {
+        "label": "ii",
+        "text": "ထိုနေရာရှိ electron ပေါ်သက်ရောက်သော force၏ direction နှင့် magnitude ကို ရှာပါ。"
+      },
+      {
+        "label": "iii",
+        "text": "nucleusကြောင့်ဖြစ်ပေါ်သော ထိုနေရာ၏ electric potential ကို ရှာပါ。"
+      }
+    ]
+  },
+  "256": {
+    "statement": "point charge မှ အကွာအဝေးအချို့ရှိ point တစ်ခု၏ electric potential 300 V၊ electric field intensity magnitude 100 N C⁻¹ ဖြစ်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "ထို pointသည် charge မှ မည်မျှဝေးသနည်း။"
+      },
+      {
+        "label": "ii",
+        "text": "charge၏ magnitude ကို ရှာပါ。"
+      }
+    ]
+  },
+  "257": {
+    "statement": "ပေးထားသောပုံရှိ P နေရာ၏ total electric potential ကို ရှာပါ။ Q၏ တန်ဖိုးသည် +5.0 × 10⁻⁹ C ဖြစ်သည်။",
+    "parts": []
+  },
+  "258": {
+    "statement": "200 V equipotential surface တစ်ခုပေါ်ရှိ point တစ်ခုမှ အခြား point တစ်ခုသို့ +1.6 × 10⁻¹⁹ C charge ကို ရွေ့ရာတွင် မည်မျှ work လုပ်မည်နည်း။",
+    "parts": []
+  },
+  "259": {
+    "statement": "point charge အတွက် electric lines of force သည် equipotential surfaces ကို မျက်နှာလုံးကျဖြတ်သွားရခြင်းအကြောင်း ရှင်းပြပါ။",
+    "parts": []
+  },
+  "260": {
+    "statement": "+1.5 × 10⁻⁶ C point charge ဝန်းကျင်ရှိ 30 V equipotential surface၏ radius မည်မျှနည်း။",
+    "parts": []
+  },
+  "261": {
+    "statement": "ကမ္ဘာမြေကို electric potential သုညရှိသော body အဖြစ် စဉ်းစားနိုင်ရခြင်းအကြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "262": {
+    "statement": "charged conductor ကို earth သို့ဆက်ထားပါက conductor၏ electric potential မည်သို့ဖြစ်မည်နည်း။",
+    "parts": []
+  },
+  "263": {
+    "statement": "equal magnitude charge နှင့် opposite sign charge ရှိသော parallel plates နှစ်ခုကြား equipotential surfaces ကို ဆွဲပြပါ။",
+    "parts": []
+  },
+  "264": {
+    "statement": "equal magnitude နှင့် opposite sign charge ရှိသော parallel metal plates နှစ်ခုကြားတွင် electron တစ်ခုထားပါက electron၏ motion direction မည်သို့ဖြစ်မည်နည်း။ electric force ဖြင့် electron ပေါ် work လုပ်နိုင်သလား။",
+    "parts": []
+  },
+  "265": {
+    "statement": "electric field intensity အတွက် units N C⁻¹ နှင့် V m⁻¹ သည် တကယ်တမ်း ညီမျှကြောင်း ပြပါ။",
+    "parts": []
+  },
+  "266": {
+    "statement": "6 V battery ကို parallel metal plates နှစ်ခုနှင့် ဆက်ထားသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "platesကြားအကွာအဝေး 5 cm ဖြစ်ပါက platesကြား electric field ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "electric potential နိမ့်သော plate ကို 0 volt ဟုယူဆပါက platesကြားအလယ် point ရှိ electric potential ကို ရှာပါ။"
+      }
+    ]
+  },
+  "267": {
+    "statement": "0.5 cm ဝေးကွာသော parallel metal plates နှစ်ခုကြား electric potential difference 0.5 × 10³ V ဖြစ်သည်။ platesကြားရှိ electron ပေါ်သက်ရောက်သော force ကို ရှာပါ။",
+    "parts": []
+  },
+  "268": {
+    "statement": "6 V battery ကို parallel metal plates နှစ်ခုနှင့် ဆက်ထားသည်။ platesကြား electric field intensity 300 V m⁻¹ ဖြစ်သည်။ negatively charged plate ပေါ်တွင် electron တစ်ခုထားပါက positively charged plate ကို ထိသည့်အခါ electron၏ velocity ကို ရှာပါ။",
+    "parts": []
+  },
+  "269": {
+    "statement": "conductor၏ cross-sectional area ကို charge 6 C ဖြတ်ရာအတွက် 2 s ကြာသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "conductorအတွင်းဖြတ်သွားသော current ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "1 s အတွင်းထို area ကို ဖြတ်သွားသော electron အရေအတွက်ကို ရှာပါ။"
+      }
+    ]
+  },
+  "270": {
+    "statement": "resistance 20 Ω ရှိ conductor တစ်လုံးကြား 4 A current ကို 5 min ဖြတ်သွားသည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "conductor၏ cross-sectional area ကို ဖြတ်သွားသော charge မည်မျှနည်း။"
+      },
+      {
+        "label": "ii",
+        "text": "ထို area ကို ဖြတ်သွားသော electron အရေအတွက် မည်မျှနည်း။"
+      }
+    ]
+  },
+  "271": {
+    "statement": "conductor အတွင်း electric current ကို မပျက်မကွဲ ဖြတ်သွားစေရန် မည်သို့လုပ်နိုင်သနည်း။",
+    "parts": []
+  },
+  "272": {
+    "statement": "",
+    "parts": [
+      {
+        "label": "a",
+        "text": "Ohm's law ကို ရေးပြပါ。"
+      },
+      {
+        "label": "b",
+        "text": "Ohm's law အသုံးပြု၍ conductor၏ resistance ကို သတ်မှတ်ပါ。"
+      },
+      {
+        "label": "c",
+        "text": "conductor၏ resistivity ဆိုသည်မည်နည်း။ resistivity၏ unit ကို ရေးပါ。"
+      }
+    ]
+  },
+  "273": {
+    "statement": "အောက်ပါတို့မှ အဖြေမှန်ကို ရွေးပါ။ electric iron သည် 120 V power source သို့ဆက်လျှင် 15 A current ရှုတ်သည်။ ၎င်း၏ resistance တန်ဖိုးသည် (A) 0.125 Ω (B) 8 Ω (C) 16 Ω (D) 1800 Ω ဖြစ်သည်။",
+    "parts": []
+  },
+  "274": {
+    "statement": "conductor ၏ ends ကြား potential difference 12 V ဖြစ်လျှင် 2 A current ဖြတ်သွားသည်။ potential difference ကို 3 V သို့လျှော့ပါက current၏ တန်ဖိုး မည်မျှပြောင်းလဲမည်နည်း။",
+    "parts": []
+  },
+  "275": {
+    "statement": "rectangular silver slab၏ dimensions 1 cm × 1 cm × 100 cm ဖြစ်သည်။ square surfaces နှစ်ဖက်ကြား resistance ကို ရှာပါ။ silver၏ resistivity 1.62 × 10⁻⁸ Ω m ဖြစ်သည်။",
+    "parts": []
+  },
+  "276": {
+    "statement": "tungsten wire အရှည် 100 m၊ diameter 2 mm၊ resistivity 4.8 × 10⁻⁸ Ω m ဖြစ်သည်။ resistance ကို ရှာပါ။",
+    "parts": []
+  },
+  "277": {
+    "statement": "အရှည် 2 m ရှိ silver wire ၏ resistance 0.5 Ω ဖြစ်စေရန် ၎င်း၏ diameter မည်မျှဖြစ်ရမည်နည်း။ silver၏ resistivity 1.62 × 10⁻⁸ Ω m ဖြစ်သည်။",
+    "parts": []
+  },
+  "278": {
+    "statement": "အရှည်တူ copper wire နှင့် manganin (copper, manganese နှင့် nickel alloy) wire နှစ်ခု၏ resistance တူသည်။ မည်သည့် wire ပိုထူမည်နည်း။ (Hint: manganin၏ resistivity သည် copper၏ resistivity ထက်ကြီးသည်)",
+    "parts": []
+  },
+  "279": {
+    "statement": "copper pieces သုံးခု၏ အရှည်နှင့် cross-sectional area ကို l and A၊ l and A၊ 2l and A/2၊ l/2 and 2A ဟုထားသည်။ မည်သည့် piece၏ resistance အနည်းဆုံးနည်း။ ရှင်းပြပါ။",
+    "parts": []
+  },
+  "280": {
+    "statement": "wire၏ အရှည်ကိုနှစ်ဆတိုးပြီး diameter ကိုတဝက်လျှော့ပါက resistanceသည် မူလအတိုင်း ရှိမည်လား။",
+    "parts": []
+  },
+  "281": {
+    "statement": "wire ကို မူလအရှည်၏နှစ်ဆအရှည်သို့ stretch လုပ်ပါက resistivity နှင့် resistance မည်သို့ပြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "282": {
+    "statement": "10 Ω ရှိ wire ကို မူလအရှည်၏ နှစ်ဆအရှည်သို့ stretch လုပ်သည်။ wire၏ resistivity နှင့် density မပြောင်းပါက stretch ပြီးနောက် resistance ကို ရှာပါ။",
+    "parts": []
+  },
+  "283": {
+    "statement": "",
+    "parts": [
+      {
+        "label": "i",
+        "text": "အရှည် 100 m၊ resistivity 1.62 × 10⁻⁸ Ω m၊ radius 1 mm ရှိ silver wire၏ resistance ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "radius ကို နှစ်ဆအရွယ်ထား၍ silver mass တူညီသော ဒုတိယ wire၏ resistance ကို ရှာပါ။"
+      }
+    ]
+  },
+  "284": {
+    "statement": "copper wire နှင့် silver wire တို့၏ အရှည်တူပြီး endsကြား potential difference တူသည်။ wire နှစ်ခုစီတွင် current တူပါက wire နှစ်ခု၏ radius အချိုးကို ရှာပါ။ copper၏ resistivity 1.72 × 10⁻⁸ Ω m၊ silver၏ resistivity 1.62 × 10⁻⁸ Ω m ဖြစ်သည်။",
+    "parts": []
+  },
+  "285": {
+    "statement": "platinum resistance thermometer ကို 0 ℃ ရှိ ice-water mixture တွင်ထည့်ပါက resistance 10 Ω ဖြစ်သည်။ မသိသော temperature ရှိ furnace တွင်ထည့်ပါက resistance 100 Ω ဖြစ်သည်။ platinum၏ temperature coefficient 0.0036 ℃⁻¹ ဖြစ်ပါက furnace၏ temperature ကို ရှာပါ။",
+    "parts": []
+  },
+  "286": {
+    "statement": "100 ℃ နှင့် 150 ℃ ရှိ tungsten wire resistance နှိုင်းအချိုး 6/7 ဖြစ်ပါက wire၏ temperature coefficient ကို ရှာပါ။",
+    "parts": []
+  },
+  "287": {
+    "statement": "electric circuit တွင် resistor များကို ဘာကြောင့်အသုံးပြုသနည်း။",
+    "parts": []
+  },
+  "288": {
+    "statement": "resistor အမျိုးအစားနှစ်မျိုးကို ရေးပါ။",
+    "parts": []
+  },
+  "289": {
+    "statement": "variable resistor၏ resistance value ကို 100 Ω မှ 1000 Ω သို့တိုးပါက electric current မည်သို့ပြောင်းမည်နည်း။ variable resistor၏ potential difference ကို constant ထားသည်။",
+    "parts": []
+  },
+  "290": {
+    "statement": "different resistance ရှိ resistor နှစ်လုံး၏ parallel combination ကို battery နှင့်ဆက်ထားပါက မည်သည့် resistor မှာ current ပိုဖြတ်သွားမည်နည်း။",
+    "parts": []
+  },
+  "291": {
+    "statement": "6 Ω resistor သုံးလုံးကို",
+    "parts": [
+      {
+        "label": "i",
+        "text": "series all ပါက equivalent resistance ကို ရှာပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "parallel all ပါက equivalent resistance ကို ရှာပါ။"
+      },
+      {
+        "label": "iii",
+        "text": "resistor နှစ်လုံးကို parallel ဆက်ပြီး ကျန် resistor တစ်လုံးနှင့် series ဆက်ပါက equivalent resistance ကို ရှာပါ。"
+      }
+    ]
+  },
+  "292": {
+    "statement": "1 Ω resistor သုံးလုံးဖြင့် မည်သည့် resistance တန်ဖိုးများ ရရှိနိုင်သနည်း။",
+    "parts": []
+  },
+  "293": {
+    "statement": "10 Ω resistor တစ်လုံးနှင့် 5 Ω resistor နှစ်လုံးအသုံးပြု၍ 20 Ω နှင့် 12.5 Ω resistance မည်သို့ရနိုင်ကြောင်း diagram ဆွဲပြပါ။",
+    "parts": []
+  },
+  "294": {
+    "statement": "solenoid ကို မည်သည့်ကိရိယာအမျိုးအစားများတွင် အသုံးပြုနိုင်သနည်း။",
+    "parts": []
+  },
+  "295": {
+    "statement": "current carrying solenoid ကို bar magnet အဖြစ် ဘာကြောင့်စဉ်းစားနိုင်သနည်း။",
+    "parts": []
+  },
+  "296": {
+    "statement": "current carrying wire အနီးတွင် compass needle ကိုထားပါက deflect ဖြစ်ရခြင်းအကြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "297": {
+    "statement": "current carrying solenoid၏ north pole နှင့် south pole ကို မည်သို့ခွဲခြားသိနိုင်မည်နည်း။",
+    "parts": []
+  },
+  "298": {
+    "statement": "electromagnet အသုံးပြုသော devices သုံးမျိုးကို ရေးပါ။",
+    "parts": []
+  },
+  "299": {
+    "statement": "electromagnet ပါဝင်သော device တစ်ခု၏ diagram ဆွဲပါ။",
+    "parts": []
+  },
+  "300": {
+    "statement": "ammeter၏ shuntသည် resistance အလွန်နိမ့်ရခြင်းအကြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "301": {
+    "statement": "moving coil galvanometer ကို voltmeter အဖြစ်ပြောင်းရန် မည်သို့ပြင်ဆင်ရမည်နည်း။",
+    "parts": []
+  },
+  "302": {
+    "statement": "galvanometer၏ resistance 2 Ω ဖြစ်ပြီး 1 mA current ဖြတ်သွားလျှင် full-scale deflection ဖြစ်သည်။ ၎င်းကို အောက်ပါကိစ္စများအတွက် မည်သို့ပြောင်းလဲမည်နည်း။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "10 A အထိဖတ်နိုင်သော ammeter အဖြစ်ပြောင်းပါ။"
+      },
+      {
+        "label": "ii",
+        "text": "50 V အထိဖတ်နိုင်သော voltmeter အဖြစ်ပြောင်းပါ。"
+      }
+    ]
+  },
+  "303": {
+    "statement": "resistance 20 Ω ရှိ moving-coil galvanometer သည် 5 mA ဖြတ်သွားလျှင် full-scale deflection ဖြစ်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "1 A current အတွက် full-scale deflection ဖြစ်စေရန် ပြင်ဆင်ချက်"
+      },
+      {
+        "label": "ii",
+        "text": "100 V potential difference အတွက် full-scale deflection ဖြစ်စေရန် ပြင်ဆင်ချက်"
+      }
+    ]
+  },
+  "304": {
+    "statement": "moving-coil galvanometer၏ resistance 25 Ω နှင့် full-scale deflection လိုအပ်သော current 0.02 A ဖြစ်သည်။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "5 A အထိဖတ်နိုင်သော ammeter ပြောင်းရန်အသုံးပြုရမည့် resistance"
+      },
+      {
+        "label": "ii",
+        "text": "150 V အထိဖတ်နိုင်သော voltmeter ပြောင်းရန်အသုံးပြုရမည့် resistance"
+      }
+    ]
+  },
+  "305": {
+    "statement": "positive hole ဆိုသည်မှာ အဘယ်နည်း။",
+    "parts": []
+  },
+  "306": {
+    "statement": "normal temperature ရှိ pure semiconductor၏ conductivity မကောင်းရခြင်းအကြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "307": {
+    "statement": "pure semiconductor၏ electrical conductivity ကို မည်သို့တိုးစေနိုင်သနည်း။",
+    "parts": []
+  },
+  "308": {
+    "statement": "pure semiconductor၏ electrical conductivity ကို မည်သို့တိုးစေနိုင်သနည်း。",
+    "parts": []
+  },
+  "309": {
+    "statement": "n-type semiconductor နှင့် p-type semiconductor ကို မည်သို့ရရှိနိုင်ကြောင်း ရှင်းပြပါ။ အထက် semiconductor များရှိ majority carriers မည်သို့နည်း။",
+    "parts": []
+  },
+  "310": {
+    "statement": "p-n junction diode၏ construction ကို ဖော်ပြပါ။",
+    "parts": []
+  },
+  "311": {
+    "statement": "battery မချိတ်ထားသော p-n junction၏ anode နှင့် cathode တို့သည် electric potential တူမလား။",
+    "parts": []
+  },
+  "312": {
+    "statement": "forward biased နှင့် reverse biased ဆိုသည် မည်သို့နည်း။ circuit diagram အသုံးပြု၍ ရှင်းပြပါ။",
+    "parts": []
+  },
+  "313": {
+    "statement": "rectifier ကို မည်သည့် devices တွင်အသုံးပြုသနည်း။",
+    "parts": []
+  },
+  "314": {
+    "statement": "diode များကို rectifier အဖြစ် ဘာကြောင့်အသုံးပြုနိုင်သနည်း။",
+    "parts": []
+  },
+  "315": {
+    "statement": "full-wave rectifier၏ input နှင့် output waveforms ကိုပြသော diagrams ဆွဲပါ။",
+    "parts": []
+  },
+  "316": {
+    "statement": "half-wave နှင့် full-wave rectification တို့ကို ခွဲခြားပြပါ။",
+    "parts": []
+  },
+  "317": {
+    "statement": "transistor အမျိုးအစားနှစ်မျိုးကို ရေးပါ။",
+    "parts": []
+  },
+  "318": {
+    "statement": "transistorတွင် electrode မည်မျှရှိသနည်း။ မည်သည့်အမည်များဖြင့်ခေါ်သနည်း။",
+    "parts": []
+  },
+  "319": {
+    "statement": "transistor ကို current amplifier အဖြစ်လည်းကောင်း power amplifier အဖြစ်လည်းကောင်း မည်သို့အသုံးပြုနိုင်ကြောင်း ရှင်းပြပါ။",
+    "parts": []
+  },
+  "320": {
+    "statement": "transistor biasing circuit တွင် base current I_B သည် I_C နှင့် I_E နှင့် နှိုင်းလျှင် အဘယ်ကြောင့်အလွန်သေးငယ်သနည်း။",
+    "parts": []
+  },
+  "321": {
+    "statement": "75₁₀ ကို binary number သို့ပြောင်းပါ။",
+    "parts": []
+  },
+  "322": {
+    "statement": "decimal fraction 12.75₁₀ ကို ၎င်းနှင့်ညီသော binary fraction သို့ပြောင်းပါ。",
+    "parts": []
+  },
+  "323": {
+    "statement": "binary 110100₂ ကို decimal equivalent သို့ပြောင်းပါ။",
+    "parts": []
+  },
+  "324": {
+    "statement": "binary fraction (111011.101)₂ ကို decimal fraction သို့ပြောင်းပါ။",
+    "parts": []
+  },
+  "325": {
+    "statement": "x-ray၏ အသုံးပြုမှုများကို ရေးပါ。",
+    "parts": []
+  },
+  "326": {
+    "statement": "အလင်းနှင့် x-ray တို့၏ တူညီချက်နှင့် ကွာခြားချက်ကို ရေးပြပါ。",
+    "parts": []
+  },
+  "327": {
+    "statement": "electromagnetic spectrum အတွင်း X-ray များသည် ခန့်မှန်းမည်သည့် wavelength region တွင်ရှိသနည်း။ X-ray photon၏ maximum energy ကို ရှာပါ。",
+    "parts": []
+  },
+  "328": {
+    "statement": "X-ray ကို မည်သို့ရရှိသည်နည်း။",
+    "parts": []
+  },
+  "329": {
+    "statement": "characteristic X-ray နှင့် continuous X-ray ကို ရှင်းပြပါ。",
+    "parts": []
+  },
+  "330": {
+    "statement": "X-ray၏ properties ကို ရေးပြပါ။",
+    "parts": []
+  },
+  "331": {
+    "statement": "nucleus တစ်ဝိုက်လှည့်ပတ်နေသော electron သည် nucleus အတွင်း မပျက်မကွက် ရောက်သွားရခြင်းအကြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "332": {
+    "statement": "atom တစ်ခုသည် radiation ကို မည်သည့်အချိန်တွင်ထုတ်လွှတ်သနည်း။",
+    "parts": []
+  },
+  "333": {
+    "statement": "hydrogen atom သည် n = 3 state မှ n = 1 state သို့ transition လုပ်သောအခါ photon ထုတ်လွှတ်သည်။ ထုတ်လွှတ်သော photon၏ energy ကို electron volt ဖြင့်၊ frequency နှင့် wavelength ကို ရှာပါ။ (h = 6.626 × 10⁻³⁴ J s)",
+    "parts": []
+  },
+  "334": {
+    "statement": "n = 5 energy level ရှိ excited hydrogen atom၏ electron သည် n = 2 level သို့ transition လုပ်သည်။ emitted photon၏ wavelength ကို ရှာပါ။ ထို wavelength သည် visible region တွင်ရှိသလား။",
+    "parts": []
+  },
+  "335": {
+    "statement": "photonသည် electric charge မရှိရခြင်းအကြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "336": {
+    "statement": "photoelectric currentသည် incident light၏ intensity ကို မည်သို့ dependent ဖြစ်သနည်း။",
+    "parts": []
+  },
+  "337": {
+    "statement": "wavelength 550 nm ရှိ light ကို metal surface တစ်ခုပေါ်သို့ incidence လုပ်သည်။ light အတွင်းရှိ photon၏ energy ကို ရှာပါ。",
+    "parts": []
+  },
+  "338": {
+    "statement": "အောက်ပါ elements များ၏ mass number နှင့် atomic number မည်သို့နည်း။",
+    "parts": [
+      {
+        "label": "i",
+        "text": "²⁰⁶₈₂Pb"
+      },
+      {
+        "label": "ii",
+        "text": "²³⁵₉₂U"
+      },
+      {
+        "label": "iii",
+        "text": "²³⁸₉₂U"
+      }
+    ]
+  },
+  "339": {
+    "statement": "Hubble’s law ကို ဘယ်အတွက်အသုံးပြုသနည်း။",
+    "parts": []
+  },
+  "340": {
+    "statement": "ကမ္ဘာမြေမှ အချို့ cluster၏ velocity ကို v = 10³ km s⁻¹ ဟုတိုင်းတာသည်။ ကမ္ဘာမြေမှ မည်မျှအကွာဝေးသနည်း။ H₀ = 72 km s⁻¹ (Mpc)⁻¹၊ 1 Mpc = 3.08 × 10¹⁹ km ဟုယူဆပါ။",
+    "parts": []
+  },
+  "341": {
+    "statement": "Hubble’s law အသုံးမဝင်သော အခြေအနေများမည်သို့နည်း။",
+    "parts": []
+  },
+  "342": {
+    "statement": "Hubble’s law သည် အဘယ်ကြောင့်အလွန်အရေးကြီးသနည်း။",
+    "parts": []
+  },
+  "343": {
+    "statement": "Hubble’s constant မသေချာရခြင်းအကြောင်းမည်နည်း။",
+    "parts": []
+  },
+  "344": {
+    "statement": "celestial objects များ၏ distance နှင့် recession velocity data set ကို အောက်တွင်ပေးထားသည်။ ပေးထားသော data ဖြင့် graph ပုံစံဆွဲပါ။ graph၏ သဘောသဘာဝမည်သို့နည်း။ graph၏ slope ကိုရှာပြီး universe၏ age ကိုခန့်မှန်းပါ။ graphနှင့်ဆက်စပ်သော သက်ဆိုင်ရာ commentများပေးပါ။",
+    "parts": []
+  }
+}

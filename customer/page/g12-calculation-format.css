@@ -108,6 +108,13 @@
   padding-top: 12px;
 }
 
+.g12-calculation-card .problem-answer {
+  margin-top: 0;
+  padding: 12px 0 0;
+  border-radius: 0;
+  background: transparent;
+}
+
 .g12-calculation-card .question-translation {
   margin: 0 0 8px;
 }
@@ -232,7 +239,7 @@
 .g12-calculation-card .equation-lines {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: max-content 1.35em minmax(max-content, 1fr);
+  grid-template-columns: max-content 1.35em minmax(0, 1fr);
   justify-content: center;
   align-items: baseline;
   column-gap: 0;
