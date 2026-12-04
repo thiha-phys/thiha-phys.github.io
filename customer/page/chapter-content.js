@@ -329,7 +329,7 @@ function groupEquationParagraphs(paragraphs) {
 
 function appendParagraphs(container, paragraphs, separateSubquestions = false, paragraphTranslations = []) {
     const contentParagraphs = separateSubquestions ? groupEquationParagraphs(paragraphs) : paragraphs;
-    contentParagraphs.forEach((parts, index) => {
+    contentParagraphs.forEach((parts) => {
         const paragraph = document.createElement('p');
         appendParts(paragraph, parts);
         if (separateSubquestions) {
@@ -337,15 +337,23 @@ function appendParagraphs(container, paragraphs, separateSubquestions = false, p
             appendNumberedParagraph(container, paragraph);
         } else {
             container.append(paragraph);
-            const translation = paragraphTranslations[index];
-            if (translation) {
-                const translatedParagraph = document.createElement('p');
-                translatedParagraph.className = 'definition-translation';
-                appendParts(translatedParagraph, translation);
-                container.append(translatedParagraph);
-            }
         }
     });
+    if (!separateSubquestions) {
+        const translations = paragraphTranslations
+            .filter((translation) => typeof translation === 'string' && translation.trim());
+        if (translations.length) {
+            const translatedParagraph = document.createElement('p');
+            translatedParagraph.className = 'definition-translation';
+            translations.forEach((translation, index) => {
+                if (index) {
+                    translatedParagraph.append(document.createTextNode(' '));
+                }
+                appendParts(translatedParagraph, translation.trim());
+            });
+            container.append(translatedParagraph);
+        }
+    }
 }
 
 function renderMath() {
