@@ -20,6 +20,7 @@ const categoryOptions = {
     12: [['objectives', 'Objective questions'], ['calculations', 'Calculations'], ['short_questions', 'Short questions'], ['definitions', 'Definitions'], ['old_questions', 'Old questions']]
 };
 const categoryLabels = Object.fromEntries(Object.values(categoryOptions).flat());
+const customerPageBase = 'https://customer-three-kappa.vercel.app/page/';
 let editingRow = null;
 let initialContentFields = {};
 let loadedRows = [];
@@ -156,54 +157,264 @@ function addObjectiveFields(kind, content = {}) {
     contentFields.append(hint);
 }
 
-function addSolutionLine(value = '') {
+function addSolutionLine(value = '', options = {}) {
     const line = element('div', 'line-row');
     const input = element('input');
     input.type = 'text';
     input.value = value;
     input.placeholder = `Solution line ${contentFields.querySelectorAll('[data-solution-line]').length + 1}`;
     input.dataset.solutionLine = 'true';
+    if (options.protectedLine) {
+        input.readOnly = true;
+        input.title = 'This formula line is read-only to preserve its MathML formatting.';
+    }
     const remove = element('button', 'secondary', 'Remove');
     remove.type = 'button';
+    remove.disabled = Boolean(options.formatted);
     remove.addEventListener('click', () => line.remove());
     line.append(input, remove);
     return line;
 }
 
-function htmlToLines(html, selector) {
+function getHtmlLineInfo(html, selector) {
     const template = document.createElement('template');
     template.innerHTML = String(html || '');
     const selected = template.content.querySelector(selector);
-    if (!selected) return '';
-    selected.querySelectorAll('br').forEach((node) => node.replaceWith('\n'));
-    selected.querySelectorAll('p,div,li').forEach((node) => node.append('\n'));
-    return (selected.textContent || '').split(/\r?\n/).map((line) => line.trim()).filter(Boolean).join('\n');
+    if (!selected) return { template, lines: [], points: [] };
+
+    let text = '';
+    const points = [];
+    const appendBoundary = () => {
+        text += '\n';
+        points.push(null);
+    };
+    const visit = (node, isRoot = false) => {
+        if (node.nodeType === 3) {
+            for (let offset = 0; offset < node.data.length; offset += 1) {
+                text += node.data[offset];
+                points.push({ node, offset });
+            }
+            return;
+        }
+        if (node.nodeType !== 1) return;
+        const tag = node.tagName.toLowerCase();
+        if (tag === 'br') {
+            appendBoundary();
+            return;
+        }
+        if (tag === 'script' || tag === 'style') return;
+        node.childNodes.forEach((child) => visit(child));
+        if (!isRoot && ['p', 'div', 'li'].includes(tag)) appendBoundary();
+    };
+    visit(selected, true);
+
+    const lines = [];
+    const addLine = (end) => {
+        const value = text.slice(start, end);
+        const trimmed = value.trim();
+        if (!trimmed) return;
+        const lineStart = start + value.length - value.trimStart().length;
+        const lineEnd = end - (value.length - value.trimEnd().length);
+        const hasFormula = points.slice(lineStart, lineEnd).some((point) =>
+            point?.node.parentElement?.closest('math, .equation, .equation-lines'));
+        lines.push({ text: trimmed, start: lineStart, end: lineEnd, hasFormula });
+    };
+    let start = 0;
+    const lineBreak = /\r?\n/g;
+    let match;
+    while ((match = lineBreak.exec(text))) {
+        addLine(match.index);
+        start = lineBreak.lastIndex;
+    }
+    addLine(text.length);
+    return { template, lines, points };
+}
+
+function htmlToLines(html, selector) {
+    return getHtmlLineInfo(html, selector).lines.map((line) => line.text).join('\n');
+}
+
+function customerCalculationPreviewDocument(html) {
+    const template = document.createElement('template');
+    template.innerHTML = String(html || '');
+    template.content.querySelectorAll('script,style,iframe,object,embed,form,link,meta,base')
+        .forEach((node) => node.remove());
+    template.content.querySelectorAll('*').forEach((node) => {
+        [...node.attributes].forEach((attribute) => {
+            const name = attribute.name.toLowerCase();
+            const value = attribute.value.trim().toLowerCase();
+            if (name.startsWith('on') || name === 'srcdoc' ||
+                (['href', 'src', 'xlink:href'].includes(name) && value.startsWith('javascript:'))) {
+                node.removeAttribute(attribute.name);
+            }
+        });
+    });
+    return `<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<base href="${customerPageBase}">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="calculation.css">
+<link rel="stylesheet" href="g12-calculation-format.css">
+<style>html,body{margin:0;padding:0;background:#f7f9fc} .problem-list-container{padding:8px}</style>
+<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']]}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<main class="problem-list-container">${template.innerHTML}</main>
+<script src="g12-calculation-layout.js?phase=prepare"></script>
+<script src="calculation-format.js"></script>
+<script src="g12-calculation-layout.js?phase=finish"></script>
+<script>
+const reportHeight=()=>parent.postMessage({type:'customer-calculation-preview-height',height:document.documentElement.scrollHeight},'*');
+window.addEventListener('load',()=>{const typeset=window.MathJax?.typesetPromise;if(typeset)typeset.call(window.MathJax,[document.body]).then(reportHeight).catch(reportHeight);else reportHeight();});
+if(window.ResizeObserver)new ResizeObserver(reportHeight).observe(document.body);
+setTimeout(reportHeight,300);
+</script>
+</body>
+</html>`;
+}
+
+function makeCustomerCalculationPreview(html, title) {
+    const preview = element('details', 'customer-preview');
+    const summary = element('summary', '', 'Customer app မှာ ပြသပုံကို ကြည့်ရန်');
+    const status = element('p', 'field-note', 'Customer app ရဲ့ format အတိုင်း preview ပြထားပါတယ်။');
+    status.dataset.previewStatus = 'true';
+    const frame = element('iframe', 'customer-preview-frame');
+    frame.title = `Customer app preview: ${title}`;
+    frame.loading = 'lazy';
+    frame.setAttribute('sandbox', 'allow-scripts');
+    frame.dataset.calculationPreview = 'true';
+    frame.srcdoc = customerCalculationPreviewDocument(html);
+    preview.append(summary, status, frame);
+    return preview;
+}
+
+function textPointAt(points, position, affinity) {
+    const step = affinity === 'right' ? 1 : -1;
+    let index = affinity === 'right' ? position : position - 1;
+    for (; index >= 0 && index < points.length; index += step) {
+        const point = points[index];
+        if (point) return { node: point.node, offset: point.offset + (affinity === 'left' ? 1 : 0) };
+    }
+    return null;
+}
+
+function replaceHtmlLines(html, selector, nextLines) {
+    const info = getHtmlLineInfo(html, selector);
+    const lines = nextLines.map((line) => String(line).trim()).filter(Boolean);
+    if (lines.length !== info.lines.length) {
+        throw new Error('ဤ formatted calculation တွင် စာကြောင်းအရေအတွက်ကို မပြောင်းဘဲ ပြင်ဆင်ပါ။ မူရင်း format ကို မပြောင်းလဲထားပါ။');
+    }
+
+    for (let index = info.lines.length - 1; index >= 0; index -= 1) {
+        const current = info.lines[index];
+        const replacement = lines[index];
+        if (current.text === replacement) continue;
+        if (current.hasFormula) {
+            throw new Error('Equation ပါသော စာကြောင်းကို ဤနေရာမှ မပြင်နိုင်ပါ။ မူရင်း equation format ကို မပြောင်းလဲထားပါ။');
+        }
+
+        let prefix = 0;
+        while (prefix < current.text.length && prefix < replacement.length &&
+            current.text[prefix] === replacement[prefix]) prefix += 1;
+        let suffix = 0;
+        while (suffix < current.text.length - prefix && suffix < replacement.length - prefix &&
+            current.text[current.text.length - 1 - suffix] === replacement[replacement.length - 1 - suffix]) {
+            suffix += 1;
+        }
+
+        const start = current.start + prefix;
+        const end = current.end - suffix;
+        const startAffinity = start === end && start === current.end ? 'left' : 'right';
+        const startPoint = textPointAt(info.points, start, startAffinity)
+            || textPointAt(info.points, start, startAffinity === 'right' ? 'left' : 'right');
+        const endPoint = start === end ? startPoint : textPointAt(info.points, end, 'left');
+        if (!startPoint || !endPoint) {
+            throw new Error('Formatted calculation စာသားကို မဖတ်နိုင်ပါ။ မူရင်း content ကို မပြောင်းလဲထားပါ။');
+        }
+
+        const ownerDocument = info.template.content.ownerDocument;
+        const range = ownerDocument.createRange();
+        range.setStart(startPoint.node, startPoint.offset);
+        range.setEnd(endPoint.node, endPoint.offset);
+        range.deleteContents();
+        const insertedText = replacement.slice(prefix, replacement.length - suffix);
+        if (insertedText) range.insertNode(ownerDocument.createTextNode(insertedText));
+    }
+    return info.template.innerHTML;
 }
 
 function calculationFields(content, row) {
     let question = content.question || '';
     let solution = Array.isArray(content.solution) ? content.solution
         : content.solution == null ? [] : String(content.solution).split(/\r?\n/);
+    const questionSelector = '.problem-question, .problem-content > p, .problem-card p';
+    const answerSelector = '.problem-answer, .problem-content details > div';
+    const questionInfo = content.html ? getHtmlLineInfo(content.html, questionSelector) : null;
+    const answerInfo = content.html ? getHtmlLineInfo(content.html, answerSelector) : null;
     if (content.html) {
-        question ||= htmlToLines(content.html, '.problem-question, .problem-content > p, .problem-card p');
+        question ||= questionInfo.lines.map((line) => line.text).join('\n');
         if (!solution.length) {
-            const answer = htmlToLines(content.html, '.problem-answer, .problem-content details > div');
-            solution = answer ? answer.split('\n') : [];
+            solution = answerInfo.lines.map((line) => line.text);
         }
     }
     question ||= row?.title || '';
+    if (content.html) {
+        contentFields.append(element('p', 'field-note',
+            'ဤ calculation ၏ MathML နှင့် card format ကို ထိန်းသိမ်းရန် စာကြောင်းအရေအတွက်ကို မပြောင်းပါနှင့်။ Equation ပါသော line များကို ပြင်၍မရပါ။'));
+    }
     const questionField = makeField('Question', question, {
         field: 'calculation-question', multiline: true, rows: 3, required: true
     });
     const solutionLabel = element('div', 'solution-editor');
     const heading = element('strong', '', 'Solution steps');
     const lines = element('div', 'solution-lines');
-    (solution.length ? solution : ['']).forEach((line) => lines.append(addSolutionLine(line)));
+    (solution.length ? solution : ['']).forEach((line, index) => lines.append(addSolutionLine(line, {
+        formatted: Boolean(content.html),
+        protectedLine: Boolean(answerInfo?.lines[index]?.hasFormula)
+    })));
     const add = element('button', 'secondary', 'Add line');
     add.type = 'button';
+    add.disabled = Boolean(content.html);
     add.addEventListener('click', () => lines.append(addSolutionLine()));
     solutionLabel.append(heading, lines, add);
     contentFields.append(questionField, solutionLabel);
+    if (content.html && String(row?.grade) === '12') {
+        const preview = makeCustomerCalculationPreview(content.html, row?.title || 'Calculation');
+        const frame = preview.querySelector('[data-calculation-preview]');
+        const status = preview.querySelector('[data-preview-status]');
+        const refreshPreview = () => {
+            try {
+                let html = content.html;
+                const updatedQuestion = questionField.querySelector('textarea').value.trim();
+                const updatedSolution = [...lines.querySelectorAll('[data-solution-line]')]
+                    .map((line) => line.value.trim());
+                if (updatedQuestion !== question) {
+                    html = replaceHtmlLines(html, questionSelector, updatedQuestion.split(/\r?\n/));
+                }
+                if (updatedSolution.join('\n') !== solution.join('\n')) {
+                    html = replaceHtmlLines(html, answerSelector, updatedSolution);
+                }
+                frame.srcdoc = customerCalculationPreviewDocument(html);
+                status.textContent = 'လက်ရှိ editor ထဲက စာသားအပြောင်းအလဲပါဝင်သည့် preview ဖြစ်ပါတယ်။';
+                status.classList.remove('is-error');
+            } catch (error) {
+                status.textContent = error.message;
+                status.classList.add('is-error');
+            }
+        };
+        questionField.querySelector('textarea').addEventListener('change', refreshPreview);
+        lines.querySelectorAll('[data-solution-line]').forEach((line) =>
+            line.addEventListener('change', refreshPreview));
+        contentFields.append(preview);
+    }
+    return {
+        question: getField('calculation-question')?.value || '',
+        solution: [...contentFields.querySelectorAll('[data-solution-line]')].map((line) => line.value).join('\n'),
+        htmlBacked: Boolean(content.html)
+    };
 }
 
 function addQuestionGroup(groupsHost, key, questions = []) {
@@ -377,11 +588,7 @@ function buildContentFields(row = {}) {
         return;
     }
     if (type === 'calculations') {
-        calculationFields(content, row);
-        initialContentFields = {
-            question: getField('calculation-question')?.value || '',
-            solution: [...contentFields.querySelectorAll('[data-solution-line]')].map((line) => line.value).join('\n')
-        };
+        initialContentFields = calculationFields(content, row);
         return;
     }
     if (type === 'old_questions') {
@@ -617,18 +824,23 @@ function createContent() {
         if (!english.trim() && !myanmar.trim()) throw new Error('English သို့မဟုတ် Myanmar အဓိပ္ပာယ် အနည်းဆုံးတစ်ခု ဖြည့်ပါ။');
         if (initialContentFields.hasParagraphTranslations) {
             const englishParagraphs = textToParagraphs(english).filter((paragraph) => paragraph[0].text !== '');
-            const translationLines = myanmar.trim() ? myanmar.split(/\r?\n/) : [];
-            if (translationLines.length && translationLines.length !== englishParagraphs.length) {
-                throw new Error('Grade 12 တွင် English စာပိုဒ်တစ်ပိုဒ်စီအတွက် မြန်မာစာတစ်ကြောင်းစီ ထားပါ။ ဘာသာပြန်မရှိသည့်နေရာကို လိုင်းလွတ်ထားပါ။');
-            }
-            if (english !== initialContentFields.english) {
+            const englishChanged = english !== initialContentFields.english;
+            const translationsChanged = myanmar !== initialContentFields.myanmar;
+            const expectedParagraphs = englishChanged
+                ? englishParagraphs.length
+                : Array.isArray(content.paragraphs) ? content.paragraphs.length : englishParagraphs.length;
+            if (englishChanged) {
                 content.paragraphs = englishParagraphs;
             }
-            if (myanmar !== initialContentFields.myanmar ||
+            if (translationsChanged || englishChanged ||
                 !Array.isArray(content.paragraphTranslations) || !content.paragraphTranslations.some(Boolean)) {
+                const translationLines = myanmar === '' ? [] : myanmar.split(/\r?\n/);
+                if (translationLines.length && translationLines.length !== expectedParagraphs) {
+                    throw new Error('Grade 12 တွင် English စာပိုဒ်တစ်ပိုဒ်စီအတွက် မြန်မာစာတစ်ကြောင်းစီ ထားပါ။ ဘာသာပြန်မရှိသည့်နေရာကို လိုင်းလွတ်ထားပါ။');
+                }
                 content.paragraphTranslations = translationLines.length
                     ? translationLines.map((translation) => translation.trim() || null)
-                    : Array(englishParagraphs.length).fill(null);
+                    : Array(expectedParagraphs).fill(null);
             }
             return content;
         }
@@ -688,13 +900,27 @@ function createContent() {
     if (type === 'calculations') {
         const question = getField('calculation-question').value.trim();
         if (!question) throw new Error('မေးခွန်းစာသား ဖြည့်ပါ။');
-        const solution = [...contentFields.querySelectorAll('[data-solution-line]')]
-            .map((line) => line.value.trim()).filter(Boolean);
+        const solutionLines = [...contentFields.querySelectorAll('[data-solution-line]')]
+            .map((line) => line.value.trim());
+        if (initialContentFields.htmlBacked && solutionLines.some((line) => !line)) {
+            throw new Error('Formatted calculation တွင် solution line ကို အလွတ်မထားပါနှင့်။ မူရင်း format ကို မပြောင်းလဲထားပါ။');
+        }
+        const solution = initialContentFields.htmlBacked ? solutionLines : solutionLines.filter(Boolean);
         const currentSolution = solution.join('\n');
         if (question !== initialContentFields.question || currentSolution !== initialContentFields.solution) {
-            delete content.html;
-            content.question = question;
-            content.solution = solution;
+            if (initialContentFields.htmlBacked) {
+                const questionSelector = '.problem-question, .problem-content > p, .problem-card p';
+                const answerSelector = '.problem-answer, .problem-content details > div';
+                if (question !== initialContentFields.question) {
+                    content.html = replaceHtmlLines(content.html, questionSelector, question.split(/\r?\n/));
+                }
+                if (currentSolution !== initialContentFields.solution) {
+                    content.html = replaceHtmlLines(content.html, answerSelector, solution);
+                }
+            } else {
+                content.question = question;
+                content.solution = solution;
+            }
         }
         return content;
     }
@@ -759,6 +985,14 @@ editor.addEventListener('submit', async (event) => {
         saveButton.disabled = false;
         saveButton.textContent = 'Save content';
     }
+});
+
+window.addEventListener('message', (event) => {
+    const frame = contentFields.querySelector('[data-calculation-preview]');
+    if (event.source !== frame?.contentWindow ||
+        event.data?.type !== 'customer-calculation-preview-height') return;
+    const height = Number(event.data.height);
+    if (Number.isFinite(height)) frame.style.height = `${Math.max(320, Math.min(height, 1400))}px`;
 });
 
 rebuildCategories();
