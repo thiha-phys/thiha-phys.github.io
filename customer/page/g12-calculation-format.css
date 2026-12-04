@@ -23,6 +23,62 @@
   font-family: 'Pyidaungsu', Arial, sans-serif;
 }
 
+.chapter-content-card.problem-card.g12-short-question-card {
+  padding: clamp(16px, 4vw, 24px);
+  border: 1px solid #e5ebf4;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(31, 53, 86, .055);
+  color: #253750;
+  font-family: 'Pyidaungsu', Arial, sans-serif;
+}
+
+#chapter-content-cards:has(> .g12-short-question-card) {
+  display: grid;
+  row-gap: 16px;
+}
+
+.g12-short-question-card .problem-question {
+  color: #1e293b;
+}
+
+.g12-short-question-card .chapter-answer {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.g12-short-question-card .short-answer-source p {
+  margin: 0 0 10px;
+  color: #1e293b;
+  font-size: 14px;
+  line-height: 1.85;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.g12-short-question-card .short-answer-source .numbered-question {
+  grid-template-columns: 34px minmax(0, 1fr);
+  margin: 0 0 8px;
+}
+
+.g12-short-question-card .answer-translation {
+  margin-top: 14px;
+}
+
+.g12-short-question-card .answer-translation-body p {
+  margin: 0 0 10px;
+  color: #34445e;
+  font-size: 14px;
+  line-height: 1.85;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.g12-short-question-card .answer-translation-body .numbered-question {
+  margin: 0 0 8px;
+}
+
 .g12-calculation-card .problem-number {
   margin: 0 0 14px;
 }

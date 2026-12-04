@@ -78,11 +78,151 @@ function appendParts(container, parts) {
 }
 
 function appendParagraphs(container, paragraphs) {
-    paragraphs.forEach((parts) => {
+    (paragraphs || []).forEach((parts) => {
         const paragraph = document.createElement('p');
         appendParts(paragraph, parts);
         container.append(paragraph);
     });
+}
+
+function plainText(parts) {
+    if (typeof parts === 'string') {
+        return parts;
+    }
+    return (parts || []).map((part) => part.text ?? part.plain ?? '').join('');
+}
+
+function asParagraphs(value) {
+    if (value == null) {
+        return [];
+    }
+    return Array.isArray(value) ? value : [value];
+}
+
+function removeEmbeddedMyanmar(value) {
+    if (typeof value === 'string') {
+        return value.replace(/[\u1000-\u109f\uA9E0-\uA9FF\uAA60-\uAA7F]+/g, '').replace(/\s+/g, ' ');
+    }
+    if (Array.isArray(value)) {
+        return value.map(removeEmbeddedMyanmar);
+    }
+    if (value && typeof value === 'object' && typeof value.text === 'string') {
+        return { ...value, text: removeEmbeddedMyanmar(value.text) };
+    }
+    return value;
+}
+
+function splitIndexedParagraph(parts) {
+    const text = plainText(parts);
+    const markers = [...text.matchAll(/\(\s*(i{1,3}|iv|v|vi{0,3}|ix|x|[a-z])\s*\)\s*\.?\s*/gi)];
+    if (!markers.length || (markers.length === 1 && text.slice(0, markers[0].index).trim())) {
+        return [{ index: '', parts }];
+    }
+
+    const canSplitParts = typeof parts === 'string' || (parts || []).every((part) => part.text !== undefined);
+    if (!canSplitParts) {
+        const first = markers[0];
+        if (text.slice(0, first.index).trim() || markers.length !== 1) {
+            return [{ index: '', parts }];
+        }
+        const remaining = parts.map((part) => ({ ...part }));
+        remaining[0].text = remaining[0].text.slice(first.index + first[0].length);
+        return [{ index: first[1], parts: remaining }];
+    }
+
+    const source = typeof parts === 'string' ? parts : parts.map((part) => part.text).join('');
+    return markers.map((marker, index) => {
+        const start = marker.index + marker[0].length;
+        const end = markers[index + 1]?.index ?? source.length;
+        return { index: marker[1], parts: source.slice(start, end).trim() };
+    });
+}
+
+function appendIndexedParagraphs(container, paragraphs, { alignEquations = false } = {}) {
+    let activeTarget = container;
+    let activeEquationLines = null;
+    let activeEquationParts = [];
+    const segmentsFor = (parts) => typeof parts === 'string' ? [{ text: parts }] : (parts || []);
+    const flushEquation = () => {
+        if (!activeEquationParts.length) {
+            return;
+        }
+        if (!activeEquationLines) {
+            activeEquationLines = document.createElement('div');
+            activeEquationLines.className = 'equation-lines';
+            activeTarget.append(activeEquationLines);
+        }
+        const equation = document.createElement('div');
+        equation.className = 'equation';
+        appendParts(equation, activeEquationParts);
+        activeEquationLines.append(equation);
+        activeEquationParts = [];
+    };
+
+    asParagraphs(paragraphs).forEach((paragraphParts) => {
+        splitIndexedParagraph(paragraphParts).forEach(({ index, parts }) => {
+            const text = plainText(parts).trim();
+            const segments = segmentsFor(parts);
+            if (!text && !segments.some((part) => part.math)) {
+                return;
+            }
+            if (index) {
+                flushEquation();
+                activeEquationLines = null;
+                const row = document.createElement('div');
+                row.className = 'numbered-question short-answer-part';
+                const marker = document.createElement('span');
+                marker.className = 'question-index';
+                marker.textContent = `(${index})`;
+                const content = document.createElement('div');
+                content.className = 'short-answer-part-content';
+                row.append(marker, content);
+                container.append(row);
+                activeTarget = content;
+            }
+
+            if (!alignEquations) {
+                const paragraph = document.createElement('p');
+                appendParts(paragraph, parts);
+                activeTarget.append(paragraph);
+                return;
+            }
+
+            const hasMath = segments.some((part) => part.math);
+            const onlyMath = hasMath && segments.every((part) => part.math || !part.text?.trim());
+            const equalsAt = text.indexOf('=');
+            const left = equalsAt < 0 ? '' : text.slice(0, equalsAt).trim();
+            const right = equalsAt < 0 ? '' : text.slice(equalsAt + 1).trim();
+            const isEquationFragment = (equalsAt >= 0 && (!left || !right)) || onlyMath;
+            if (isEquationFragment) {
+                if (text.startsWith('∴') || segments.some((part) => part.math && part.plain?.trim().startsWith('∴'))) {
+                    flushEquation();
+                }
+                activeEquationParts.push(...segments);
+                return;
+            }
+            if (text.includes('=')) {
+                flushEquation();
+                if (!activeEquationLines) {
+                    activeEquationLines = document.createElement('div');
+                    activeEquationLines.className = 'equation-lines';
+                    activeTarget.append(activeEquationLines);
+                }
+                const equation = document.createElement('div');
+                equation.className = 'equation';
+                appendParts(equation, parts);
+                activeEquationLines.append(equation);
+                return;
+            }
+
+            flushEquation();
+            activeEquationLines = null;
+            const paragraph = document.createElement('p');
+            appendParts(paragraph, parts);
+            activeTarget.append(paragraph);
+        });
+    });
+    flushEquation();
 }
 
 function renderMath() {
@@ -148,33 +288,83 @@ if (chapterList) {
         heading.textContent = contentType === 'questions'
             ? `${index + 1}. ${item.label || 'Question'}`
             : `${index + 1}. ${item.title || 'Definition'}`;
-        card.append(heading);
-
-        const questionOrDefinition = document.createElement('div');
-        questionOrDefinition.className = 'chapter-content-body';
-        appendParagraphs(questionOrDefinition, contentType === 'questions' ? item.question : item.paragraphs);
-        card.append(questionOrDefinition);
 
         if (contentType === 'questions') {
+            card.classList.add('problem-card', 'g12-calculation-card', 'g12-short-question-card');
+            card.dataset.answerKind = 'short';
+            const number = document.createElement('div');
+            number.className = 'problem-number';
+            const numberLabel = document.createElement('span');
+            numberLabel.textContent = item.label || 'Question';
+            number.append(numberLabel);
+
+            const question = document.createElement('div');
+            question.className = 'problem-question';
+            appendIndexedParagraphs(question, removeEmbeddedMyanmar(item.question));
+            card.append(number, question);
+
+            const problemContent = document.createElement('div');
+            problemContent.className = 'problem-content';
             const answer = document.createElement('details');
             answer.className = 'chapter-answer';
             const summary = document.createElement('summary');
             summary.textContent = 'အဖြေကြည့်ရန်';
             const answerContent = document.createElement('div');
-            answerContent.className = 'chapter-answer-content';
-            if (item.answer.length) {
-                appendParagraphs(answerContent, item.answer);
+            answerContent.className = 'answer-content';
+            const questionTranslation = item.questionTranslation;
+            if (questionTranslation?.length) {
+                const translation = document.createElement('section');
+                translation.className = 'question-translation';
+                appendIndexedParagraphs(translation, asParagraphs(questionTranslation));
+                answerContent.append(translation);
+            }
+
+            const answerSection = document.createElement('section');
+            answerSection.className = 'short-answer';
+            const answerSource = document.createElement('div');
+            answerSource.className = 'short-answer-source';
+            if (item.answer?.length) {
+                appendIndexedParagraphs(answerSource, removeEmbeddedMyanmar(item.answer), { alignEquations: true });
             } else {
                 const notice = document.createElement('p');
                 notice.className = 'chapter-answer-unavailable';
-                notice.textContent = 'မူရင်း Word ဖိုင်တွင် ဤမေးခွန်း၏အဖြေကို မဖော်ပြထားပါ။';
-                answerContent.append(notice);
+                notice.textContent = 'Database တွင် ဤမေးခွန်း၏အဖြေကို မဖော်ပြထားပါ။';
+                answerSource.append(notice);
             }
+            answerSection.append(answerSource);
+            if (item.answerTranslation?.length) {
+                const translation = document.createElement('section');
+                translation.className = 'answer-translation';
+                const body = document.createElement('div');
+                body.className = 'answer-translation-body';
+                appendIndexedParagraphs(body, asParagraphs(item.answerTranslation), { alignEquations: true });
+                translation.append(body);
+                answerSection.append(translation);
+            }
+            answerContent.append(answerSection);
             answer.append(summary, answerContent);
-            card.append(answer);
+            problemContent.append(answer);
+            card.append(problemContent);
+        } else {
+            card.append(heading);
+            const questionOrDefinition = document.createElement('div');
+            questionOrDefinition.className = 'chapter-content-body';
+            appendParagraphs(questionOrDefinition, item.paragraphs);
+            card.append(questionOrDefinition);
         }
         cards.append(card);
     });
 }
 
-renderMath();
+if (contentType === 'questions' && grade === 'G12' && !chapterList) {
+    const layoutScript = document.createElement('script');
+    layoutScript.src = '/page/g12-calculation-layout.js?phase=finish';
+    layoutScript.onload = renderMath;
+    layoutScript.onerror = () => {
+        console.error('Unable to load the shared calculation equation layout for Grade 12 short questions.');
+        renderMath();
+    };
+    document.body.append(layoutScript);
+} else {
+    renderMath();
+}
