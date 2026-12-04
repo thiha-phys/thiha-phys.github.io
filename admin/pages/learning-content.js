@@ -1,23 +1,32 @@
 const grade = document.getElementById('grade');
 const category = document.getElementById('category');
 const chapter = document.getElementById('chapter');
+const search = document.getElementById('search');
 const records = document.getElementById('records');
 const message = document.getElementById('message');
 const editor = document.getElementById('editor');
+const workspace = document.getElementById('content-workspace');
+const browser = document.querySelector('.content-browser');
 const contentFields = document.getElementById('content-fields');
 const titleLabel = document.getElementById('title-label');
-const editorHome = editor.parentElement;
 const chapterCounts = {
     10: { objectives: 11, calculations: 11, definitions: 11 },
     11: { objectives: 12, calculations: 12, definitions: 12 },
     12: { objectives: 13, calculations: 13, short_questions: 13, definitions: 13, old_questions: 13 }
 };
+const categoryOptions = {
+    10: [['objectives', 'Objective questions'], ['calculations', 'Calculations'], ['definitions', 'Definitions']],
+    11: [['objectives', 'Objective questions'], ['calculations', 'Calculations'], ['definitions', 'Definitions']],
+    12: [['objectives', 'Objective questions'], ['calculations', 'Calculations'], ['short_questions', 'Short questions'], ['definitions', 'Definitions'], ['old_questions', 'Old questions']]
+};
+const categoryLabels = Object.fromEntries(Object.values(categoryOptions).flat());
 let editingRow = null;
 let initialContentFields = {};
+let loadedRows = [];
 
 function setMessage(text, isError = false) {
     message.textContent = text;
-    message.style.color = isError ? '#b42336' : '#63738c';
+    message.classList.toggle('is-error', isError);
 }
 
 function element(tag, className, text) {
@@ -298,6 +307,15 @@ function buildContentFields(row = {}) {
     const content = row.content && typeof row.content === 'object' ? row.content : {};
     initialContentFields = {};
     titleLabel.textContent = type === 'definitions' ? 'Definition title' : 'Record title';
+    const guidance = {
+        definitions: 'စာပိုဒ်တစ်ကြောင်းစီကို လိုင်းခွဲထည့်ပါ။ English နှင့် မြန်မာစာကို သီးခြားနေရာတွင် ပြင်ဆင်နိုင်ပါသည်။',
+        objectives: 'မေးခွန်းအမျိုးအစားကို ရွေးပြီး မေးခွန်း၊ ရွေးချယ်စရာနှင့် အဖြေကို ပြင်ဆင်ပါ။',
+        calculations: 'မေးခွန်းနှင့် အဖြေတွက်ချက်မှုအဆင့်များကို သီးခြားပြင်ဆင်ပါ။ အဆင့်အသစ်အတွက် Add line ကိုနှိပ်ပါ။',
+        short_questions: 'မေးခွန်းနှင့် အဖြေစာသားကို သီးခြားပြင်ဆင်ပါ။ လိုင်းအသစ်တစ်ခုစီသည် စာပိုဒ်အသစ်ဖြစ်ပါမည်။',
+        old_questions: 'မေးခွန်းများကို Section နှင့် အုပ်စုအလိုက် စီမံပါ။ မေးခွန်းတစ်ခုစီကို သက်ဆိုင်ရာအုပ်စုအောက်တွင် ထည့်ပါ။',
+        one_mark: 'မေးခွန်းနှင့် အဖြေကို သီးခြားပြင်ဆင်ပါ။'
+    };
+    if (guidance[type]) contentFields.append(element('p', 'editor-guidance', guidance[type]));
 
     if (type === 'definitions') {
         const languages = splitDefinitionLanguages(content.paragraphs);
@@ -404,53 +422,85 @@ function rebuildChapters() {
     }
 }
 
-function showEditor(row = {}, slot = null) {
+function rebuildCategories() {
+    const options = categoryOptions[grade.value] || [];
+    const selected = category.value;
+    category.replaceChildren();
+    options.forEach(([value, text]) => {
+        const option = element('option', '', text);
+        option.value = value;
+        category.append(option);
+    });
+    category.value = options.some(([value]) => value === selected) ? selected : options[0]?.[0] || '';
+}
+
+function showEditor(row = {}) {
     closeEditor();
     editingRow = row;
+    workspace.classList.add('has-editor');
+    [grade, category, chapter, search, ...browser.querySelectorAll('button')].forEach((control) => {
+        control.disabled = true;
+    });
     document.getElementById('record-id').value = row.id || '';
     document.getElementById('edit-grade').value = row.grade || grade.value;
-    document.getElementById('edit-category').value = row.category || category.value;
+    const recordCategory = row.category || category.value;
+    document.getElementById('edit-category').value = recordCategory;
+    document.getElementById('edit-category-label').value = categoryLabels[recordCategory] || recordCategory;
     document.getElementById('edit-chapter').value = row.chapter || chapter.value || 'Chapter 1';
     document.getElementById('edit-title').value = row.title || '';
     document.getElementById('edit-order').value = row.sortOrder ?? 0;
     document.getElementById('edit-active').value = String(row.active !== false);
+    document.getElementById('editor-heading').textContent = row.id ? 'Edit content' : 'Add content';
+    document.getElementById('editor-summary').textContent = row.id
+        ? `${row.title} · Grade ${row.grade} · ${categoryLabels[row.category] || row.category} · ${row.chapter}`
+        : `Grade ${grade.value} · ${categoryLabels[category.value] || category.value} · ${chapter.value || 'Chapter 1'}`;
     buildContentFields(row);
-    if (slot) {
-        slot.hidden = false;
-        slot.append(editor);
-    } else {
-        records.before(editor);
-    }
     editor.hidden = false;
+    if (window.matchMedia('(max-width: 900px)').matches) {
+        editor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 }
 
 function closeEditor() {
     editor.hidden = true;
-    editorHome.insertBefore(editor, records.nextSibling);
-    records.querySelectorAll('.record-editor-slot').forEach((slot) => { slot.hidden = true; });
+    workspace.classList.remove('has-editor');
+    [grade, category, chapter, search, ...browser.querySelectorAll('button')].forEach((control) => {
+        control.disabled = false;
+    });
+    editingRow = null;
 }
 
 function renderRows(rows) {
     records.replaceChildren();
-    document.getElementById('count').textContent = `${rows.length} records`;
-    if (!rows.length) {
-        records.append(element('div', 'empty', 'No content found for this selection.'));
+    const query = search.value.trim().toLocaleLowerCase();
+    const filteredRows = query
+        ? rows.filter((row) => `${row.title} ${row.chapter} ${categoryLabels[row.category] || row.category} ${JSON.stringify(row.content || {})}`
+            .toLocaleLowerCase().includes(query))
+        : rows;
+    document.getElementById('count').textContent = query
+        ? `Showing ${filteredRows.length} of ${rows.length} records`
+        : `${rows.length} records`;
+    if (!filteredRows.length) {
+        records.append(element('div', 'empty', query
+            ? 'No matching content. Try another search.'
+            : 'No content found for this selection.'));
         return;
     }
-    rows.forEach((row) => {
+    filteredRows.forEach((row) => {
         const card = element('article', 'record');
         const top = element('div', 'record-top');
-        const info = element('div');
+        const info = element('div', 'record-info');
+        const chapterLabel = /^Set\s/i.test(row.chapter) ? row.chapter : `Chapter ${row.chapter}`;
+        const status = row.active === false ? ' · Hidden from customers' : '';
         info.append(
             element('h3', '', row.title),
-            element('p', '', `Grade ${row.grade} · ${row.category.replaceAll('_', ' ')} · ${row.chapter}${row.active === false ? ' · Hidden' : ''}`)
+            element('p', 'record-meta', `Grade ${row.grade} · ${categoryLabels[row.category] || row.category} · ${chapterLabel}${status}`),
+            element('p', 'record-preview', getRecordPreview(row) || 'No text preview available.')
         );
         const actions = element('div', 'record-actions');
         const edit = element('button', 'edit-btn', 'Edit');
         edit.type = 'button';
-        const slot = element('div', 'record-editor-slot');
-        slot.hidden = true;
-        edit.addEventListener('click', () => showEditor(row, slot));
+        edit.addEventListener('click', () => showEditor(row));
         const remove = element('button', 'delete-btn', 'Delete');
         remove.type = 'button';
         remove.addEventListener('click', async () => {
@@ -466,23 +516,53 @@ function renderRows(rows) {
         actions.append(edit, remove);
         top.append(info, actions);
         card.append(top);
-        records.append(card, slot);
+        records.append(card);
     });
+}
+
+function getRecordPreview(row) {
+    const content = row.content && typeof row.content === 'object' ? row.content : {};
+    let preview = '';
+    if (row.category === 'definitions') {
+        preview = paragraphsToText(content.paragraphs);
+    } else if (row.category === 'objectives') {
+        preview = content.text || '';
+    } else if (row.category === 'short_questions') {
+        preview = paragraphsToText(content.question);
+    } else if (row.category === 'calculations') {
+        preview = content.question || htmlToLines(content.html, '.problem-question, .problem-content > p, .problem-card p');
+    } else if (row.category === 'old_questions') {
+        const paper = content.paper || content;
+        const count = ['sectionA', 'sectionB'].reduce((total, section) => {
+            const groups = paper[section] || {};
+            return total + Object.values(groups).reduce((groupTotal, questions) =>
+                groupTotal + (Array.isArray(questions) ? questions.length : 0), 0);
+        }, 0);
+        preview = count ? `${count} questions in Section A and B`
+            : content.html ? htmlToLines(content.html, '.problem-question, .problem-content > p, .problem-card p') : '';
+    } else if (row.category === 'one_mark') {
+        preview = content.question || content.text || '';
+    }
+    return String(preview).replace(/\s+/g, ' ').trim().slice(0, 320);
 }
 
 async function load() {
     closeEditor();
     setMessage('Loading…');
     records.replaceChildren();
+    loadedRows = [];
+    document.getElementById('count').textContent = 'Loading records…';
     try {
         const rows = await AdminApi.getEducationalContent({
             grade: grade.value,
             category: category.value,
             ...(chapter.value ? { chapter: chapter.value } : {})
         });
-        renderRows(rows);
+        loadedRows = rows;
+        renderRows(loadedRows);
         setMessage('Loaded from database.');
     } catch (error) {
+        document.getElementById('count').textContent = 'Records could not be loaded.';
         setMessage(error.message, true);
     }
 }
@@ -613,13 +693,18 @@ function createContent() {
     return content;
 }
 
-grade.addEventListener('change', () => { rebuildChapters(); load(); });
+grade.addEventListener('change', () => { rebuildCategories(); rebuildChapters(); load(); });
 category.addEventListener('change', () => { rebuildChapters(); load(); });
 chapter.addEventListener('change', load);
 document.getElementById('add').addEventListener('click', () => showEditor());
 document.getElementById('cancel').addEventListener('click', closeEditor);
+document.getElementById('close-editor').addEventListener('click', closeEditor);
+search.addEventListener('input', () => renderRows(loadedRows));
 editor.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const saveButton = editor.querySelector('[type="submit"]');
+    saveButton.disabled = true;
+    saveButton.textContent = 'Saving…';
     try {
         const content = createContent();
         await AdminApi.saveEducationalContent({
@@ -637,8 +722,12 @@ editor.addEventListener('submit', async (event) => {
         setMessage('Saved to database.');
     } catch (error) {
         setMessage(error.message || 'Content could not be saved.', true);
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = 'Save content';
     }
 });
 
+rebuildCategories();
 rebuildChapters();
 load();

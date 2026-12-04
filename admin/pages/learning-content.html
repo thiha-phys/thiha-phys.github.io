@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="my">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f7fb"><link rel="manifest" href="../manifest.webmanifest">
@@ -7,12 +7,62 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <title>Learning Content | UTHK Admin</title>
   <style>
-    .content-page{max-width:980px;margin:auto;padding:20px 16px 110px}.content-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}.content-head h1{margin:0}.filters,.editor{display:grid;gap:12px}.filters{grid-template-columns:repeat(3,minmax(0,1fr));padding:16px;background:#fff;border:1px solid #e1e8f2;border-radius:18px}.filters label,.editor label{display:grid;gap:6px;font-weight:650;color:#52627b}.filters select,.editor input,.editor textarea,.editor select{width:100%;min-width:0;border:1px solid #ccd8e7;border-radius:12px;background:#fff;color:#1d2a40;padding:11px 12px;font:inherit}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0}.records{display:grid;gap:10px}.record{padding:14px;background:#fff;border:1px solid #e1e8f2;border-radius:16px}.record-top{display:flex;justify-content:space-between;gap:12px}.record h3{margin:0;font-size:16px}.record p{margin:5px 0 0;color:#75849b}.record-actions{display:flex;gap:8px;align-items:center}.record-actions button,.toolbar button,.form-actions button,.field-actions button,.question-group button{border:0;border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}.edit-btn{background:#eaf1ff;color:#2459a8}.delete-btn{background:#fff0f0;color:#a83240}.primary{background:#2766d8;color:white}.secondary{background:#edf1f6;color:#43536a}.editor{margin-top:18px;padding:16px;background:#fff;border:1px solid #dce5f0;border-radius:18px}.editor[hidden]{display:none}.editor textarea{min-height:110px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.notice{color:#63738c;min-height:22px}.form-actions,.field-actions{display:flex;justify-content:flex-end;gap:9px}.content-fields{display:grid;gap:12px}.field-note{margin:0;color:#63738c;font-size:13px}.checkbox-field{display:flex!important;align-items:center;gap:8px!important}.editor .checkbox-field input{width:auto;padding:0}.question-groups{display:grid;gap:12px}.question-group{padding:12px;border:1px solid #dce5f0;border-radius:14px;background:#f8faff}.question-group h4{margin:0 0 10px}.question-row{display:grid;grid-template-columns:130px minmax(0,1fr) 130px auto;align-items:start;gap:8px;margin:8px 0}.question-row input,.question-row textarea{min-height:42px}.question-row textarea{min-height:72px}.line-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:8px 0}.record-editor-slot .editor{margin:0 0 8px}.empty{padding:28px;text-align:center;color:#72819a;background:#fff;border-radius:16px}@media(max-width:600px){.filters{grid-template-columns:1fr}.record-top{display:block}.record-actions{margin-top:12px}.form-grid,.question-row{grid-template-columns:1fr}.question-row button{justify-self:end}}
-    .content-page{max-width:980px;padding-bottom:125px}
-    .content-head{margin-bottom:24px}
+    .content-page{width:min(1440px,calc(100% - 36px));max-width:1440px;padding-bottom:80px}
+    .content-head{margin-bottom:18px}
     .content-heading{min-width:0}
-    .content-heading .page-subtitle{max-width:660px}
-    @media(max-width:600px){.content-page{padding-top:13px;padding-bottom:125px}.content-head{gap:10px}}
+    .content-heading .page-subtitle{max-width:760px}
+    .content-filters,.content-browser,.editor{border:1px solid #e1e8f2;border-radius:16px;background:#fff;box-shadow:0 8px 22px rgba(27,42,63,.06)}
+    .content-filters{display:grid;grid-template-columns:.75fr 1.15fr .9fr 1.4fr;gap:12px;padding:15px;margin-bottom:14px}
+    .content-filters label,.editor label{display:grid;gap:6px;color:#52627b;font-size:12px;font-weight:700}
+    .content-filters select,.content-filters input,.editor input,.editor textarea,.editor select{width:100%;min-width:0;min-height:43px;border:1px solid #ccd8e7;border-radius:10px;background:#fff;color:#1d2a40;padding:9px 11px;font:inherit}
+    .content-filters input::placeholder,.editor textarea::placeholder{color:#94a1b4}
+    .content-workspace{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"browser editor";align-items:start;gap:14px}
+    .content-workspace:not(.has-editor){grid-template-columns:minmax(0,1fr);grid-template-areas:"browser"}
+    .content-browser{grid-area:browser;min-width:0;padding:14px}
+    .content-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+    .content-toolbar h2,.editor-heading h2{margin:0;color:#1d2a40;font-size:16px}
+    .content-toolbar p,.editor-heading p{margin:3px 0 0;color:#75849b;font-size:12px}
+    .records{display:grid;gap:9px}
+    .record{min-width:0;padding:12px;border:1px solid #e1e8f2;border-radius:12px;background:#fff}
+    .record-top{display:flex;justify-content:space-between;gap:12px}
+    .record-info{min-width:0}
+    .record h3{margin:0;color:#1d2a40;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+    .record-meta{margin:4px 0 0;color:#75849b;font-size:11px}
+    .record-preview{display:-webkit-box;overflow:hidden;margin:7px 0 0;color:#46566f;font-size:12px;line-height:1.55;overflow-wrap:anywhere;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+    .record-actions{display:flex;flex:0 0 auto;align-items:flex-start;gap:6px}
+    .record-actions button,.content-toolbar button,.form-actions button,.field-actions button,.question-group button{min-height:36px;border:0;border-radius:9px;padding:7px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+    .edit-btn{color:#2459a8;background:#eaf1ff}
+    .delete-btn{color:#a83240;background:#fff0f0}
+    .primary{color:#fff;background:#2766d8}
+    .secondary{color:#43536a;background:#edf1f6}
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(57,120,232,.24);outline-offset:1px}
+    .notice{min-height:20px;margin:8px 0;color:#63738c;font-size:12px}
+    .notice.is-error{color:#b42336}
+    .editor{grid-area:editor;position:sticky;top:12px;display:grid;gap:12px;max-height:calc(100vh - 24px);overflow:auto;padding:15px}
+    .editor[hidden]{display:none}
+    .editor-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:11px;border-bottom:1px solid #e8edf4}
+    .editor-heading-copy{min-width:0}
+    .editor-close{display:grid;flex:0 0 36px;width:36px;height:36px;place-items:center;border:1px solid #dce5f0;border-radius:10px;color:#596780;background:#fff;cursor:pointer}
+    .editor textarea{min-height:110px;resize:vertical;line-height:1.65}
+    .editor input[readonly]{color:#63738c;background:#f4f7fb}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .form-actions,.field-actions{display:flex;justify-content:flex-end;gap:8px}
+    .form-actions{position:sticky;bottom:-15px;z-index:2;padding:11px 0 0;border-top:1px solid #e8edf4;background:rgba(255,255,255,.97)}
+    .content-fields{display:grid;gap:12px}
+    .editor-guidance,.field-note{margin:0;color:#63738c;font-size:12px;line-height:1.65}
+    .checkbox-field{display:flex!important;align-items:center;gap:8px!important}
+    .editor .checkbox-field input{width:auto;min-height:0;padding:0}
+    .question-groups{display:grid;gap:12px}
+    .question-group{padding:12px;border:1px solid #dce5f0;border-radius:12px;background:#f8faff}
+    .question-group h4{margin:0 0 10px;font-size:14px}
+    .question-row{display:grid;grid-template-columns:95px minmax(0,1fr) 110px auto;align-items:start;gap:8px;margin:8px 0}
+    .question-row input,.question-row textarea{min-height:42px}
+    .question-row textarea{min-height:72px}
+    .line-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:8px 0}
+    .solution-editor{display:grid;gap:6px}
+    .empty{padding:28px;text-align:center;color:#72819a;background:#f8faff;border-radius:12px}
+    @media(max-width:900px){.content-workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"editor" "browser"}.content-workspace:not(.has-editor){grid-template-areas:"browser"}.content-workspace.has-editor .editor{position:static;max-height:none;overflow:visible}.content-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.content-workspace:not(.has-editor) .editor{display:none}}
+    @media(max-width:600px){.content-page{padding-top:13px;padding-bottom:70px}.content-head{gap:10px}.content-filters{grid-template-columns:1fr;padding:12px}.content-browser,.editor{padding:12px}.record-top{display:block}.record-actions{margin-top:9px}.form-grid,.question-row{grid-template-columns:1fr}.question-row button{justify-self:end}.content-toolbar{align-items:flex-start}.content-toolbar button{flex:0 0 auto}}
   </style>
 </head>
 <body>
@@ -20,28 +70,42 @@
   <header class="page-top content-head">
     <a class="back-button" href="tools.html" aria-label="Back to Workspace"><i class="fa-solid fa-arrow-left"></i></a>
     <div class="tools-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22zM4 5.5v13A3.5 3.5 0 0 1 7.5 15H20M8 6h8M8 10h8"/></svg></div>
-    <div class="content-heading"><h1 class="page-title">Learning Content</h1><p class="page-subtitle">Manage Grade 10, 11 and 12 study materials stored in the database.</p></div>
+    <div class="content-heading"><h1 class="page-title">Learning Content</h1><p class="page-subtitle">Grade 10–12 သင်ခန်းစာများကို အမျိုးအစား၊ အခန်းအလိုက် ရှာဖွေပြီး ပြင်ဆင်နိုင်ပါသည်။</p></div>
   </header>
-  <section class="filters" aria-label="Filter learning content">
+  <section class="content-filters" aria-label="Filter learning content">
     <label>Grade<select id="grade"><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select></label>
-    <label>Type<select id="category"><option value="objectives">Objectives</option><option value="calculations">Calculations</option><option value="definitions">Definitions</option><option value="short_questions">Short Questions</option><option value="old_questions">Old Questions</option><option value="one_mark">One Mark</option></select></label>
+    <label>Content type<select id="category"></select></label>
     <label>Chapter / set<select id="chapter"></select></label>
+    <label>Search title or content<input id="search" type="search" placeholder="ခေါင်းစဉ် သို့မဟုတ် စာသားဖြင့်ရှာရန်" autocomplete="off"></label>
   </section>
-  <div class="toolbar"><span id="count" class="notice">Choose a chapter to load its records.</span><button class="primary" id="add">Add content</button></div>
-  <p class="notice" id="message" role="status"></p><section class="records" id="records"></section>
-  <form class="editor" id="editor" hidden>
-    <input type="hidden" id="record-id">
-    <div class="form-grid">
-      <label>Grade<input id="edit-grade" type="number" min="10" max="12" required></label>
-      <label>Category<input id="edit-category" required readonly></label>
-      <label>Chapter / set<input id="edit-chapter" required></label>
-      <label><span id="title-label">Title</span><input id="edit-title" required></label>
-      <label>Sort order<input id="edit-order" type="number" step="1"></label>
-      <label>Show to customers<select id="edit-active"><option value="true">Yes</option><option value="false">No</option></select></label>
-    </div>
-    <section id="content-fields" class="content-fields" aria-label="Content fields"></section>
-    <div class="form-actions"><button class="secondary" type="button" id="cancel">Cancel</button><button class="primary" type="submit">Save</button></div>
-  </form>
+  <div class="content-workspace" id="content-workspace">
+    <section class="content-browser" aria-label="Learning content records">
+      <div class="content-toolbar">
+        <div><h2>Records</h2><p id="count">Loading records…</p></div>
+        <button class="primary" id="add" type="button">+ Add content</button>
+      </div>
+      <p class="notice" id="message" role="status" aria-live="polite"></p>
+      <section class="records" id="records"></section>
+    </section>
+    <form class="editor" id="editor" hidden>
+      <input type="hidden" id="record-id">
+      <div class="editor-heading">
+        <div class="editor-heading-copy"><h2 id="editor-heading">Edit content</h2><p id="editor-summary">Choose a record to edit.</p></div>
+        <button class="editor-close" type="button" id="close-editor" aria-label="Close editor">×</button>
+      </div>
+      <div class="form-grid">
+        <label>Grade<input id="edit-grade" type="number" min="10" max="12" required readonly></label>
+        <label>Content type<input id="edit-category-label" readonly></label>
+        <input type="hidden" id="edit-category">
+        <label>Chapter / set<input id="edit-chapter" required></label>
+        <label><span id="title-label">Title</span><input id="edit-title" required></label>
+        <label>Sort order<input id="edit-order" type="number" step="1"></label>
+        <label>Show to customers<select id="edit-active"><option value="true">Yes</option><option value="false">No</option></select></label>
+      </div>
+      <section id="content-fields" class="content-fields" aria-label="Content fields"></section>
+      <div class="form-actions"><button class="secondary" type="button" id="cancel">Cancel</button><button class="primary" type="submit">Save content</button></div>
+    </form>
+  </div>
 </main>
 <script src="admin-nav.js"></script><script src="admin-api.js"></script><script src="learning-content.js"></script>
 </body></html>
