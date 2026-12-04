@@ -32,6 +32,34 @@ TAG_SKIP = {
 }
 PROP_TAGS = {"rPr", "ctrlPr", "fPr", "sSupPr", "sSubPr", "sSubSupPr", "radPr", "dPr", "funcPr", "accPr", "naryPr", "barPr", "groupChrPr", "limLowPr", "limUppPr", "eqArrPr", "mPr"}
 IMAGE_TAGS = {f"{{{W}}}drawing", f"{{{W}}}pict", f"{{{W}}}object"}
+SUPPLEMENTAL_SOLUTIONS = {
+    ("13", "Review Exercise 3"): """
+<h4 class="solution-heading">အဆင့်လိုက် ဖြေရှင်းချက်</h4>
+<div class="solution-steps">
+  <article class="solution-step">
+    <span class="step-number">1</span>
+    <h4>Half-life အရေအတွက်ကို ရှာရန်</h4>
+    <p>Activity သည် မူလတန်ဖိုး၏ 1/8 ဖြစ်သွားရန် half-life သုံးကြိမ် ကြာသည်။</p>
+    <div class="equation-lines">
+      <div class="equation">1/8 = (1/2)<sup>3</sup></div>
+      <div class="equation">n = 3</div>
+    </div>
+  </article>
+  <article class="solution-step">
+    <span class="step-number">2</span>
+    <h4>ကြာချိန်ကို ရှာရန်</h4>
+    <div class="equation-lines">
+      <div class="equation">t = nT<sub>1/2</sub></div>
+      <div class="equation">t = 3 × 5.25 = <strong>15.75 years</strong></div>
+    </div>
+  </article>
+</div>
+<section class="result-card">
+  <h4>အဖြေ</h4>
+  <div class="result-row"><span>Time required</span><strong>15.75 years</strong></div>
+</section>
+""",
+}
 
 
 def local(tag: str) -> str:
@@ -288,6 +316,9 @@ def build_cards(files: list[Path], translations: dict[str, str]):
                 current["_answered"]=True
                 remaining=paragraph_html(paragraph,len(answer_match.group(0)))
                 if html.unescape(re.sub(r"<[^>]*>","",remaining)).strip(): current["_answer"].append((raw[answer_match.end():].strip(),remaining))
+            elif current["chapter"]=="7" and current["title"]=="No. 11" and raw=="Objective lens":
+                current["_answered"]=True
+                current["_answer"].append((raw,paragraph_html(paragraph)))
             elif current["_answered"]:
                 current["_answer"].append((raw,paragraph_html(paragraph)))
             else:
@@ -333,6 +364,9 @@ def build_cards(files: list[Path], translations: dict[str, str]):
                     details.append(f'<div class="numbered-question"><span class="question-index">({part_label})</span><span>{html.escape(part_text)}</span></div>')
                 details.append('</div>')
             details.append('</section>')
+        if not answer_lines:
+            supplemental=SUPPLEMENTAL_SOLUTIONS.get((str(record["chapter"]),title))
+            if supplemental: details.append(supplemental)
         if given or find:
             details.append('<h4 class="solution-heading">ပေးထားချက်နှင့် ရှာရန်</h4><section class="given-list">')
             if given: details.append('<div class="given-values">'+''.join(f'<div>{line}</div>' for line in given)+'</div>')

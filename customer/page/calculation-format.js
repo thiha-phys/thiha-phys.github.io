@@ -1,3 +1,23 @@
+function conciseQuestionLabel(question) {
+    const normalized = question
+        .replace(/\s+/g, ' ')
+        .replace(/[?？.\s]+$/, '')
+        .trim();
+    const quantityQuestion = normalized.match(/^(?:through\s+)?how many\s+(.+)$/i);
+    let concise = quantityQuestion
+        ? quantityQuestion[1]
+        : normalized.replace(/^(?:find|calculate|determine|obtain|what is|what are|what|how)\s+/i, '');
+
+    return concise
+        .replace(/^(?:its|his|her|their|the|a|an)\s+/i, '')
+        .replace(/^(maximum|minimum)\s+(?:value|magnitude)\s+of\s+/i, '$1 ')
+        .replace(/^(?:value|magnitude|amount|number)\s+of\s+/i, '')
+        .split(/\s+(?:does|do|did|has|have|had|is|are|was|were|must|can|could|will|would|during|in|through|of|acting on|across|at|from|when|assuming)\b/i)[0]
+        .replace(/\b(?:the|a|an)\b/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim() || 'Result';
+}
+
 document.querySelectorAll('.problem-content details > div:not(.answer-content)').forEach((answer) => {
     if (!answer.classList.contains('problem-answer')) {
         answer.classList.add('problem-answer', 'legacy-calculation-answer');
@@ -174,19 +194,12 @@ document.querySelectorAll('.g12-calculation-card').forEach((card) => {
         const part = label.textContent.match(/\((i{1,3}|iv|v|vi{0,3}|ix|x)\)/i)?.[1]?.toLowerCase();
         const question = parts.get(part);
         if (!question) {
-            if (!part || part === '•') row.remove();
-            else label.textContent = `(${part})`;
+            const genericLabel = /(?:^|\()\s*•|^(?:calculation|result)$/i.test(label.textContent.trim());
+            if (genericLabel || (parts.size && !part)) row.remove();
+            else if (part) label.textContent = `(${part})`;
             return;
         }
-        let concise = question
-            .replace(/\s+/g, ' ')
-            .replace(/[?？.\s]+$/, '')
-            .replace(/^(?:find|calculate|determine|what is|what are|what|how many)\s+/i, '')
-            .replace(/^(?:the|a|an)\s+/i, '')
-            .replace(/\s+(?:of|acting on|during|in|through|does|do|is|are)\b.*$/i, '')
-            .replace(/\b(?:the|a|an)\b/gi, '')
-            .replace(/\s+/g, ' ')
-            .trim();
+        const concise = conciseQuestionLabel(question);
         label.textContent = `(${part}) ${concise || 'Result'}`;
     });
     const resultCard = card.querySelector('.result-card');
