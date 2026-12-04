@@ -1,4 +1,4 @@
-const CACHE_NAME = 'physics-learning-hub-v74';
+const CACHE_NAME = 'physics-learning-hub-v76';
 const APP_SHELL = [
     './',
     './index.html',
@@ -41,25 +41,19 @@ const APP_SHELL = [
     './page/book-preview.js',
     './preview/preview.css',
     './preview/lesson-preview.js',
+    './preview/calculation-preview.js',
     './preview/preDefG10.html',
     './preview/preDefG11.html',
     './preview/preDefG12.html',
-    './preview/preDefG10.data.js',
-    './preview/preDefG11.data.js',
-    './preview/preDefG12.data.js',
     './preview/preCalG10.html',
     './preview/preCalG11.html',
     './preview/preCalG12.html',
     './preview/preObjG10.html',
     './preview/preObjG11.html',
     './preview/preObjG12.html',
-    './preview/preObjG10.data.js',
-    './preview/preObjG11.data.js',
-    './preview/preObjG12.data.js',
     './page/order.html',
     './page/order.js',
     './page/order-api.js',
-    './page/G12example.html'
 ];
 
 self.addEventListener('install', event => {

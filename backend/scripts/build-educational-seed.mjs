@@ -4,7 +4,6 @@ import vm from 'node:vm';
 
 const root = process.cwd();
 const pages = path.join(root, 'customer/page');
-const adminPages = path.join(root, 'admin/pages');
 const sourcePages = path.join(root, 'import-source/educational');
 const seedDirectory = path.join(root, 'backend/seeds');
 const gradeArgument = process.argv[2];
@@ -28,6 +27,9 @@ function chapterTitle(grade, category, chapter) {
     12:['Rotational Motion','Forces in Circular Motion','Fluid Dynamics','Sources of Energy and Environmental Impacts','Heat Transfer and Thermodynamics','Effects and Characteristics of Sound','Applications of Light and Optical Instruments','Interference and Diffraction of Light','Capacitor and Capacitance','Electrical Energy, Power and Heating Effect of electric Current','Electromagnetic Induction, Generation and Distribution of Electricity','Digital Electronics and Communication System','Modern Physics']
   };
   return names[grade]?.[chapter - 1] || `Chapter ${chapter}`;
+}
+function sqlString(value) {
+  return `'${String(value).replaceAll("'", "''")}'`;
 }
 function add(grade, category, chapter, title, content, sortOrder = 0) {
   rows.push({ grade, category, chapter: String(chapter), title: String(title || `Chapter ${chapter}`), content, sortOrder });
@@ -71,18 +73,75 @@ for (const [file, globalName, grade, category] of [
 ]) {
   const data = readWindow(file)[globalName];
   if (grade === 12 && category === 'definitions') {
-    const translations = {};
+    const translationRows = [];
     data.forEach((items, index) => {
-      const chapterTranslations = Object.fromEntries(items
-        .filter((entry) => entry.paragraphTranslations?.some(Boolean))
-        .map((entry) => [entry.title, entry.paragraphTranslations]));
-      if (Object.keys(chapterTranslations).length) {
-        translations[String(index + 1)] = chapterTranslations;
-      }
+      items.filter((entry) => entry.paragraphTranslations?.some(Boolean)).forEach((entry) => {
+        translationRows.push({
+          chapter: index + 1,
+          title: entry.title,
+          translations: entry.paragraphTranslations
+        });
+      });
     });
-    const translationScript = `window.G12_DEFINITION_TRANSLATIONS = ${JSON.stringify(translations)};\n`;
-    fs.writeFileSync(path.join(pages, 'G12def-translations.js'), translationScript);
-    fs.writeFileSync(path.join(adminPages, 'G12def-translations.js'), translationScript);
+    const values = translationRows.map(({ chapter, title, translations }) =>
+      `(${chapter},${sqlString(title)},${sqlString(JSON.stringify(translations))}::jsonb)`
+    );
+    const inserts = [];
+    for (let index = 0; index < values.length; index += 25) {
+      inserts.push(`INSERT INTO g12_definition_translation_backfill (chapter,title,paragraph_translations) VALUES\n${values.slice(index,index+25).join(',\n')};`);
+    }
+    const migrationPath = path.join(root, 'backend/migrations/026_backfill_g12_definition_translations.sql');
+    const migration = [
+      '-- Backfills Grade 12 definition translations into existing database rows.',
+      '-- Run after migration 005 and after the Grade 12 definitions have been imported.',
+      '-- Apply before deploying code that reads translations only from the database.',
+      '-- Existing non-empty paragraphTranslations arrays are preserved.',
+      'BEGIN;',
+      'CREATE TEMP TABLE g12_definition_translation_backfill (chapter integer,title text,paragraph_translations jsonb) ON COMMIT DROP;',
+      ...inserts,
+      `DO $$
+DECLARE mismatches integer;
+BEGIN
+  SELECT COUNT(*) INTO mismatches
+  FROM (
+    SELECT source.chapter,source.title,COUNT(target.id) AS matching_rows
+    FROM g12_definition_translation_backfill AS source
+    LEFT JOIN educational_content AS target
+      ON target.grade=12 AND target.category='definitions'
+      AND target.chapter=source.chapter::text AND target.title=source.title
+    GROUP BY source.chapter,source.title
+    HAVING COUNT(target.id) <> 1
+  ) AS unmatched;
+  IF mismatches > 0 THEN
+    RAISE EXCEPTION 'Expected exactly one Grade 12 definition row for each translation; found % mismatched titles.',mismatches;
+  END IF;
+END $$;`,
+      `UPDATE educational_content AS target
+SET content=jsonb_set(COALESCE(target.content,'{}'::jsonb),'{paragraphTranslations}',source.paragraph_translations,true),
+    updated_at=now()
+FROM g12_definition_translation_backfill AS source
+WHERE target.grade=12 AND target.category='definitions'
+  AND target.chapter=source.chapter::text AND target.title=source.title
+  AND NOT EXISTS (
+    SELECT 1
+    FROM jsonb_array_elements_text(
+      CASE WHEN jsonb_typeof(target.content->'paragraphTranslations')='array'
+        THEN target.content->'paragraphTranslations' ELSE '[]'::jsonb END
+    ) AS existing(translation)
+    WHERE NULLIF(btrim(existing.translation),'') IS NOT NULL
+  );`,
+      'COMMIT;',
+      '',
+      `SELECT chapter,COUNT(*) AS definitions_with_translations
+FROM educational_content
+WHERE grade=12 AND category='definitions'
+  AND jsonb_typeof(content->'paragraphTranslations')='array'
+  AND jsonb_array_length(content->'paragraphTranslations')>0
+GROUP BY chapter ORDER BY chapter::integer;`,
+      ''
+    ].join('\n');
+    fs.writeFileSync(migrationPath, migration);
+    console.log(`Wrote ${translationRows.length} Grade 12 definition translations to ${path.relative(root, migrationPath)}.`);
   }
   if (category === 'old_questions') {
     data.forEach((entry) => add(grade, category, entry.chapter, `Chapter ${entry.chapter}`, entry, 0));

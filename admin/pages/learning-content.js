@@ -113,12 +113,11 @@ function splitDefinitionLanguages(paragraphs) {
     return { english: english.trim(), myanmar: myanmar.trim() };
 }
 
-function getDefinitionTranslations(row, content) {
+function getDefinitionTranslations(content) {
     if (Array.isArray(content.paragraphTranslations) && content.paragraphTranslations.some(Boolean)) {
         return content.paragraphTranslations;
     }
-    if (String(row.grade || grade.value) !== '12') return [];
-    return window.G12_DEFINITION_TRANSLATIONS?.[String(row.chapter)]?.[row.title] || [];
+    return [];
 }
 
 function getObjectiveKind(content = {}) {
@@ -329,7 +328,7 @@ function buildContentFields(row = {}) {
 
     if (type === 'definitions') {
         const languages = splitDefinitionLanguages(content.paragraphs);
-        const paragraphTranslations = getDefinitionTranslations(row, content);
+        const paragraphTranslations = getDefinitionTranslations(content);
         const hasParagraphTranslations = paragraphTranslations.length > 0;
         const myanmar = hasParagraphTranslations
             ? paragraphTranslations.map((translation) => translation || '').join('\n')

@@ -1,46 +1,84 @@
 (() => {
   const grade = document.body.dataset.grade || 'G10';
   const kind = document.body.dataset.previewKind;
+  const category = kind === 'definitions' ? 'definitions' : 'objectives';
   const content = document.getElementById('lesson-content');
-  const addText = (parent, text, className) => {
-    const element = document.createElement('p');
-    if (className) element.className = className;
-    element.textContent = String(text ?? '');
-    parent.append(element);
+  const apiBase = window.PHYSICS_API_BASE_URL || 'https://uthk-physics-api.vercel.app';
+
+  const showMessage = (message) => {
+    const notice = document.createElement('p');
+    notice.className = 'preview-note';
+    notice.setAttribute('role', 'status');
+    notice.textContent = message;
+    content.replaceChildren(notice);
+  };
+  const loadScript = (src) => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error(`Unable to load ${src}`));
+    document.body.append(script);
+  });
+  const getRecords = async () => {
+    const query = new URLSearchParams({ grade: grade.slice(1), category, chapter: '1' });
+    const response = await fetch(`${apiBase}/api/public/educational-preview?${query}`);
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !Array.isArray(result.records)) {
+      throw new Error(result.message || 'သင်ခန်းစာ preview ကို database မှ ဖတ်မရပါ။');
+    }
+    return result.records;
+  };
+  const appendDefinitionParts = (paragraph, paragraphParts) => {
+    const parts = typeof paragraphParts === 'string' ? [{ text: paragraphParts }] : paragraphParts;
+    if (!Array.isArray(parts)) return;
+    parts.forEach((part) => {
+      if (part.text !== undefined) paragraph.append(document.createTextNode(String(part.text)));
+      else if (part.math) {
+        const math = document.createElement('span');
+        math.textContent = String(part.plain || part.tex || '');
+        paragraph.append(math);
+      }
+    });
   };
 
-  if (kind === 'definitions') {
-    (window.PREVIEW_DEFINITIONS || []).forEach((definition, index) => {
+  const renderDefinitions = (records) => {
+    content.replaceChildren();
+    records.forEach((record, index) => {
+      const definition = record.content || {};
       const card = document.createElement('article');
       card.className = 'preview-card definition-copy';
       const heading = document.createElement('h2');
-      heading.textContent = `${index + 1}. ${definition.title || 'Definition'}`;
+      heading.textContent = `${index + 1}. ${definition.title || record.title || 'Definition'}`;
       card.append(heading);
-      (definition.paragraphs || []).forEach((paragraphParts) => {
+      (Array.isArray(definition.paragraphs) ? definition.paragraphs : []).forEach((parts) => {
         const paragraph = document.createElement('p');
-        const parts = typeof paragraphParts === 'string' ? [{ text: paragraphParts }] : paragraphParts;
-        parts.forEach((part) => {
-          if (part.text !== undefined) paragraph.append(document.createTextNode(part.text));
-          else if (part.math) {
-            const math = document.createElement('span');
-            math.textContent = part.plain || part.tex || '';
-            paragraph.append(math);
-          }
-        });
+        appendDefinitionParts(paragraph, parts);
         card.append(paragraph);
       });
+      const translations = Array.isArray(definition.paragraphTranslations)
+        ? definition.paragraphTranslations.filter((translation) => typeof translation === 'string' && translation.trim())
+        : [];
+      if (translations.length) {
+        const translation = document.createElement('p');
+        translation.className = 'definition-translation';
+        translation.textContent = translations.join(' ');
+        card.append(translation);
+      }
       content.append(card);
     });
     document.title = `Definitions · ${grade} Chapter 1 Preview`;
-    return;
-  }
+  };
+  const renderObjectives = async (records) => {
+    const sections = new Map();
+    records.forEach((record) => {
+      const question = { ...(record.content || {}) };
+      const type = question.section || 'trueFalse';
+      delete question.section;
+      if (!sections.has(type)) sections.set(type, []);
+      sections.get(type).push(question);
+    });
+    if (!sections.size) throw new Error('Objective preview has no questions.');
 
-  if (kind === 'objectives') {
-    const quizData = window.PREVIEW_OBJECTIVES;
-    if (!Array.isArray(quizData?.sections) || !quizData.sections.length) {
-      content.textContent = 'Objective preview is unavailable.';
-      return;
-    }
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
     styles.href = '../page/objective-quiz.css';
@@ -72,20 +110,31 @@
     summary.hidden = true;
     summary.innerHTML = '<h3>လေ့ကျင့်မှုပြီးပါပြီ။</h3><p data-objective-score></p><button class="primary-button objective-retry" id="objective-retry" type="button">ပြန်လည်ဖြေဆိုရန်</button>';
     content.append(heading, notice, quiz, summary);
-    document.body.dataset.grade = grade;
-    document.body.dataset.chapter = '1';
+
     const chapterCount = { G10: 11, G11: 12, G12: 13 }[grade] || 1;
-    const gradeChapters = Array.from({ length: chapterCount }, () => ({ sections: [] }));
-    gradeChapters[0] = { sections: quizData.sections.map((section) => ({
-        type: section.type,
-        questions: (section.questions || []).map(({ number, ...question }) => question)
-      })) };
-    window.OBJECTIVE_QUIZ_DATA = { [grade]: gradeChapters };
-    const quizScript = document.createElement('script');
-    quizScript.src = '../page/objective-quiz.js';
-    document.body.append(quizScript);
+    const chapters = Array.from({ length: chapterCount }, (_, index) => ({
+      chapter: index + 1,
+      sections: index === 0
+        ? [...sections.entries()].map(([type, questions]) => ({ type, questions }))
+        : []
+    }));
+    document.body.dataset.chapter = '1';
+    window.OBJECTIVE_QUIZ_DATA = { [grade]: chapters };
+    await loadScript('../page/objective-quiz.js');
     document.title = `Objectives · ${grade} Chapter 1 Preview`;
-    return;
-  }
-  content.textContent = 'Preview content is unavailable.';
+  };
+
+  if (!content) return;
+  showMessage('သင်ခန်းစာ preview ကို database မှ ဖတ်နေသည်။');
+  getRecords()
+    .then(async (records) => {
+      if (!records.length) throw new Error('ဤအခန်းအတွက် preview အချက်အလက် မရှိပါ။');
+      if (kind === 'definitions') renderDefinitions(records);
+      else if (kind === 'objectives') await renderObjectives(records);
+      else throw new Error('Preview အမျိုးအစား မမှန်ပါ။');
+    })
+    .catch((error) => {
+      console.error('Unable to render database-backed lesson preview.', error);
+      showMessage(error.message || 'သင်ခန်းစာ preview ကို database မှ ဖတ်မရပါ။');
+    });
 })();

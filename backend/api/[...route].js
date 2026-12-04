@@ -298,6 +298,19 @@ export default async function handler(req, res) {
       const rows=await db`SELECT id,title,body,publish_at FROM announcements WHERE active=true AND publish_at<=now() ORDER BY publish_at DESC LIMIT 3`;
       return send(res,200,{ok:true,announcements:rows});
     }
+    if (route === '/public/educational-preview' && req.method === 'GET') {
+      const grade=Number(req.query.grade);
+      const category=String(req.query.category||'');
+      const chapter=String(req.query.chapter||'');
+      if(![10,11,12].includes(grade)||!['definitions','objectives','calculations'].includes(category)||chapter!=='1') {
+        return send(res,400,{ok:false,code:'INVALID_PREVIEW',message:'သင်ခန်းစာ preview အချက်အလက် မမှန်ပါ။'});
+      }
+      const rows=await db`SELECT id,grade,category,title,chapter,content,sort_order AS "sortOrder"
+        FROM educational_content
+        WHERE active=true AND grade=${grade} AND category=${category} AND chapter='1'
+        ORDER BY sort_order,title`;
+      return send(res,200,{ok:true,records:rows});
+    }
 
     if (route === '/educational-content' && req.method === 'GET') {
       const user = await getUser(req, db);

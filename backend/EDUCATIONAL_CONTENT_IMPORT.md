@@ -9,7 +9,9 @@ Run these in the Neon SQL Editor, in this order:
 
 Each seed is a one-time import for a new database. Do not rerun a seed after administrators have edited records, because it adds duplicate rows. The import includes 4,729 records: Grade 10 (1,188), Grade 11 (1,380), and Grade 12 (2,161). Grade 12 includes 13 old-question chapter summaries and 23 paper/sample entries.
 
-Grade 12 definition translations are stored alongside their source paragraphs in `G12def-data.js`. The seed builder generates translation maps for both the customer and admin apps. Customer pages can use the map when an existing database row has no translations; the Learning Content editor also loads that map and saves edited translations into the row's `paragraphTranslations` JSON field. New database seeds include the translations directly, so no schema migration is required.
+Grade 12 definition translations are stored alongside their source paragraphs in `G12def-data.js`, and new database seeds include them in each definition's `paragraphTranslations` field. To add the 473 translated paragraphs to an existing database, run `migrations/026_backfill_g12_definition_translations.sql` in Neon SQL Editor after the Grade 12 definitions have been imported and before deploying code that reads translations only from the database. The migration updates only Grade 12 definition rows, preserves existing non-empty translations, and checks that every source title matches exactly one database row. The customer and admin apps no longer load a static translation map.
+
+Public Chapter 1 preview pages load active Grade 10–12 definitions, objectives, and calculations from `/api/public/educational-preview`. The endpoint is limited to those three categories and Chapter 1; preview page layout and interface labels remain static.
 
 ## Replace Grade 12 calculations in an existing database
 
