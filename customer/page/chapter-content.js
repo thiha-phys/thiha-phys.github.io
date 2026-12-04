@@ -48,6 +48,78 @@ function appendMyanmarText(container, text) {
     });
 }
 
+function splitTexEquation(tex, plain) {
+    if (/\\begin\{/.test(tex)) {
+        return null;
+    }
+
+    const equalities = [];
+    let braceDepth = 0;
+    for (let index = 0; index < tex.length; index += 1) {
+        if (tex[index] === '\\') {
+            index += 1;
+        } else if (tex[index] === '{') {
+            braceDepth += 1;
+        } else if (tex[index] === '}') {
+            braceDepth = Math.max(0, braceDepth - 1);
+        } else if (tex[index] === '=' && braceDepth === 0) {
+            equalities.push(index);
+        }
+    }
+
+    const plainEqualities = [...plain.matchAll(/=/g)].map((match) => match.index);
+    if (!equalities.length || equalities.length !== plainEqualities.length) {
+        return null;
+    }
+
+    const splitAtEqualities = (value, positions) => {
+        const parts = [];
+        let start = 0;
+        positions.forEach((position) => {
+            parts.push(value.slice(start, position));
+            start = position;
+        });
+        parts.push(value.slice(start));
+        return parts;
+    };
+    const texParts = splitAtEqualities(tex, equalities);
+    const plainParts = splitAtEqualities(plain, plainEqualities);
+    return texParts.map((part, index) => ({
+        tex: part,
+        plain: plainParts[index]
+    }));
+}
+
+function appendMathSpan(container, tex, plain) {
+    const equation = document.createElement('span');
+    equation.className = 'chapter-math';
+    equation.textContent = plain;
+    equation.dataset.tex = tex;
+    equation.dataset.plain = plain;
+    equation.setAttribute('aria-label', plain);
+    container.append(equation);
+}
+
+function appendMath(container, tex, plain) {
+    const equationParts = grade === 'G12' && contentType === 'questions'
+        ? splitTexEquation(tex, plain)
+        : null;
+    if (!equationParts) {
+        appendMathSpan(container, tex, plain);
+        return;
+    }
+
+    const equation = document.createElement('span');
+    equation.className = 'chapter-equation';
+    equationParts.forEach((part) => {
+        const rowPart = document.createElement('span');
+        rowPart.className = 'chapter-equation-part';
+        appendMathSpan(rowPart, part.tex, part.plain);
+        equation.append(rowPart);
+    });
+    container.append(equation);
+}
+
 function appendParts(container, parts) {
     const segments = typeof parts === 'string' ? [{ text: parts }] : parts;
     segments.forEach((segment) => {
@@ -66,22 +138,117 @@ function appendParts(container, parts) {
             return;
         }
         if (segment.math) {
-            const equation = document.createElement('span');
-            equation.className = 'chapter-math';
-            equation.textContent = segment.plain;
-            equation.dataset.tex = segment.tex;
-            equation.dataset.plain = segment.plain;
-            equation.setAttribute('aria-label', segment.plain);
-            container.append(equation);
+            appendMath(container, segment.tex, segment.plain);
         }
     });
 }
 
-function appendParagraphs(container, paragraphs) {
+function getTextNodes(root) {
+    const textNodes = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    let offset = 0;
+    while ((node = walker.nextNode())) {
+        textNodes.push({ node, start: offset });
+        offset += node.textContent.length;
+    }
+    return textNodes;
+}
+
+function cloneTextRange(textNodes, startOffset, endOffset) {
+    const locate = (position) => {
+        for (const entry of textNodes) {
+            const end = entry.start + entry.node.textContent.length;
+            if (position < end) return { node: entry.node, offset: position - entry.start };
+        }
+        const last = textNodes[textNodes.length - 1];
+        return last ? { node: last.node, offset: last.node.textContent.length } : null;
+    };
+    const start = locate(startOffset);
+    const end = locate(endOffset);
+    if (!start || !end) return document.createDocumentFragment();
+    const range = document.createRange();
+    range.setStart(start.node, start.offset);
+    range.setEnd(end.node, end.offset);
+    return range.cloneContents();
+}
+
+function formatEquationParagraph(paragraph) {
+    const firstMath = paragraph.querySelector('.chapter-math');
+    const firstMathText = firstMath?.firstChild;
+    const textNodes = getTextNodes(paragraph);
+    const firstMathStart = textNodes.find((entry) => entry.node === firstMathText)?.start;
+    if (firstMathStart === undefined) return;
+
+    const equalities = [];
+    textNodes.forEach(({ node, start }) => {
+        if (node.parentElement.closest('.chapter-math')) return;
+        let index = node.textContent.indexOf('=');
+        while (index >= 0) {
+            const previous = node.textContent[index - 1];
+            const next = node.textContent[index + 1];
+            if (!/[<>=!]/.test(previous || '') && next !== '=') {
+                equalities.push(start + index);
+            }
+            index = node.textContent.indexOf('=', index + 1);
+        }
+    });
+    const equationEqualities = equalities.filter((index) => index >= firstMathStart);
+    if (!equationEqualities.length) return;
+
+    const equation = document.createElement('span');
+    equation.className = 'chapter-equation';
+    const startOffsets = [firstMathStart, ...equationEqualities];
+    const endOffsets = [...equationEqualities, paragraph.textContent.length];
+    startOffsets.forEach((start, index) => {
+        const rowPart = document.createElement('span');
+        rowPart.className = 'chapter-equation-part';
+        rowPart.append(cloneTextRange(textNodes, start, endOffsets[index]));
+        equation.append(rowPart);
+    });
+
+    paragraph.replaceChildren(
+        cloneTextRange(textNodes, 0, firstMathStart),
+        equation
+    );
+}
+
+function appendNumberedParagraph(container, paragraph) {
+    const text = paragraph.textContent;
+    const matches = [...text.matchAll(/\((iv|vi{0,3}|ix|x|i{1,3})\)/gi)];
+    if (!matches.length || text.slice(0, matches[0].index).trim()) {
+        container.append(paragraph);
+        return;
+    }
+
+    const textNodes = getTextNodes(paragraph);
+
+    matches.forEach((match, index) => {
+        const row = document.createElement('p');
+        row.className = 'numbered-question';
+        const label = document.createElement('span');
+        label.className = 'question-index';
+        label.textContent = match[0];
+        const content = document.createElement('span');
+        content.className = 'numbered-question-text';
+        const start = match.index + match[0].length;
+        const end = matches[index + 1]?.index ?? text.length;
+        content.append(cloneTextRange(textNodes, start, end));
+        row.append(label, content);
+        container.append(row);
+    });
+}
+
+function appendParagraphs(container, paragraphs, separateSubquestions = false) {
     paragraphs.forEach((parts) => {
         const paragraph = document.createElement('p');
         appendParts(paragraph, parts);
-        container.append(paragraph);
+        if (separateSubquestions) {
+            formatEquationParagraph(paragraph);
+            appendNumberedParagraph(container, paragraph);
+        } else {
+            container.append(paragraph);
+        }
     });
 }
 
@@ -99,7 +266,8 @@ function renderMath() {
     script.async = true;
     script.onload = () => {
         equations.forEach((equation) => {
-            equation.textContent = `\\(${equation.dataset.tex}\\)`;
+            const displayStyle = equation.closest('.chapter-equation') ? '\\displaystyle ' : '';
+            equation.textContent = `\\(${displayStyle}${equation.dataset.tex}\\)`;
         });
         window.MathJax.typesetPromise(equations).catch((error) => {
             console.error('Unable to typeset the chapter equations.', error);
@@ -152,7 +320,12 @@ if (chapterList) {
 
         const questionOrDefinition = document.createElement('div');
         questionOrDefinition.className = 'chapter-content-body';
-        appendParagraphs(questionOrDefinition, contentType === 'questions' ? item.question : item.paragraphs);
+        const separateSubquestions = grade === 'G12' && contentType === 'questions';
+        appendParagraphs(
+            questionOrDefinition,
+            contentType === 'questions' ? item.question : item.paragraphs,
+            separateSubquestions
+        );
         card.append(questionOrDefinition);
 
         if (contentType === 'questions') {
@@ -163,7 +336,7 @@ if (chapterList) {
             const answerContent = document.createElement('div');
             answerContent.className = 'chapter-answer-content';
             if (item.answer.length) {
-                appendParagraphs(answerContent, item.answer);
+                appendParagraphs(answerContent, item.answer, separateSubquestions);
             } else {
                 const notice = document.createElement('p');
                 notice.className = 'chapter-answer-unavailable';

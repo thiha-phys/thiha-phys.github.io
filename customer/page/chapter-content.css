@@ -123,6 +123,19 @@
     overflow-wrap: anywhere;
 }
 
+body[data-grade="G12"][data-content-type="questions"] .numbered-question {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 5px 8px;
+    margin-top: 10px;
+}
+
+body[data-grade="G12"][data-content-type="questions"] .question-index {
+    color: #285b9c;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 .myanmar-text {
     color: #0f766e;
 }
@@ -133,6 +146,27 @@
     margin: 0 2px;
     color: #0f172a;
     font-size: 1.03em;
+}
+
+.chapter-equation {
+    display: inline-flex;
+    max-width: 100%;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.3em;
+    vertical-align: baseline;
+}
+
+.chapter-equation-part {
+    display: inline-flex;
+    max-width: 100%;
+    min-width: 0;
+    align-items: baseline;
+    white-space: nowrap;
+}
+
+.chapter-equation .chapter-math {
+    margin: 0;
 }
 
 .chapter-math mjx-container {
