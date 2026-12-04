@@ -156,9 +156,6 @@
     if (category === 'calculations' && chapter && ['G10','G11','G12'].includes(grade)) {
       await loadStyle('/page/g12-calculation-format.css');
     }
-    if (category === 'short_questions' && chapter && grade === 'G12') {
-      await loadStyle('/page/g12-calculation-format.css');
-    }
     if (category === 'old_questions' && /^G12oqSet\.html$/i.test(path)) {
       const paperRecords = await getRecords('old_questions', '', { chapterPrefix:'Set ' });
       const nav=document.getElementById('oq-paper-nav');
