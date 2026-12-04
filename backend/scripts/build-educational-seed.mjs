@@ -4,6 +4,7 @@ import vm from 'node:vm';
 
 const root = process.cwd();
 const pages = path.join(root, 'customer/page');
+const adminPages = path.join(root, 'admin/pages');
 const sourcePages = path.join(root, 'import-source/educational');
 const seedDirectory = path.join(root, 'backend/seeds');
 const gradeArgument = process.argv[2];
@@ -79,10 +80,9 @@ for (const [file, globalName, grade, category] of [
         translations[String(index + 1)] = chapterTranslations;
       }
     });
-    fs.writeFileSync(
-      path.join(pages, 'G12def-translations.js'),
-      `window.G12_DEFINITION_TRANSLATIONS = ${JSON.stringify(translations)};\n`
-    );
+    const translationScript = `window.G12_DEFINITION_TRANSLATIONS = ${JSON.stringify(translations)};\n`;
+    fs.writeFileSync(path.join(pages, 'G12def-translations.js'), translationScript);
+    fs.writeFileSync(path.join(adminPages, 'G12def-translations.js'), translationScript);
   }
   if (category === 'old_questions') {
     data.forEach((entry) => add(grade, category, entry.chapter, `Chapter ${entry.chapter}`, entry, 0));

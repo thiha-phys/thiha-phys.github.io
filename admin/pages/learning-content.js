@@ -113,6 +113,14 @@ function splitDefinitionLanguages(paragraphs) {
     return { english: english.trim(), myanmar: myanmar.trim() };
 }
 
+function getDefinitionTranslations(row, content) {
+    if (Array.isArray(content.paragraphTranslations) && content.paragraphTranslations.some(Boolean)) {
+        return content.paragraphTranslations;
+    }
+    if (String(row.grade || grade.value) !== '12') return [];
+    return window.G12_DEFINITION_TRANSLATIONS?.[String(row.chapter)]?.[row.title] || [];
+}
+
 function getObjectiveKind(content = {}) {
     return ['trueFalse', 'fillBlank', 'multipleChoice'].includes(content.section)
         ? content.section
@@ -308,7 +316,9 @@ function buildContentFields(row = {}) {
     initialContentFields = {};
     titleLabel.textContent = type === 'definitions' ? 'Definition title' : 'Record title';
     const guidance = {
-        definitions: 'စာပိုဒ်တစ်ကြောင်းစီကို လိုင်းခွဲထည့်ပါ။ English နှင့် မြန်မာစာကို သီးခြားနေရာတွင် ပြင်ဆင်နိုင်ပါသည်။',
+        definitions: String(row.grade || grade.value) === '12'
+            ? 'လက်ရှိဘာသာပြန်ကို translation source မှ ပြထားသည်။ Save လုပ်လျှင် database ထဲသိမ်းမည်။ English paragraph တစ်ပိုဒ်စီအတွက် မြန်မာစာတစ်ကြောင်းစီထားပြီး ဘာသာပြန်မရှိပါက လိုင်းလွတ်ထားပါ။'
+            : 'စာပိုဒ်တစ်ကြောင်းစီကို လိုင်းခွဲထည့်ပါ။ English နှင့် မြန်မာစာကို သီးခြားနေရာတွင် ပြင်ဆင်နိုင်ပါသည်။',
         objectives: 'မေးခွန်းအမျိုးအစားကို ရွေးပြီး မေးခွန်း၊ ရွေးချယ်စရာနှင့် အဖြေကို ပြင်ဆင်ပါ။',
         calculations: 'မေးခွန်းနှင့် အဖြေတွက်ချက်မှုအဆင့်များကို သီးခြားပြင်ဆင်ပါ။ အဆင့်အသစ်အတွက် Add line ကိုနှိပ်ပါ။',
         short_questions: 'မေးခွန်းနှင့် အဖြေစာသားကို သီးခြားပြင်ဆင်ပါ။ လိုင်းအသစ်တစ်ခုစီသည် စာပိုဒ်အသစ်ဖြစ်ပါမည်။',
@@ -319,18 +329,25 @@ function buildContentFields(row = {}) {
 
     if (type === 'definitions') {
         const languages = splitDefinitionLanguages(content.paragraphs);
+        const paragraphTranslations = getDefinitionTranslations(row, content);
+        const hasParagraphTranslations = paragraphTranslations.length > 0;
+        const myanmar = hasParagraphTranslations
+            ? paragraphTranslations.map((translation) => translation || '').join('\n')
+            : languages.myanmar;
         const title = content.title || row.title || '';
         contentFields.append(
             makeField('English definition', languages.english, {
                 field: 'definition-english', multiline: true, rows: 4
             }),
-            makeField('Myanmar definition', languages.myanmar, {
+            makeField(hasParagraphTranslations ? 'Myanmar definition (one line per English paragraph)' : 'Myanmar definition', myanmar, {
                 field: 'definition-myanmar', multiline: true, rows: 4
             })
         );
         initialContentFields = {
             english: languages.english,
-            myanmar: languages.myanmar
+            myanmar,
+            paragraphTranslations,
+            hasParagraphTranslations
         };
         document.getElementById('edit-title').value = title;
         return;
@@ -599,6 +616,23 @@ function createContent() {
         const english = getField('definition-english').value;
         const myanmar = getField('definition-myanmar').value;
         if (!english.trim() && !myanmar.trim()) throw new Error('English သို့မဟုတ် Myanmar အဓိပ္ပာယ် အနည်းဆုံးတစ်ခု ဖြည့်ပါ။');
+        if (initialContentFields.hasParagraphTranslations) {
+            const englishParagraphs = textToParagraphs(english).filter((paragraph) => paragraph[0].text !== '');
+            const translationLines = myanmar.trim() ? myanmar.split(/\r?\n/) : [];
+            if (translationLines.length && translationLines.length !== englishParagraphs.length) {
+                throw new Error('Grade 12 တွင် English စာပိုဒ်တစ်ပိုဒ်စီအတွက် မြန်မာစာတစ်ကြောင်းစီ ထားပါ။ ဘာသာပြန်မရှိသည့်နေရာကို လိုင်းလွတ်ထားပါ။');
+            }
+            if (english !== initialContentFields.english) {
+                content.paragraphs = englishParagraphs;
+            }
+            if (myanmar !== initialContentFields.myanmar ||
+                !Array.isArray(content.paragraphTranslations) || !content.paragraphTranslations.some(Boolean)) {
+                content.paragraphTranslations = translationLines.length
+                    ? translationLines.map((translation) => translation.trim() || null)
+                    : Array(englishParagraphs.length).fill(null);
+            }
+            return content;
+        }
         if (english !== initialContentFields.english || myanmar !== initialContentFields.myanmar) {
             content.paragraphs = [
                 ...textToParagraphs(english),
