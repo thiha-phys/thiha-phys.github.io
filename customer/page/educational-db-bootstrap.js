@@ -26,6 +26,11 @@
   const loadScript = (src) => new Promise((resolve, reject) => {
     const script = document.createElement('script'); script.src = src; script.onload = resolve; script.onerror = reject; document.body.append(script);
   });
+  const loadAcademicRenderer = async () => {
+    if (window.CustomerAcademicRenderer) return;
+    await loadScript('/page/academic-content-renderer.js');
+    if (!window.CustomerAcademicRenderer) throw new Error('Academic content renderer failed to load.');
+  };
   const loadStyle = (href) => new Promise((resolve, reject) => {
     const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = href; link.onload = resolve; link.onerror = reject; document.head.append(link);
   });
@@ -64,36 +69,6 @@
       });
     });
     return template.content;
-  };
-  const normalizeLegacyCalculationCard = (card) => {
-    card.classList.add('g12-calculation-card');
-    const question = card.querySelector('.problem-question');
-    const content = card.querySelector('.problem-content');
-    if (question && content) {
-      card.insertBefore(question, content);
-      question.querySelectorAll(':scope > strong').forEach((label) => {
-        if (/^Q\s*:/i.test(label.textContent.trim())) label.remove();
-      });
-    }
-    content?.querySelectorAll(':scope > hr').forEach((rule) => rule.remove());
-    const details = content?.querySelector(':scope > details');
-    const summary = details?.querySelector(':scope > summary');
-    if (summary) summary.textContent = 'အဖြေနှင့် တွက်နည်းကြည့်ရန်';
-    const answer = details?.querySelector('.problem-answer');
-    if (answer) {
-      answer.classList.add('answer-content');
-      answer.querySelectorAll('strong').forEach((label) => {
-        if (/^Ans\s*:?$/i.test(label.textContent.trim())) label.remove();
-      });
-      const walker = document.createTreeWalker(answer, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walker.nextNode())) {
-        node.textContent = node.textContent.replace(/^\s*Ans\s*:\s*/i, '');
-      }
-      answer.querySelectorAll('p').forEach((paragraph) => {
-        if (!paragraph.textContent.trim() && !paragraph.children.length) paragraph.remove();
-      });
-    }
   };
   const groupChapterRecords = (records) => {
     const groups = new Map();
@@ -238,7 +213,9 @@
       const globalName = grade === 'G10' ? (type === 'questions' ? 'G10_SHORT_QUESTIONS' : 'G10_DEFINITIONS')
         : grade === 'G11' ? (type === 'questions' ? 'G11_SHORT_QUESTIONS' : 'G11_DEFINITION_CHAPTERS')
         : (type === 'questions' ? 'G12_SHORT_QUESTIONS' : 'G12_DEFINITIONS');
-      window[globalName] = chapters;
+      await loadAcademicRenderer();
+      window[globalName] = chapters.map((chapterItems) =>
+        chapterItems.map((item) => window.CustomerAcademicRenderer.normalizeContent(category, item)));
       // G11 definitions still use their legacy renderer and page markup. Load
       // it only after the database response has populated its chapter data.
       if (grade === 'G11' && category === 'definitions') await loadScript('/page/G11def.js');
@@ -270,6 +247,7 @@
       await loadScript('/page/objective-quiz.js'); return;
     }
     if (category === 'calculations') {
+      await loadAcademicRenderer();
       if (!chapter) {
         const list = document.querySelector('.chapter-list-container');
         list?.replaceChildren();
@@ -283,10 +261,14 @@
       list.replaceChildren();
       records.forEach((record) => {
         const content = record.content || {};
+        if (content.academicSchemaVersion === 1 && content.sections) {
+          list.append(window.CustomerAcademicRenderer.renderCalculation(record));
+          return;
+        }
         if (content.html) {
           const fragment = safeHtml(content.html);
           const card = fragment.querySelector('.problem-card');
-          if (grade === 'G11' && card) normalizeLegacyCalculationCard(card);
+          if (grade === 'G11' && card) window.CustomerAcademicRenderer.normalizeLegacyCalculationCard(card);
           list.append(fragment);
           return;
         }

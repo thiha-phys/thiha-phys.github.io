@@ -9,21 +9,29 @@ const workspace = document.getElementById('content-workspace');
 const browser = document.querySelector('.content-browser');
 const contentFields = document.getElementById('content-fields');
 const titleLabel = document.getElementById('title-label');
+const previewFrame = document.getElementById('customer-preview-frame');
+const versionList = document.getElementById('version-list');
+const discardDialog = document.getElementById('discard-dialog');
 const chapterCounts = {
     10: { objectives: 11, calculations: 11, definitions: 11 },
     11: { objectives: 12, calculations: 12, definitions: 12 },
-    12: { objectives: 13, calculations: 13, short_questions: 13, definitions: 13, old_questions: 13 }
+    12: { old_questions: 13, objectives: 13, calculations: 13, definitions: 13, short_questions: 13 }
 };
 const categoryOptions = {
     10: [['objectives', 'Objective questions'], ['calculations', 'Calculations'], ['definitions', 'Definitions']],
     11: [['objectives', 'Objective questions'], ['calculations', 'Calculations'], ['definitions', 'Definitions']],
-    12: [['objectives', 'Objective questions'], ['calculations', 'Calculations'], ['short_questions', 'Short questions'], ['definitions', 'Definitions'], ['old_questions', 'Old questions']]
+    12: [['old_questions', 'Old questions'], ['objectives', 'Objective questions'], ['calculations', 'Calculations'], ['definitions', 'Definitions'], ['short_questions', 'Short questions']]
 };
 const categoryLabels = Object.fromEntries(Object.values(categoryOptions).flat());
 const customerPageBase = 'https://customer-three-kappa.vercel.app/page/';
+const customerPreviewUrl = `${customerPageBase}admin-content-preview.html`;
 let editingRow = null;
 let initialContentFields = {};
 let loadedRows = [];
+let editorDirty = false;
+let editorConversionConfirmed = false;
+let editorFormatConversionConfirmed = false;
+let saveInProgress = false;
 
 function setMessage(text, isError = false) {
     message.textContent = text;
@@ -35,6 +43,23 @@ function element(tag, className, text) {
     if (className) node.className = className;
     if (text !== undefined) node.textContent = text;
     return node;
+}
+
+function objectiveOptionLabel(index) {
+    let value = index + 1;
+    let label = '';
+    while (value > 0) {
+        value -= 1;
+        label = String.fromCharCode(65 + (value % 26)) + label;
+        value = Math.floor(value / 26);
+    }
+    return label;
+}
+
+function markEditorDirty() {
+    if (editor.hidden) return;
+    editorDirty = true;
+    updateDraftCompare();
 }
 
 function makeField(labelText, value = '', options = {}) {
@@ -87,8 +112,23 @@ function paragraphsToText(paragraphs) {
     return paragraphs.map((paragraph) => {
         const parts = typeof paragraph === 'string' ? [{ text: paragraph }]
             : Array.isArray(paragraph) ? paragraph : [paragraph];
-        return parts.map((part) => part?.text ?? part?.plain ?? '').join('');
+        return parts.map((part) => part?.text ?? part?.plain ??
+            (part?.image ? `[Image${part.alt ? `: ${part.alt}` : ''}]` : '')).join('');
     }).join('\n');
+}
+
+function containsRichParts(value) {
+    if (Array.isArray(value)) return value.some(containsRichParts);
+    if (!value || typeof value !== 'object') return false;
+    if (value.math === true || value.image || value.tex) return true;
+    return Object.values(value).some(containsRichParts);
+}
+
+function richContentSourceText(content) {
+    return [content.paragraphs, content.question, content.answer]
+        .map(paragraphsToText)
+        .filter(Boolean)
+        .join('\n\n');
 }
 
 function textToParagraphs(text) {
@@ -107,7 +147,8 @@ function splitDefinitionLanguages(paragraphs) {
     };
     (Array.isArray(paragraphs) ? paragraphs : []).forEach((paragraph) => {
         const parts = Array.isArray(paragraph) ? paragraph : [paragraph];
-        parts.forEach((part) => append(part?.text ?? part?.plain ?? ''));
+        parts.forEach((part) => append(part?.text ?? part?.plain ??
+            (part?.image ? `[Image${part.alt ? `: ${part.alt}` : ''}]` : '')));
         english += '\n';
         myanmar += '\n';
     });
@@ -122,9 +163,11 @@ function getDefinitionTranslations(content) {
 }
 
 function getObjectiveKind(content = {}) {
-    return ['trueFalse', 'fillBlank', 'multipleChoice'].includes(content.section)
-        ? content.section
-        : 'trueFalse';
+    if (['trueFalse', 'fillBlank', 'multipleChoice'].includes(content.section)) return content.section;
+    if (Array.isArray(content.options)) return 'multipleChoice';
+    if (Array.isArray(content.answer)) return 'fillBlank';
+    if (typeof content.answer === 'boolean' || ['true', 'false'].includes(content.answer)) return 'trueFalse';
+    return 'multipleChoice';
 }
 
 function addObjectiveFields(kind, content = {}) {
@@ -145,16 +188,70 @@ function addObjectiveFields(kind, content = {}) {
         }));
         return;
     }
-    const options = Array.isArray(content.options) ? content.options.join('\n') : '';
-    const correct = Array.isArray(content.options) ? content.options[content.correct] || '' : '';
-    contentFields.append(makeField('Options (one option per line)', options, {
-        field: 'objective-options', multiline: true, rows: 4, required: true
-    }));
-    contentFields.append(makeField('Correct option', correct, {
-        field: 'objective-answer', required: true
-    }));
-    const hint = element('p', 'field-note', 'Correct option သည် Options ထဲရှိ စာသားတစ်ခုနှင့် တိတိကျကျ တူရပါမည်။');
-    contentFields.append(hint);
+    const optionHost = element('div', 'objective-option-editor');
+    const optionRows = element('div', 'objective-option-rows');
+    const correctLabel = element('label', 'content-field', 'Correct answer');
+    const correctSelect = element('select');
+    correctSelect.dataset.field = 'objective-correct';
+    correctLabel.append(correctSelect);
+    const refreshOptions = () => {
+        [...optionRows.children].forEach((item, index) => {
+            item.querySelector('.objective-option-letter').textContent = String.fromCharCode(65 + index);
+        });
+        const values = [...optionRows.querySelectorAll('[data-objective-option]')]
+            .map((input) => input.value.trim());
+        const selected = Number(correctSelect.value);
+        correctSelect.replaceChildren();
+        values.forEach((value, index) => {
+            const option = element('option', '', `${objectiveOptionLabel(index)} · ${value || `Option ${index + 1}`}`);
+            option.value = String(index);
+            correctSelect.append(option);
+        });
+        if (values.length) correctSelect.value = String(Number.isInteger(selected)
+            ? Math.max(0, Math.min(selected, values.length - 1))
+            : Math.max(0, Math.min(Number(content.correct) || 0, values.length - 1)));
+    };
+    const addOption = (value = '') => {
+        const row = element('div', 'objective-option-row');
+        const label = element('span', 'objective-option-letter');
+        const input = element('input');
+        input.type = 'text';
+        input.value = value;
+        input.placeholder = 'Answer option';
+        input.dataset.objectiveOption = 'true';
+        const remove = element('button', 'secondary', 'Remove');
+        remove.type = 'button';
+        remove.addEventListener('click', () => {
+            if (optionRows.children.length <= 2) return;
+            const removedIndex = [...optionRows.children].indexOf(row);
+            const selectedIndex = Number(correctSelect.value);
+            row.remove();
+            const nextIndex = selectedIndex > removedIndex
+                ? selectedIndex - 1
+                : selectedIndex === removedIndex
+                    ? Math.min(removedIndex, optionRows.children.length - 1)
+                    : selectedIndex;
+            correctSelect.value = String(nextIndex);
+            refreshOptions();
+        });
+        input.addEventListener('input', refreshOptions);
+        row.append(label, input, remove);
+        optionRows.append(row);
+        [...optionRows.children].forEach((item, index) => {
+            item.querySelector('.objective-option-letter').textContent = objectiveOptionLabel(index);
+        });
+        refreshOptions();
+    };
+    const existing = Array.isArray(content.options) ? [...content.options] : [];
+    while (existing.length < 3) existing.push('');
+    existing.forEach((value) => addOption(value));
+    correctSelect.value = String(Number.isInteger(content.correct) ? content.correct : 0);
+    const add = element('button', 'secondary', '+ Add option');
+    add.type = 'button';
+    add.addEventListener('click', () => addOption());
+    optionHost.append(correctLabel, add,
+        element('p', 'field-note', 'A, B, C အညွှန်းကို အလိုအလျောက်စီပေးမည်။ Correct answer ကို option စာသားထဲမှ ရွေးပါ။'));
+    contentFields.append(optionHost);
 }
 
 function addSolutionLine(value = '', options = {}) {
@@ -174,6 +271,189 @@ function addSolutionLine(value = '', options = {}) {
     remove.addEventListener('click', () => line.remove());
     line.append(input, remove);
     return line;
+}
+
+// Structured blocks keep prose and equations in separate, ordered fields.
+function renderCalculationBlocks(content) {
+    const host = element('section', 'calculation-block-editor');
+    const sectionNames = [
+        ['given', 'ပေးထားချက်'], ['find', 'ရှာရန်'],
+        ['solution', 'တွက်နည်း'], ['answer', 'အဖြေ']
+    ];
+    const schema = content.sections || {};
+    const legacyFlat = Array.isArray(content.editorBlocks) ? content.editorBlocks : [];
+    const addBlock = (section, language, kind, value = '') => {
+        const card = element('article', 'editor-block');
+        const head = element('div', 'editor-block-head');
+        head.append(element('span', '', kind === 'equation' ? 'Equation' : 'စာသား'));
+        const remove = element('button', 'secondary', 'ဖယ်ရန်');
+        remove.type = 'button';
+        remove.addEventListener('click', () => card.remove());
+        head.append(remove);
+        const input = element('textarea');
+        input.rows = kind === 'equation' ? 2 : 3;
+        input.dataset.editorBlock = section;
+        if (language) input.dataset.editorLanguage = language;
+        input.dataset.blockType = kind;
+        input.placeholder = kind === 'equation'
+            ? 'ဥပမာ α = (ω − ω_0) / t · Equation တစ်ကြောင်းစီရေးပါ'
+            : 'စာသားရေးပါ။ စာပိုဒ်ခွဲရန် လိုင်းအသစ်သုံးပါ။';
+        input.value = value;
+        card.append(head, input);
+        sectionHost(section, language).append(card);
+    };
+    const sectionHost = (key, language = '') =>
+        host.querySelector(`[data-section="${key}"][data-language="${language}"] .editor-section-blocks`);
+    const addSection = (parent, key, label, language = '', blocks = []) => {
+        const section = element('section', 'editor-section');
+        section.dataset.section = key;
+        section.dataset.language = language;
+        section.append(element('h3', '', label));
+        const blockHost = element('div', 'editor-section-blocks');
+        section.append(blockHost);
+        const actions = element('div', 'editor-mode-bar');
+        [['text', 'စာသားထည့်ရန်'], ['equation', 'Equation ထည့်ရန်']].forEach(([kind, text]) => {
+            const button = element('button', 'secondary', `＋ ${text}`);
+            button.type = 'button';
+            button.addEventListener('click', () => {
+                addBlock(key, language, kind);
+                markEditorDirty();
+            });
+            actions.append(button);
+        });
+        section.append(actions);
+        parent.append(section);
+        blocks.forEach((block) => addBlock(key, language, block.type, block.text || ''));
+    };
+    const question = element('section', 'editor-section');
+    question.dataset.section = 'question';
+    question.append(element('h3', '', 'မေးခွန်း'));
+    host.append(question);
+    addSection(question, 'question', 'English question', 'english', schema.question?.english || legacyFlat
+        .filter((block) => block.section === 'question').map(({ type, text }) => ({ type, text })));
+    addSection(question, 'question', 'မြန်မာဘာသာပြန်', 'myanmar', schema.question?.myanmar || []);
+    sectionNames.forEach(([key, label]) => {
+        addSection(host, key, label, '', schema[key] || legacyFlat
+            .filter((block) => block.section === key).map(({ type, text }) => ({ type, text })));
+    });
+    contentFields.append(host);
+    return host;
+}
+
+function serializeCalculationBlocks() {
+    const readBlocks = (section, language = '') => {
+        const selector = `[data-editor-block="${section}"]${language ? `[data-editor-language="${language}"]` : ':not([data-editor-language])'}`;
+        return [...contentFields.querySelectorAll(selector)].flatMap((field) =>
+            field.dataset.blockType === 'equation'
+                ? field.value.split(/\r?\n/).map((text) => ({ type: 'equation', text }))
+                : [{ type: 'text', text: field.value }]
+        );
+    };
+    return {
+        question: { english: readBlocks('question', 'english'), myanmar: readBlocks('question', 'myanmar') },
+        given: readBlocks('given'),
+        find: readBlocks('find'),
+        solution: readBlocks('solution'),
+        answer: readBlocks('answer')
+    };
+}
+
+function legacyMathText(node) {
+    const tag = node.tagName?.toLowerCase();
+    const children = [...(node.childNodes || [])].map(legacyMathText);
+    if (tag === 'mfrac') return `(${children[0] || ''})/(${children[1] || ''})`;
+    if (tag === 'msup') return `${children[0] || ''}^(${children[1] || ''})`;
+    if (tag === 'msub') return `${children[0] || ''}_(${children[1] || ''})`;
+    if (tag === 'msubsup') return `${children[0] || ''}_(${children[1] || ''})^(${children[2] || ''})`;
+    if (tag === 'msqrt' || tag === 'mroot') {
+        throw new Error('Legacy root notation cannot be converted automatically. Re-enter this equation in the equation editor.');
+    }
+    if (tag === 'math' || tag === 'mrow') return children.join('');
+    if (tag === 'mi' || tag === 'mn' || tag === 'mo' || tag === 'mtext') return node.textContent || '';
+    if (node.nodeType === Node.TEXT_NODE) return node.nodeValue || '';
+    if (tag === 'sup') return `^(${children.join('')})`;
+    if (tag === 'sub') return `_(${children.join('')})`;
+    return children.join('');
+}
+
+function legacyNodeText(node) {
+    if (node.nodeType === Node.TEXT_NODE) return node.nodeValue || '';
+    if (node.nodeType !== Node.ELEMENT_NODE) return '';
+    if (node.tagName.toLowerCase() === 'math') return legacyMathText(node);
+    if (node.tagName.toLowerCase() === 'br') return '\n';
+    const value = [...node.childNodes].map(legacyNodeText).join('');
+    if (node.tagName.toLowerCase() === 'sup') return `^(${value})`;
+    if (node.tagName.toLowerCase() === 'sub') return `_(${value})`;
+    return value;
+}
+
+function legacyCalculationBlocks(content) {
+    if (!content.html) {
+        const solution = Array.isArray(content.solution) ? content.solution
+            : content.solution == null ? [] : String(content.solution).split(/\r?\n/);
+        const answer = Array.isArray(content.answer) ? content.answer
+            : content.answer == null ? [] : String(content.answer).split(/\r?\n/);
+        return {
+            question: { english: [{ type: 'text', text: String(content.question || '') }], myanmar: [] },
+            given: [], find: [],
+            solution: solution.map((text) => ({ type: 'text', text: String(text) })),
+            answer: answer.map((text) => ({ type: 'text', text: String(text) }))
+        };
+    }
+    const template = document.createElement('template');
+    template.innerHTML = content.html;
+    const blocksFrom = (selector, equation = false) => {
+        const nodes = [...template.content.querySelectorAll(selector)];
+        return nodes.flatMap((node) => {
+            const text = legacyNodeText(node).trim();
+            if (!text) return [];
+            const isEquation = equation && (node.querySelector('math') || text.includes('='));
+            return [{ type: isEquation ? 'equation' : 'text', text }];
+        });
+    };
+    const directQuestion = [...template.content.querySelectorAll('.problem-question > p, .problem-question > .numbered-question')]
+        .map((node) => legacyNodeText(node).trim()).filter(Boolean).join('\n');
+    const translation = blocksFrom('.answer-translation');
+    const solution = [...template.content.querySelectorAll('.solution-step')].flatMap((step) => {
+        const heading = step.querySelector(':scope > h4');
+        const lines = [...step.querySelectorAll('.equation-lines > .equation')].map((node) => {
+            const text = legacyNodeText(node).trim();
+            return text ? { type: 'equation', text } : null;
+        }).filter(Boolean);
+        return [
+            ...(heading?.textContent.trim() ? [{ type: 'text', text: heading.textContent.trim() }] : []),
+            ...lines
+        ];
+    });
+    const answer = [...template.content.querySelectorAll('.result-row')].map((row) =>
+        [...row.children].map(legacyNodeText).join(' ').trim()
+    ).filter(Boolean).map((text) => ({ type: 'text', text }));
+    return {
+        question: {
+            english: directQuestion ? [{ type: 'text', text: directQuestion }] : [],
+            myanmar: translation
+        },
+        given: blocksFrom('.given-values > div', true),
+        find: blocksFrom('.find-values > div', true),
+        solution,
+        answer
+    };
+}
+
+function isEquationSyntaxValid(source) {
+    const text = String(source || '').trim()
+        .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (digit) => `_${'₀₁₂₃₄₅₆₇₈₉'.indexOf(digit)}`)
+        .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (digit) => `^${'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(digit)}`)
+        .replace(/⁻/g, '^-')
+        .replace(/⁺/g, '^+');
+    if (!text || !/^[\p{Script=Latin}\p{Script=Greek}\dα-ωΑ-Ωϕφπ°%.\s()+\-−×*·/=<>≤≥≈_^]+$/u.test(text)) return false;
+    let depth = 0;
+    for (const character of text) {
+        if (character === '(') depth += 1;
+        if (character === ')' && --depth < 0) return false;
+    }
+    if (depth !== 0 || /(?:[+×*·/=<>≤≥≈_^])\s*$/.test(text)) return false;
+    return !/(?:[+×*·/=<>≤≥≈])\s*(?:[+×*·/=<>≤≥≈])/.test(text);
 }
 
 function getHtmlLineInfo(html, selector) {
@@ -537,27 +817,52 @@ function buildContentFields(row = {}) {
     };
     if (guidance[type]) contentFields.append(element('p', 'editor-guidance', guidance[type]));
 
+    const hasRichLegacyParts = content.academicSchemaVersion !== 1 &&
+        (type === 'definitions' && containsRichParts(content.paragraphs) ||
+            type === 'short_questions' && (containsRichParts(content.question) || containsRichParts(content.answer)));
+    if (hasRichLegacyParts && !editorFormatConversionConfirmed) {
+        contentFields.append(
+            element('p', 'draft-notice', 'ဤ legacy content တွင် MathML သို့မဟုတ် image ပါဝင်သည်။ မပြောင်းဘဲထားလျှင် original format ကို အပြည့်အဝထိန်းသိမ်းပါမည်။ Convert လုပ်ပါက math ကို plain text အဖြစ်ပြောင်းပြီး image များကို alt စာသားဖြင့်သာ ထည့်မည်။ Published original သည် Publish အတည်ပြုမချင်း မပြောင်းလဲပါ။'),
+            element('pre', 'legacy-source', richContentSourceText(content) || 'Rich content ရှိသည်။')
+        );
+        const convert = element('button', 'secondary', 'ဒီ record ကို text editor သို့ ပြောင်းရန်');
+        convert.type = 'button';
+        convert.addEventListener('click', () => {
+            if (!confirm('ဤ record ၏ rich math/image format ကို plain text သို့ ပြောင်းမည်လား? Original published content သည် Publish အတည်ပြုမချင်း မပြောင်းလဲပါ။')) return;
+            editorFormatConversionConfirmed = true;
+            buildContentFields(row);
+            markEditorDirty();
+        });
+        contentFields.append(convert);
+        initialContentFields = { richLegacy: true };
+        return;
+    }
+
     if (type === 'definitions') {
         const languages = splitDefinitionLanguages(content.paragraphs);
-        const paragraphTranslations = getDefinitionTranslations(content);
-        const hasParagraphTranslations = paragraphTranslations.length > 0;
-        const myanmar = hasParagraphTranslations
-            ? paragraphTranslations.map((translation) => translation || '').join('\n')
-            : languages.myanmar;
+        const english = content.academicSchemaVersion === 1
+            ? (content.englishParagraphs || []).join('\n')
+            : content.paragraphTranslations?.some(Boolean)
+                ? paragraphsToText(content.paragraphs)
+                : languages.english;
+        const myanmar = content.academicSchemaVersion === 1
+            ? (content.myanmarParagraphs || []).join('\n')
+            : content.paragraphTranslations?.some(Boolean)
+                ? content.paragraphTranslations.map((translation) => translation || '').join('\n')
+                : languages.myanmar;
         const title = content.title || row.title || '';
         contentFields.append(
-            makeField('English definition', languages.english, {
+            makeField('English definition', english, {
                 field: 'definition-english', multiline: true, rows: 4
             }),
-            makeField(hasParagraphTranslations ? 'Myanmar definition (one line per English paragraph)' : 'Myanmar definition', myanmar, {
+            makeField('Myanmar definition', myanmar, {
                 field: 'definition-myanmar', multiline: true, rows: 4
             })
         );
         initialContentFields = {
-            english: languages.english,
+            english,
             myanmar,
-            paragraphTranslations,
-            hasParagraphTranslations
+            academicSchemaVersion: content.academicSchemaVersion || null
         };
         document.getElementById('edit-title').value = title;
         return;
@@ -570,25 +875,67 @@ function buildContentFields(row = {}) {
             ['multipleChoice', 'Multiple choice']
         ], kind, 'objective-kind');
         selector.querySelector('select').addEventListener('change', () => {
+            const questionText = getField('objective-question')?.value || content.text || '';
             contentFields.replaceChildren(selector);
-            addObjectiveFields(getField('objective-kind').value);
+            addObjectiveFields(getField('objective-kind').value, { ...content, text: questionText });
         });
         contentFields.append(selector);
         addObjectiveFields(kind, content);
         return;
     }
     if (type === 'short_questions') {
-        const question = paragraphsToText(content.question);
-        const answer = paragraphsToText(content.answer);
+        const question = content.academicSchemaVersion === 1
+            ? (content.englishQuestion || []).join('\n') : paragraphsToText(content.question);
+        const translation = content.academicSchemaVersion === 1
+            ? (content.myanmarQuestion || []).join('\n')
+            : String(content.questionTranslation || '');
+        const answer = content.academicSchemaVersion === 1
+            ? (content.answerParagraphs || []).join('\n') : paragraphsToText(content.answer);
         contentFields.append(
-            makeField('Question', question, { field: 'short-question', multiline: true, rows: 4, required: true }),
+            makeField('English question', question, { field: 'short-question', multiline: true, rows: 4, required: true }),
+            makeField('Myanmar translation', translation, { field: 'short-translation', multiline: true, rows: 4 }),
             makeField('Answer', answer, { field: 'short-answer', multiline: true, rows: 4 })
         );
-        initialContentFields = { question, answer };
+        initialContentFields = { question, translation, answer };
         return;
     }
     if (type === 'calculations') {
-        initialContentFields = calculationFields(content, row);
+        if (!row.id) {
+            initialContentFields = { calculationBlocks: renderCalculationBlocks({ sections: {} }) };
+            return;
+        }
+        if (content.academicSchemaVersion === 1 || (!content.html && content.editorVersion === 1)) {
+            initialContentFields = { calculationBlocks: renderCalculationBlocks(content) };
+            return;
+        }
+        contentFields.append(
+            element('p', 'draft-notice', content.html
+                ? 'Legacy HTML / MathML record ဖြစ်သည်။ Original published content ကို မပြောင်းဘဲ ထားပါမည်။ ပြောင်းလဲရာတွင် equation တစ်ကြောင်းချင်းစီကို ပြန်စစ်ပြီးမှ draft သိမ်းပါ။'
+                : 'Legacy calculation record ဖြစ်သည်။ Structured editor သို့ ကိုယ်တိုင်ပြောင်းပြီး အပိုင်းတိုင်းကို စစ်ဆေးရပါမည်။'),
+            element('pre', 'legacy-source', content.html
+                ? htmlToLines(content.html, '.problem-question, .given-list, .find-values, .solution-steps, .result-card')
+                : [String(content.question || ''), ...(Array.isArray(content.solution) ? content.solution : [])].join('\n'))
+        );
+        const convert = element('button', 'secondary', 'ဒီ record ကို structured blocks သို့ ပြောင်းရန်');
+        convert.type = 'button';
+        convert.addEventListener('click', () => {
+            if (!confirm('ဒီ record ၏ published version ကို မပြောင်းဘဲ structured draft စတင်မလား? ပြောင်းပြီးနောက် equation အားလုံးကို ကိုယ်တိုင်စစ်ဆေးပါ။')) return;
+            try {
+                const blocks = legacyCalculationBlocks(content);
+                contentFields.replaceChildren(
+                    element('p', 'draft-notice', 'Conversion ကို ဤ record တစ်ခုတည်းအတွက် စတင်ထားသည်။ Published original သည် Publish အတည်ပြုမချင်း မပြောင်းလဲပါ။')
+                );
+                renderCalculationBlocks({ sections: blocks });
+                editorConversionConfirmed = Boolean(row.id && row.hasPublished);
+                markEditorDirty();
+                updateDraftCompare();
+                refreshCustomerPreview();
+            } catch (error) {
+                setMessage(error.message, true);
+            }
+        });
+        contentFields.append(convert);
+        initialContentFields = { legacyCalculation: true };
         return;
     }
     if (type === 'old_questions') {
@@ -660,6 +1007,13 @@ function rebuildCategories() {
 function showEditor(row = {}) {
     closeEditor();
     editingRow = row;
+    editorConversionConfirmed = Boolean(
+        row.id && row.hasPublished && row.category === 'calculations' &&
+        row.publishedRecord?.content?.academicSchemaVersion !== 1 &&
+        row.content?.academicSchemaVersion === 1
+    );
+    editorDirty = false;
+    editorFormatConversionConfirmed = false;
     workspace.classList.add('has-editor');
     [grade, category, chapter, search, ...browser.querySelectorAll('button')].forEach((control) => {
         control.disabled = true;
@@ -668,7 +1022,6 @@ function showEditor(row = {}) {
     document.getElementById('edit-grade').value = row.grade || grade.value;
     const recordCategory = row.category || category.value;
     document.getElementById('edit-category').value = recordCategory;
-    document.getElementById('edit-category-label').value = categoryLabels[recordCategory] || recordCategory;
     document.getElementById('edit-chapter').value = row.chapter || chapter.value || 'Chapter 1';
     document.getElementById('edit-title').value = row.title || '';
     document.getElementById('edit-order').value = row.sortOrder ?? 0;
@@ -678,7 +1031,15 @@ function showEditor(row = {}) {
         ? `${row.title} · Grade ${row.grade} · ${categoryLabels[row.category] || row.category} · ${row.chapter}`
         : `Grade ${grade.value} · ${categoryLabels[category.value] || category.value} · ${chapter.value || 'Chapter 1'}`;
     buildContentFields(row);
+    document.getElementById('draft-status').textContent = row.hasDraft
+        ? `Draft သိမ်းပြီးပါပြီ (${row.draftUpdatedAt ? new Date(row.draftUpdatedAt).toLocaleString() : 'မ publish ရသေးပါ'})။ Customer တွင် မပြသသေးပါ။`
+        : 'Draft မသိမ်းရသေးပါ။ Customer တွင် မပြသေးပါ။';
+    document.getElementById('history-panel').hidden = !row.id;
+    versionList.replaceChildren();
+    previewFrame.hidden = true;
+    updateDraftCompare();
     editor.hidden = false;
+    loadVersionHistory(row.id);
     if (window.matchMedia('(max-width: 900px)').matches) {
         editor.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -691,6 +1052,10 @@ function closeEditor() {
         control.disabled = false;
     });
     editingRow = null;
+    editorDirty = false;
+    editorFormatConversionConfirmed = false;
+    previewFrame.hidden = true;
+    previewFrame.src = 'about:blank';
 }
 
 function renderRows(rows) {
@@ -714,20 +1079,23 @@ function renderRows(rows) {
         const top = element('div', 'record-top');
         const info = element('div', 'record-info');
         const chapterLabel = /^Set\s/i.test(row.chapter) ? row.chapter : `Chapter ${row.chapter}`;
-        const status = row.active === false ? ' · Hidden from customers' : '';
+        const status = [
+            row.hasDraft ? 'Draft not published' : '',
+            row.active === false ? 'Hidden from customers' : ''
+        ].filter(Boolean).join(' · ');
         info.append(
             element('h3', '', row.title),
-            element('p', 'record-meta', `Grade ${row.grade} · ${categoryLabels[row.category] || row.category} · ${chapterLabel}${status}`),
+            element('p', 'record-meta', `Grade ${row.grade} · ${categoryLabels[row.category] || row.category} · ${chapterLabel}${status ? ` · ${status}` : ''}`),
             element('p', 'record-preview', getRecordPreview(row) || 'No text preview available.')
         );
         const actions = element('div', 'record-actions');
         const edit = element('button', 'edit-btn', 'Edit');
         edit.type = 'button';
         edit.addEventListener('click', () => showEditor(row));
-        const remove = element('button', 'delete-btn', 'Delete');
+        const remove = element('button', 'delete-btn', 'Archive');
         remove.type = 'button';
         remove.addEventListener('click', async () => {
-            if (!confirm(`Delete “${row.title}”?`)) return;
+            if (!confirm(`Archive “${row.title}”? It will no longer be shown to customers.`)) return;
             try {
                 await AdminApi.deleteEducationalContent(row.id);
                 await load();
@@ -747,13 +1115,19 @@ function getRecordPreview(row) {
     const content = row.content && typeof row.content === 'object' ? row.content : {};
     let preview = '';
     if (row.category === 'definitions') {
-        preview = paragraphsToText(content.paragraphs);
+        preview = content.academicSchemaVersion === 1
+            ? [...(content.englishParagraphs || []), ...(content.myanmarParagraphs || [])].join('\n')
+            : paragraphsToText(content.paragraphs);
     } else if (row.category === 'objectives') {
-        preview = content.text || '';
+        preview = [content.text || '', ...(content.options || [])].filter(Boolean).join(' · ');
     } else if (row.category === 'short_questions') {
-        preview = paragraphsToText(content.question);
+        preview = content.academicSchemaVersion === 1
+            ? [...(content.englishQuestion || []), ...(content.myanmarQuestion || []), ...(content.answerParagraphs || [])].join('\n')
+            : paragraphsToText(content.question);
     } else if (row.category === 'calculations') {
-        preview = content.question || htmlToLines(content.html, '.problem-question, .problem-content > p, .problem-card p');
+        preview = content.academicSchemaVersion === 1
+            ? calculationContentText(content)
+            : content.question || htmlToLines(content.html, '.problem-question, .problem-content > p, .problem-card p');
     } else if (row.category === 'old_questions') {
         const paper = content.paper || content;
         const count = ['sectionA', 'sectionB'].reduce((total, section) => {
@@ -767,6 +1141,67 @@ function getRecordPreview(row) {
         preview = content.question || content.text || '';
     }
     return String(preview).replace(/\s+/g, ' ').trim().slice(0, 320);
+}
+
+function calculationContentText(content) {
+    const labels = {
+        question: 'Question',
+        given: 'ပေးထားချက်',
+        find: 'ရှာရန်',
+        solution: 'တွက်နည်း',
+        answer: 'အဖြေ'
+    };
+    const sections = content.sections || {};
+    return Object.entries(labels).map(([key, label]) => {
+        const value = sections[key];
+        const blocks = key === 'question'
+            ? [...(value?.english || []), ...(value?.myanmar || [])]
+            : value || [];
+        return `${label}\n${blocks.map((block) => block.text || '').join('\n')}`;
+    }).join('\n\n');
+}
+
+function getRecordText(row) {
+    if (!row) return 'မူရင်း published record မရှိပါ။';
+    const content = row.content && typeof row.content === 'object' ? row.content : {};
+    if (row.category === 'calculations' && content.academicSchemaVersion === 1) {
+        return calculationContentText(content);
+    }
+    if (row.category === 'definitions' && content.academicSchemaVersion === 1) {
+        return `English definition\n${(content.englishParagraphs || []).join('\n')}\n\nMyanmar definition\n${(content.myanmarParagraphs || []).join('\n')}`;
+    }
+    if (row.category === 'short_questions' && content.academicSchemaVersion === 1) {
+        return `English question\n${(content.englishQuestion || []).join('\n')}\n\nMyanmar translation\n${(content.myanmarQuestion || []).join('\n')}\n\nAnswer\n${(content.answerParagraphs || []).join('\n')}`;
+    }
+    return getRecordPreview(row) || htmlToLines(content.html, '.problem-question, .problem-content > p, .problem-card p') || JSON.stringify(content, null, 2);
+}
+
+function updateDraftCompare() {
+    const original = editingRow?.hasPublished === false ? null : (
+        editingRow?.publishedRecord || (editingRow?.id ? {
+            ...editingRow,
+            content: editingRow.publishedContent || editingRow.content
+        } : null)
+    );
+    document.getElementById('original-content').textContent = getRecordText(original);
+    let draftText;
+    try {
+        const record = {
+            ...editingRow,
+            grade: Number(document.getElementById('edit-grade').value || grade.value),
+            category: document.getElementById('edit-category').value || category.value,
+            title: document.getElementById('edit-title').value,
+            chapter: document.getElementById('edit-chapter').value,
+            content: createContent()
+        };
+        draftText = getRecordText(record);
+    } catch {
+        draftText = [...editor.querySelectorAll('#content-fields input, #content-fields textarea, #content-fields select')]
+            .filter((field) => field.type !== 'button' && field.type !== 'checkbox')
+            .map((field) => `${field.closest('label')?.firstChild?.textContent?.trim() || 'Content'}\n${field.value}`)
+            .join('\n\n');
+    }
+    document.getElementById('draft-content').textContent = draftText || 'Content မဖြည့်ရသေးပါ။';
 }
 
 async function load() {
@@ -817,39 +1252,15 @@ function createContent() {
     const type = document.getElementById('edit-category').value;
     const content = { ...(editingRow?.content || {}) };
     if (type === 'definitions') {
-        const title = document.getElementById('edit-title').value.trim();
-        content.title = title;
+        if (initialContentFields.richLegacy && !editorFormatConversionConfirmed) return content;
         const english = getField('definition-english').value;
         const myanmar = getField('definition-myanmar').value;
         if (!english.trim() && !myanmar.trim()) throw new Error('English သို့မဟုတ် Myanmar အဓိပ္ပာယ် အနည်းဆုံးတစ်ခု ဖြည့်ပါ။');
-        if (initialContentFields.hasParagraphTranslations) {
-            const englishParagraphs = textToParagraphs(english).filter((paragraph) => paragraph[0].text !== '');
-            const englishChanged = english !== initialContentFields.english;
-            const translationsChanged = myanmar !== initialContentFields.myanmar;
-            const expectedParagraphs = englishChanged
-                ? englishParagraphs.length
-                : Array.isArray(content.paragraphs) ? content.paragraphs.length : englishParagraphs.length;
-            if (englishChanged) {
-                content.paragraphs = englishParagraphs;
-            }
-            if (translationsChanged || englishChanged ||
-                !Array.isArray(content.paragraphTranslations) || !content.paragraphTranslations.some(Boolean)) {
-                const translationLines = myanmar === '' ? [] : myanmar.split(/\r?\n/);
-                if (translationLines.length && translationLines.length !== expectedParagraphs) {
-                    throw new Error('Grade 12 တွင် English စာပိုဒ်တစ်ပိုဒ်စီအတွက် မြန်မာစာတစ်ကြောင်းစီ ထားပါ။ ဘာသာပြန်မရှိသည့်နေရာကို လိုင်းလွတ်ထားပါ။');
-                }
-                content.paragraphTranslations = translationLines.length
-                    ? translationLines.map((translation) => translation.trim() || null)
-                    : Array(expectedParagraphs).fill(null);
-            }
-            return content;
-        }
-        if (english !== initialContentFields.english || myanmar !== initialContentFields.myanmar) {
-            content.paragraphs = [
-                ...textToParagraphs(english),
-                ...textToParagraphs(myanmar)
-            ].filter((paragraph) => paragraph[0].text !== '');
-        }
+        content.academicSchemaVersion = 1;
+        content.englishParagraphs = english.split(/\r?\n/);
+        content.myanmarParagraphs = myanmar.split(/\r?\n/);
+        delete content.paragraphs;
+        delete content.paragraphTranslations;
         return content;
     }
     if (type === 'objectives') {
@@ -873,11 +1284,18 @@ function createContent() {
             delete result.options;
             delete result.correct;
         } else {
-            const options = getField('objective-options').value.split(/\r?\n/).map((option) => option.trim()).filter(Boolean);
-            const answer = getField('objective-answer').value.trim();
-            if (options.length < 2) throw new Error('ရွေးချယ်စရာ အနည်းဆုံး ၂ ခု ထည့်ပါ။');
-            const correct = options.indexOf(answer);
-            if (correct < 0) throw new Error('မှန်ကန်သောအဖြေသည် ရွေးချယ်စရာများထဲမှ တစ်ခုဖြစ်ရပါမည်။');
+            const options = [...contentFields.querySelectorAll('[data-objective-option]')]
+                .map((option) => option.value.trim());
+            if (options.length < 2 || options.some((option) => !option)) {
+                throw new Error('ရွေးချယ်စရာအနည်းဆုံး ၂ ခုကို အလွတ်မထားဘဲ ဖြည့်ပါ။');
+            }
+            if (new Set(options.map((option) => option.toLocaleLowerCase())).size !== options.length) {
+                throw new Error('ရွေးချယ်စရာစာသားများ ထပ်နေပါသည်။ ထပ်နေသော option ကို ပြင်ပါ။');
+            }
+            const correct = Number(getField('objective-correct').value);
+            if (!Number.isInteger(correct) || correct < 0 || correct >= options.length) {
+                throw new Error('မှန်ကန်သောအဖြေကို ရွေးချယ်ပါ။');
+            }
             result.options = options;
             result.correct = correct;
             delete result.answer;
@@ -885,43 +1303,46 @@ function createContent() {
         return result;
     }
     if (type === 'short_questions') {
+        if (initialContentFields.richLegacy && !editorFormatConversionConfirmed) return content;
         const question = getField('short-question').value;
+        const translation = getField('short-translation').value;
         const answer = getField('short-answer').value;
         if (!question.trim()) throw new Error('မေးခွန်းစာသား ဖြည့်ပါ။');
-        if (question !== initialContentFields.question || !Array.isArray(content.question)) {
-            content.question = textToParagraphs(question);
-        }
-        if (answer !== initialContentFields.answer || !Array.isArray(content.answer)) {
-            content.answer = answer.trim() ? textToParagraphs(answer) : [];
-        }
-        content.label = content.label || document.getElementById('edit-title').value.trim();
+        content.academicSchemaVersion = 1;
+        content.englishQuestion = question.split(/\r?\n/);
+        content.myanmarQuestion = translation.split(/\r?\n/);
+        content.answerParagraphs = answer.split(/\r?\n/);
+        delete content.question;
+        delete content.questionTranslation;
+        delete content.answer;
         return content;
     }
     if (type === 'calculations') {
-        const question = getField('calculation-question').value.trim();
-        if (!question) throw new Error('မေးခွန်းစာသား ဖြည့်ပါ။');
-        const solutionLines = [...contentFields.querySelectorAll('[data-solution-line]')]
-            .map((line) => line.value.trim());
-        if (initialContentFields.htmlBacked && solutionLines.some((line) => !line)) {
-            throw new Error('Formatted calculation တွင် solution line ကို အလွတ်မထားပါနှင့်။ မူရင်း format ကို မပြောင်းလဲထားပါ။');
+        if (!contentFields.querySelector('[data-editor-block]')) {
+            return content;
         }
-        const solution = initialContentFields.htmlBacked ? solutionLines : solutionLines.filter(Boolean);
-        const currentSolution = solution.join('\n');
-        if (question !== initialContentFields.question || currentSolution !== initialContentFields.solution) {
-            if (initialContentFields.htmlBacked) {
-                const questionSelector = '.problem-question, .problem-content > p, .problem-card p';
-                const answerSelector = '.problem-answer, .problem-content details > div';
-                if (question !== initialContentFields.question) {
-                    content.html = replaceHtmlLines(content.html, questionSelector, question.split(/\r?\n/));
+        const sections = serializeCalculationBlocks();
+        const hasText = (blocks) => blocks.some((block) => block.text.trim());
+        if (!hasText(sections.question.english)) throw new Error('English question section is required.');
+        if (!hasText(sections.solution)) throw new Error('At least one calculation step is required.');
+        if (!hasText(sections.answer)) throw new Error('Final answer section is required.');
+        Object.entries(sections).forEach(([key, value]) => {
+            const blocks = key === 'question' ? [...value.english, ...value.myanmar] : value;
+            blocks.filter((block) => block.type === 'equation').forEach((block, index) => {
+                if (!block.text.trim()) throw new Error(`${key} equation ${index + 1} is empty.`);
+                if (!isEquationSyntaxValid(block.text)) {
+                    throw new Error(`${key} equation ${index + 1} has unsupported or incomplete math syntax. Input is unchanged.`);
                 }
-                if (currentSolution !== initialContentFields.solution) {
-                    content.html = replaceHtmlLines(content.html, answerSelector, solution);
-                }
-            } else {
-                content.question = question;
-                content.solution = solution;
-            }
-        }
+            });
+        });
+        content.academicSchemaVersion = 1;
+        content.sections = sections;
+        delete content.editorVersion;
+        delete content.editorBlocks;
+        delete content.html;
+        delete content.question;
+        delete content.solution;
+        delete content.answer;
         return content;
     }
     if (type === 'old_questions') {
@@ -948,6 +1369,7 @@ function createContent() {
     if (type === 'one_mark') {
         content.question = getField('one-mark-question').value.trim();
         content.answer = getField('one-mark-answer').value.trim();
+        if (!content.question || !content.answer) throw new Error('One-mark question နှင့် answer နှစ်ခုစလုံး လိုအပ်ပါသည်။');
     }
     return content;
 }
@@ -956,43 +1378,280 @@ grade.addEventListener('change', () => { rebuildCategories(); rebuildChapters();
 category.addEventListener('change', () => { rebuildChapters(); load(); });
 chapter.addEventListener('change', load);
 document.getElementById('add').addEventListener('click', () => showEditor());
-document.getElementById('cancel').addEventListener('click', closeEditor);
-document.getElementById('close-editor').addEventListener('click', closeEditor);
+document.getElementById('cancel').addEventListener('click', requestEditorClose);
+document.getElementById('close-editor').addEventListener('click', requestEditorClose);
 search.addEventListener('input', () => renderRows(loadedRows));
+editor.addEventListener('input', (event) => {
+    if (event.target.matches('input:not([type="hidden"]), textarea, select')) markEditorDirty();
+});
+editor.addEventListener('change', (event) => {
+    if (event.target.matches('input:not([type="hidden"]), textarea, select')) markEditorDirty();
+});
 editor.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const saveButton = editor.querySelector('[type="submit"]');
-    saveButton.disabled = true;
-    saveButton.textContent = 'Saving…';
     try {
-        const content = createContent();
-        await AdminApi.saveEducationalContent({
-            id: document.getElementById('record-id').value || undefined,
-            grade: Number(document.getElementById('edit-grade').value),
-            category: document.getElementById('edit-category').value,
-            chapter: document.getElementById('edit-chapter').value.trim(),
-            title: document.getElementById('edit-title').value.trim(),
-            sortOrder: Number(document.getElementById('edit-order').value || 0),
-            active: document.getElementById('edit-active').value === 'true',
-            content
-        });
-        editor.hidden = true;
-        await load();
-        setMessage('Saved to database.');
-    } catch (error) {
-        setMessage(error.message || 'Content could not be saved.', true);
-    } finally {
-        saveButton.disabled = false;
-        saveButton.textContent = 'Save content';
+        await saveDraft();
+    } catch {
+        // saveDraft displays the validation or API error.
+    }
+});
+contentFields.addEventListener('click', (event) => {
+    if (event.target.closest('button')) queueMicrotask(markEditorDirty);
+});
+document.getElementById('publish-content').addEventListener('click', publishCurrentDraft);
+document.getElementById('preview-draft').addEventListener('click', previewCurrentDraft);
+document.getElementById('history-panel').addEventListener('toggle', (event) => {
+    if (event.currentTarget.open) loadVersionHistory(editingRow?.id);
+});
+discardDialog.addEventListener('click', async (event) => {
+    const action = event.target.closest('[data-discard-action]')?.dataset.discardAction;
+    if (!action) return;
+    if (action === 'cancel') {
+        discardDialog.close();
+        return;
+    }
+    if (action === 'discard') {
+        discardDialog.close();
+        closeEditor();
+        return;
+    }
+    if (action === 'save') {
+        discardDialog.close();
+        try {
+            await saveDraft();
+            closeEditor();
+        } catch {
+            // saveDraft displays the error and keeps the editor open.
+        }
+    }
+});
+window.addEventListener('beforeunload', (event) => {
+    if (!editor.hidden && editorDirty) {
+        event.preventDefault();
+        event.returnValue = '';
     }
 });
 
+function currentEditorRecord() {
+    return {
+        id: document.getElementById('record-id').value || undefined,
+        grade: Number(document.getElementById('edit-grade').value),
+        category: document.getElementById('edit-category').value,
+        chapter: document.getElementById('edit-chapter').value.trim(),
+        title: document.getElementById('edit-title').value.trim(),
+        sortOrder: Number(document.getElementById('edit-order').value || 0),
+        active: document.getElementById('edit-active').value === 'true',
+        content: createContent()
+    };
+}
+
+function updateLoadedRecord(record) {
+    const index = loadedRows.findIndex((row) => row.id === record.id);
+    if (index >= 0) loadedRows[index] = record;
+    else loadedRows.push(record);
+    renderRows(loadedRows);
+}
+
+async function saveDraft() {
+    if (saveInProgress) return;
+    saveInProgress = true;
+    const saveButton = document.getElementById('save-draft');
+    const originalText = saveButton.textContent;
+    saveButton.disabled = true;
+    saveButton.textContent = 'Saving draft…';
+    try {
+        const draft = currentEditorRecord();
+        const saved = await AdminApi.saveEducationalContent(draft, {
+            conversionConfirmed: editorConversionConfirmed
+        });
+        const previous = editingRow || {};
+        editingRow = {
+            ...previous,
+            ...saved,
+            id: saved.id || draft.id,
+            grade: Number(saved.grade ?? draft.grade),
+            sortOrder: Number(saved.sortOrder ?? draft.sortOrder),
+            active: saved.active === undefined ? draft.active : saved.active === true || saved.active === 'true',
+            publishedRecord: previous.publishedRecord || null,
+            publishedContent: previous.publishedContent || null,
+            hasPublished: previous.hasPublished === true,
+            hasDraft: true
+        };
+        document.getElementById('record-id').value = editingRow.id;
+        editorDirty = false;
+        editorFormatConversionConfirmed = false;
+        document.getElementById('draft-status').textContent =
+            'Draft ကို database တွင် သိမ်းပြီးပါပြီ။ Publish မလုပ်မချင်း Customer တွင် မပြသပါ။';
+        setMessage('Draft saved. Customers still see the published version.');
+        updateDraftCompare();
+        updateLoadedRecord(editingRow);
+        await loadVersionHistory(editingRow.id);
+        return editingRow;
+    } catch (error) {
+        setMessage(error.message || 'Draft could not be saved.', true);
+        throw error;
+    } finally {
+        saveInProgress = false;
+        saveButton.disabled = false;
+        saveButton.textContent = originalText;
+    }
+}
+
+async function publishCurrentDraft() {
+    if (saveInProgress) return;
+    if (!confirm('ဤ content ကို Customer app တွင် ယခုပြသရန် Publish လုပ်မလား?')) return;
+    const publishButton = document.getElementById('publish-content');
+    publishButton.disabled = true;
+    try {
+        if (editorDirty || !editingRow?.hasDraft) await saveDraft();
+        const published = await AdminApi.publishEducationalContent(editingRow.id);
+        editingRow = {
+            ...editingRow,
+            ...published,
+            grade: Number(published.grade),
+            sortOrder: Number(published.sortOrder),
+            active: published.active === true || published.active === 'true',
+            publishedContent: published.content,
+            publishedRecord: {
+                ...published,
+                grade: Number(published.grade),
+                sortOrder: Number(published.sortOrder),
+                active: published.active === true || published.active === 'true'
+            },
+            hasPublished: true,
+            hasDraft: false
+        };
+        editorDirty = false;
+        editorConversionConfirmed = false;
+        document.getElementById('draft-status').textContent = 'Published version ကို Customer များထံ ပြသပြီးပါပြီ။';
+        updateDraftCompare();
+        updateLoadedRecord(editingRow);
+        await loadVersionHistory(editingRow.id);
+        setMessage('Published successfully.');
+    } catch (error) {
+        setMessage(error.message || 'Content could not be published.', true);
+    } finally {
+        publishButton.disabled = false;
+    }
+}
+
+async function loadVersionHistory(id) {
+    if (!id) {
+        versionList.replaceChildren(element('p', 'field-note', 'ပထမဆုံး publish လုပ်ပြီးနောက် version history ပေါ်လာပါမည်။'));
+        return;
+    }
+    try {
+        const versions = await AdminApi.getEducationalContentVersions(id);
+        versionList.replaceChildren();
+        if (!versions.length) {
+            versionList.append(element('p', 'field-note', 'Published version မရှိသေးပါ။'));
+            return;
+        }
+        versions.forEach((version) => {
+            const item = element('div', 'version-item');
+            const details = element('div');
+            const date = version.createdAt ? new Date(version.createdAt).toLocaleString() : '';
+            details.append(
+                element('strong', '', `v${version.versionNumber} · ${version.changeType}`),
+                element('p', '', date)
+            );
+            item.append(details);
+            if (version.changeType !== 'baseline' || versions.length > 1) {
+                const restore = element('button', 'secondary', 'Restore');
+                restore.type = 'button';
+                restore.addEventListener('click', () => restoreVersion(version));
+                item.append(restore);
+            }
+            versionList.append(item);
+        });
+    } catch (error) {
+        versionList.replaceChildren(element('p', 'notice is-error', error.message));
+    }
+}
+
+async function restoreVersion(version) {
+    if (editorDirty) {
+        setMessage('Restore မလုပ်မီ လက်ရှိပြင်ဆင်ချက်ကို draft သိမ်းပါ၊ သို့မဟုတ် discard လုပ်ပါ။', true);
+        return;
+    }
+    const savedDraftWarning = editingRow.hasDraft
+        ? ' Saved unpublished draft ကိုလည်း ဖယ်ရှားမည်။'
+        : '';
+    if (!confirm(`Version ${version.versionNumber} ကို current published content အဖြစ် ပြန်ထားမလား? ယခင် history ကို မဖျက်ပါ။${savedDraftWarning}`)) return;
+    try {
+        const restored = await AdminApi.restoreEducationalContentVersion(editingRow.id, version.id);
+        const row = {
+            ...restored,
+            grade: Number(restored.grade),
+            sortOrder: Number(restored.sortOrder),
+            active: restored.active === true || restored.active === 'true',
+            publishedContent: restored.content,
+            publishedRecord: {
+                ...restored,
+                grade: Number(restored.grade),
+                sortOrder: Number(restored.sortOrder),
+                active: restored.active === true || restored.active === 'true'
+            },
+            hasPublished: true,
+            hasDraft: false
+        };
+        updateLoadedRecord(row);
+        showEditor(row);
+        setMessage(`Version ${version.versionNumber} restored as a new version.`);
+    } catch (error) {
+        setMessage(error.message || 'Version could not be restored.', true);
+    }
+}
+
+function requestEditorClose() {
+    if (editorDirty) {
+        discardDialog.showModal();
+        return;
+    }
+    closeEditor();
+}
+
+function previewCurrentDraft() {
+    try {
+        const record = currentEditorRecord();
+        const previewUrl = new URL(customerPreviewUrl);
+        previewUrl.searchParams.set('parentOrigin', location.origin);
+        previewUrl.searchParams.set('grade', String(record.grade));
+        previewUrl.searchParams.set('category', record.category);
+        previewUrl.searchParams.set('chapter', record.chapter);
+        previewUrl.searchParams.set('preview', String(Date.now()));
+        previewFrame.hidden = false;
+        previewFrame.src = previewUrl.href;
+        previewFrame.dataset.previewRecord = JSON.stringify(record);
+        previewFrame.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        setMessage('Customer preview is loading.');
+    } catch (error) {
+        setMessage(error.message || 'Preview could not be rendered.', true);
+    }
+}
+
 window.addEventListener('message', (event) => {
-    const frame = contentFields.querySelector('[data-calculation-preview]');
-    if (event.source !== frame?.contentWindow ||
-        event.data?.type !== 'customer-calculation-preview-height') return;
-    const height = Number(event.data.height);
-    if (Number.isFinite(height)) frame.style.height = `${Math.max(320, Math.min(height, 1400))}px`;
+    const calculationFrame = contentFields.querySelector('[data-calculation-preview]');
+    if (event.source === calculationFrame?.contentWindow &&
+        event.data?.type === 'customer-calculation-preview-height') {
+        const height = Number(event.data.height);
+        if (Number.isFinite(height)) calculationFrame.style.height = `${Math.max(320, Math.min(height, 1400))}px`;
+        return;
+    }
+    if (event.source !== previewFrame.contentWindow) return;
+    if (event.data?.type === 'customer-preview-ready') {
+        try {
+            const record = JSON.parse(previewFrame.dataset.previewRecord || 'null');
+            previewFrame.contentWindow.postMessage({ type: 'admin-academic-preview', record }, '*');
+        } catch (error) {
+            setMessage(error.message || 'Preview data could not be sent.', true);
+        }
+    } else if (event.data?.type === 'customer-preview-error') {
+        setMessage(event.data.message || 'Customer preview could not be rendered.', true);
+    } else if (event.data?.type === 'customer-preview-height') {
+        const height = Number(event.data.height);
+        if (Number.isFinite(height)) previewFrame.style.height = `${Math.max(360, Math.min(height, 2000))}px`;
+    }
 });
 
 rebuildCategories();

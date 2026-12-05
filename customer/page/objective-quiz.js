@@ -44,6 +44,16 @@ const sectionTitles = {
 const allQuestions = (chapter) => chapter.sections.flatMap((section) =>
     section.questions.map((question) => ({ ...question, type: section.type }))
 );
+const optionLabel = (index) => {
+    let value = index + 1;
+    let label = '';
+    while (value > 0) {
+        value -= 1;
+        label = String.fromCharCode(65 + (value % 26)) + label;
+        value = Math.floor(value / 26);
+    }
+    return label;
+};
 
 const chapterList = document.getElementById('chapter-content-list');
 if (chapterList) {
@@ -237,7 +247,7 @@ if (chapterList) {
             button.className = 'objective-option';
             button.type = 'button';
             button.textContent = question.type === 'multipleChoice'
-                ? `${String.fromCharCode(65 + index)}. ${choice}`
+                ? `${optionLabel(index)}. ${choice}`
                 : choice;
             button.addEventListener('click', () => {
                 options.querySelectorAll('button').forEach((item) => { item.disabled = true; });
@@ -258,7 +268,7 @@ if (chapterList) {
                     false,
                     question.type === 'trueFalse'
                         ? `မမှန်ပါ။ အဖြေမှန်မှာ ${choices[correctIndex]} ဖြစ်ပါသည်။`
-                        : `မမှန်ပါ။ အဖြေမှန်မှာ ${String.fromCharCode(65 + correctIndex)} ဖြစ်ပါသည်။`,
+                        : `မမှန်ပါ။ အဖြေမှန်မှာ ${optionLabel(correctIndex)} ဖြစ်ပါသည်။`,
                     elements,
                     sectionIndex
                 );

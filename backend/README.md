@@ -49,6 +49,16 @@ Customers can register with a phone number and password; email is optional. They
 
 Migration `006_password_reset_requests.sql` creates a separate request table and uses `IF NOT EXISTS` for its table and indexes, so rerunning it after a successful run will not create duplicate database objects. It does not duplicate or alter existing user accounts. A partial unique index allows at most one pending/approved reset request per user at a time.
 
+## Academic content drafts and versions
+
+Before deploying the academic-content editor/API update, run `migrations/028_academic_content_drafts_and_versions.sql` in Neon SQL Editor. It creates separate draft and published-version tables and snapshots the current published records as baseline versions. It does not update existing `educational_content` rows. Customer endpoints continue reading only the active published rows; saving a draft does not change customer-visible content.
+
+The Admin API supports draft save, publish, version history, and restore at `/api/admin/educational-content`, `/publish`, `/versions`, and `/restore`. These routes require an authenticated Admin account. Publishing and restoring atomically update the published row, append a version snapshot, and remove any saved draft.
+
+New structured calculation records use `academicSchemaVersion: 1` with ordered `text`/`equation` blocks under `sections.question.english`, `sections.question.myanmar`, `sections.given`, `sections.find`, `sections.solution`, and `sections.answer`. Definitions and short questions use separate English/Myanmar paragraph arrays. Legacy records remain in their current format until an Admin explicitly converts that individual record and publishes it.
+
+To roll back the schema, use `migrations/028_rollback_academic_content_drafts_and_versions.sql` only if no drafts or non-baseline versions have been created. The rollback deliberately refuses to drop tables containing saved drafts or published history.
+
 ## Current migration scope
 
 The database stores customer accounts/sessions, books, settings, delivery cities, customer bookstore directory, customer orders/order items, Admin shop orders/partners, book stock, feedback, private customer/Admin discussion messages, and announcements. Discussion messages are text-only and capped at 4,000 characters; Admin deletion removes message rows from the table. The Admin UI manages books/prices/weights, delivery cities/fees, the bookstore directory, shop orders, stock, Royal shipment/statement imports, and announcements. Royal Excel parsing has been connected to the database API, but still needs validation against the owner's actual Royal exports before production use. Historical order import and Grade 10–12 content migration remain outstanding. The `Code.gs` file is retained temporarily as a reference for those legacy workflows; it is not called by the new app runtime.

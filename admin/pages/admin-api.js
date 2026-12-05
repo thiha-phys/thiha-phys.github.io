@@ -184,14 +184,51 @@
         return result.records || [];
     }
 
-    async function saveEducationalContent(record) {
+    async function saveEducationalContent(record, { conversionConfirmed = false } = {}) {
         const response = await apiFetch(`${API_URL}/api/admin/educational-content`, {
             method: record.id ? 'PUT' : 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('physicsLearningHubSession') || ''}` },
-            body: JSON.stringify({ record })
+            body: JSON.stringify({ record, conversionConfirmed })
         });
         const result = await response.json();
-        if (!response.ok || !result.ok) throw new Error(result.message || 'သင်ခန်းစာ သိမ်းမရပါ။');
+        if (!response.ok || !result.ok) {
+            const error = new Error(result.message || 'သင်ခန်းစာ draft သိမ်းမရပါ။');
+            error.code = result.code;
+            throw error;
+        }
+        return result.record;
+    }
+
+    async function publishEducationalContent(id) {
+        const response = await apiFetch(`${API_URL}/api/admin/educational-content/publish`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('physicsLearningHubSession') || ''}` },
+            body: JSON.stringify({ id })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.message || 'သင်ခန်းစာကို publish မလုပ်နိုင်ပါ။');
+        return result.record;
+    }
+
+    async function getEducationalContentVersions(contentId) {
+        const params = new URLSearchParams({ contentId });
+        const response = await apiFetch(`${API_URL}/api/admin/educational-content/versions?${params}`, {
+            cache: 'no-store',
+            headers: { Authorization: `Bearer ${localStorage.getItem('physicsLearningHubSession') || ''}` }
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.message || 'Version history ကို ဖတ်မရပါ။');
+        return result.versions || [];
+    }
+
+    async function restoreEducationalContentVersion(id, versionId) {
+        const response = await apiFetch(`${API_URL}/api/admin/educational-content/restore`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('physicsLearningHubSession') || ''}` },
+            body: JSON.stringify({ id, versionId })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.message || 'Version ကို restore မလုပ်နိုင်ပါ။');
         return result.record;
     }
 
@@ -606,6 +643,9 @@
         getMasterData,
         getEducationalContent,
         saveEducationalContent,
+        publishEducationalContent,
+        getEducationalContentVersions,
+        restoreEducationalContentVersion,
         deleteEducationalContent,
         saveMasterData,
         getBookstores,

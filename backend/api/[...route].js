@@ -1,8 +1,9 @@
 import { neon } from '@neondatabase/serverless';
-import { randomBytes, scrypt as scryptCallback, timingSafeEqual, createHash } from 'node:crypto';
+import { randomBytes, randomUUID, scrypt as scryptCallback, timingSafeEqual, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import { normalizeCarInfo, royalShipmentCharges } from '../lib/order-delivery.js';
 import { customerCashCollection, receivedAmountForSummary, receivedAmountToStore } from '../lib/order-payment.js';
+import { validateAcademicRecord } from '../lib/academic-content.js';
 
 const scrypt = promisify(scryptCallback);
 const MAX_DISCUSSION_MESSAGE_LENGTH = 4000;
@@ -558,33 +559,206 @@ export default async function handler(req, res) {
     }
     if (route === '/admin/educational-content' && req.method === 'GET') {
       const grade=Number(req.query.grade||0),category=String(req.query.category||''),chapter=String(req.query.chapter||'');
-      const rows=await db`SELECT id,grade,category,title,chapter,content,sort_order AS "sortOrder",active,updated_at AS "updatedAt" FROM educational_content
-        WHERE (${grade===0} OR grade=${grade}) AND (${category==='' } OR category=${category}) AND (${chapter==='' } OR chapter=${chapter})
-        ORDER BY grade,category,chapter,sort_order,title`;
+      const rows=await db`SELECT ec.id,
+          COALESCE((d.record_data->>'grade')::smallint,ec.grade) AS grade,
+          COALESCE(d.record_data->>'category',ec.category) AS category,
+          COALESCE(d.record_data->>'title',ec.title) AS title,
+          COALESCE(d.record_data->>'chapter',ec.chapter) AS chapter,
+          COALESCE(d.record_data->'content',ec.content) AS content,
+          COALESCE((d.record_data->>'sortOrder')::integer,ec.sort_order) AS "sortOrder",
+          COALESCE((d.record_data->>'active')::boolean,ec.active) AS active,
+          ec.content AS "publishedContent",
+          jsonb_build_object('grade',ec.grade,'category',ec.category,'title',ec.title,'chapter',ec.chapter,
+            'content',ec.content,'sortOrder',ec.sort_order,'active',ec.active) AS "publishedRecord",
+          EXISTS(SELECT 1 FROM educational_content_versions v WHERE v.content_id=ec.id) AS "hasPublished",
+          (d.content_id IS NOT NULL) AS "hasDraft",
+          ec.updated_at AS "publishedUpdatedAt",d.updated_at AS "draftUpdatedAt"
+        FROM educational_content ec
+        LEFT JOIN educational_content_drafts d ON d.content_id=ec.id
+        WHERE (${grade===0} OR COALESCE((d.record_data->>'grade')::smallint,ec.grade)=${grade})
+          AND (${category==='' } OR COALESCE(d.record_data->>'category',ec.category)=${category})
+          AND (${chapter==='' } OR COALESCE(d.record_data->>'chapter',ec.chapter)=${chapter})
+        ORDER BY grade,category,chapter,"sortOrder",title`;
       return send(res,200,{ok:true,records:rows});
     }
+    if (route === '/admin/educational-content/versions' && req.method === 'GET') {
+      const contentId=String(req.query.contentId||'');
+      if(!UUID_PATTERN.test(contentId)) return send(res,400,{ok:false,message:'သင်ခန်းစာမှတ်တမ်း ID မမှန်ပါ။'});
+      const rows=await db`SELECT id,version_number AS "versionNumber",record_data AS record,
+          change_type AS "changeType",restored_from AS "restoredFrom",created_at AS "createdAt"
+        FROM educational_content_versions WHERE content_id=${contentId}
+        ORDER BY version_number DESC`;
+      return send(res,200,{ok:true,versions:rows});
+    }
     if (route === '/admin/educational-content' && ['POST','PUT'].includes(req.method)) {
-      const body=await readBody(req),record=body.record||body;
-      const grade=Number(record.grade),category=String(record.category||''),chapter=String(record.chapter||'').trim(),title=String(record.title||'').trim();
-      const validCategories=['old_questions','one_mark','objectives','calculations','short_questions','definitions'];
-      if(![10,11,12].includes(grade)||!validCategories.includes(category)||!chapter||!title||record.content==null) return send(res,400,{ok:false,message:'အတန်း၊ အမျိုးအစား၊ အခန်း၊ ခေါင်းစဉ်နှင့် အကြောင်းအရာ ဖြည့်ပါ။'});
+      const body=await readBody(req);
+      let record;
+      try {
+        record=validateAcademicRecord(body.record||body);
+      } catch(error) {
+        return send(res,400,{ok:false,code:'INVALID_ACADEMIC_CONTENT',message:error.message});
+      }
+      const id=record.id || randomUUID();
+      const conversionConfirmed=body.conversionConfirmed===true;
+      if(req.method==='PUT'){
+        if(!UUID_PATTERN.test(id)) return send(res,400,{ok:false,message:'ပြင်ဆင်မည့် မှတ်တမ်း ID မမှန်ပါ။'});
+        const published=await db`SELECT category,content FROM educational_content WHERE id=${id} LIMIT 1`;
+        if(!published.length) return send(res,404,{ok:false,message:'သင်ခန်းစာမှတ်တမ်းကို မတွေ့ပါ။'});
+        const changesLegacyCalculation = published[0].category==='calculations' &&
+          published[0].content?.academicSchemaVersion!==1 &&
+          JSON.stringify(record.content)!==JSON.stringify(published[0].content);
+        if(changesLegacyCalculation && !conversionConfirmed) {
+          return send(res,409,{ok:false,code:'LEGACY_CONVERSION_REQUIRED',message:'မူရင်း calculation ကို structured editor သို့ ပြောင်းမည်ဟု အတည်ပြုပြီးမှ draft သိမ်းပါ။'});
+        }
+      }
       const content=cleanEducationalContent(record.content);
-      const sortOrder=Number.isSafeInteger(Number(record.sortOrder))?Number(record.sortOrder):0;
+      const recordData={
+        id,grade:record.grade,category:record.category,title:record.title,chapter:record.chapter,
+        content,sortOrder:record.sortOrder,active:record.active,
+        convertedFromLegacy:conversionConfirmed
+      };
       if(req.method==='POST'){
-        const rows=await db`INSERT INTO educational_content(grade,category,title,chapter,content,sort_order,active) VALUES (${grade},${category},${title},${chapter},${JSON.stringify(content)}::jsonb,${sortOrder},${record.active!==false}) RETURNING id,grade,category,title,chapter,content,sort_order AS "sortOrder",active,updated_at AS "updatedAt"`;
+        const rows=await db`WITH created AS (
+            INSERT INTO educational_content(id,grade,category,title,chapter,content,sort_order,active)
+            VALUES (${id},${record.grade},${record.category},${record.title},${record.chapter},
+              '{}'::jsonb,${record.sortOrder},false)
+            RETURNING id
+          ), draft AS (
+            INSERT INTO educational_content_drafts(content_id,record_data,updated_by)
+            SELECT created.id,${JSON.stringify(recordData)}::jsonb,${user.id} FROM created
+            RETURNING content_id,record_data,updated_at
+          )
+          SELECT draft.record_data->>'id' AS id,draft.record_data->>'grade' AS grade,
+            draft.record_data->>'category' AS category,draft.record_data->>'title' AS title,
+            draft.record_data->>'chapter' AS chapter,draft.record_data->'content' AS content,
+            draft.record_data->>'sortOrder' AS "sortOrder",draft.record_data->>'active' AS active,
+            true AS "hasDraft",draft.updated_at AS "draftUpdatedAt"
+          FROM draft`;
         return send(res,201,{ok:true,record:rows[0]});
       }
-      const id=String(record.id||'');
-      if(!id) return send(res,400,{ok:false,message:'ပြင်ဆင်မည့် မှတ်တမ်း ID မရှိပါ။'});
-      const rows=await db`UPDATE educational_content SET grade=${grade},category=${category},title=${title},chapter=${chapter},content=${JSON.stringify(content)}::jsonb,sort_order=${sortOrder},active=${record.active!==false},updated_at=now() WHERE id=${id} RETURNING id,grade,category,title,chapter,content,sort_order AS "sortOrder",active,updated_at AS "updatedAt"`;
+      if(!UUID_PATTERN.test(id)) return send(res,400,{ok:false,message:'ပြင်ဆင်မည့် မှတ်တမ်း ID မမှန်ပါ။'});
+      const rows=await db`WITH existing AS (
+          SELECT id FROM educational_content WHERE id=${id} FOR UPDATE
+        ), draft AS (
+          INSERT INTO educational_content_drafts(content_id,record_data,updated_by)
+          SELECT existing.id,${JSON.stringify(recordData)}::jsonb,${user.id} FROM existing
+          ON CONFLICT (content_id) DO UPDATE SET
+            record_data=EXCLUDED.record_data,updated_by=EXCLUDED.updated_by,updated_at=now()
+          RETURNING content_id,record_data,updated_at
+        )
+        SELECT draft.record_data->>'id' AS id,draft.record_data->>'grade' AS grade,
+          draft.record_data->>'category' AS category,draft.record_data->>'title' AS title,
+          draft.record_data->>'chapter' AS chapter,draft.record_data->'content' AS content,
+          draft.record_data->>'sortOrder' AS "sortOrder",draft.record_data->>'active' AS active,
+          true AS "hasDraft",draft.updated_at AS "draftUpdatedAt"
+        FROM draft`;
       if(!rows.length)return send(res,404,{ok:false,message:'သင်ခန်းစာမှတ်တမ်းကို မတွေ့ပါ။'});
+      return send(res,200,{ok:true,record:rows[0]});
+    }
+    if (route === '/admin/educational-content/publish' && req.method === 'POST') {
+      const body=await readBody(req),id=String(body.id||'');
+      if(!UUID_PATTERN.test(id)) return send(res,400,{ok:false,message:'သင်ခန်းစာမှတ်တမ်း ID မမှန်ပါ။'});
+      const draftRows=await db`SELECT record_data FROM educational_content_drafts WHERE content_id=${id} LIMIT 1`;
+      if(!draftRows.length) return send(res,404,{ok:false,code:'DRAFT_NOT_FOUND',message:'သိမ်းထားသော draft မတွေ့ပါ။'});
+      try {
+        validateAcademicRecord(draftRows[0].record_data);
+      } catch(error) {
+        return send(res,400,{ok:false,code:'INVALID_ACADEMIC_CONTENT',message:error.message});
+      }
+      const rows=await db`WITH source AS (
+          SELECT ec.id,d.record_data
+          FROM educational_content ec
+          JOIN educational_content_drafts d ON d.content_id=ec.id
+          WHERE ec.id=${id}
+          FOR UPDATE OF ec,d
+        ), updated AS (
+          UPDATE educational_content ec SET
+            grade=(source.record_data->>'grade')::smallint,
+            category=source.record_data->>'category',
+            title=source.record_data->>'title',
+            chapter=source.record_data->>'chapter',
+            content=source.record_data->'content',
+            sort_order=(source.record_data->>'sortOrder')::integer,
+            active=(source.record_data->>'active')::boolean,
+            updated_at=now()
+          FROM source WHERE ec.id=source.id
+          RETURNING ec.id,ec.grade,ec.category,ec.title,ec.chapter,ec.content,
+            ec.sort_order,ec.active,ec.updated_at
+        ), version AS (
+          INSERT INTO educational_content_versions(content_id,record_data,change_type,created_by)
+          SELECT id,jsonb_build_object('id',id,'grade',grade,'category',category,'title',title,
+              'chapter',chapter,'content',content,'sortOrder',sort_order,'active',active),
+            'publish',${user.id}
+          FROM updated
+          RETURNING id AS "versionId"
+        ), removed AS (
+          DELETE FROM educational_content_drafts
+          WHERE content_id=${id} AND EXISTS (SELECT 1 FROM version)
+          RETURNING content_id
+        )
+        SELECT updated.id,updated.grade,updated.category,updated.title,updated.chapter,
+          updated.content,updated.sort_order AS "sortOrder",updated.active,
+          updated.updated_at AS "updatedAt",version."versionId"
+        FROM updated CROSS JOIN version`;
+      if(!rows.length)return send(res,404,{ok:false,code:'DRAFT_NOT_FOUND',message:'Draft-ийг publish хийж чадсангүй.'});
+      return send(res,200,{ok:true,record:rows[0]});
+    }
+    if (route === '/admin/educational-content/restore' && req.method === 'POST') {
+      const body=await readBody(req),id=String(body.id||''),versionId=String(body.versionId||'');
+      if(!UUID_PATTERN.test(id)||!UUID_PATTERN.test(versionId)) {
+        return send(res,400,{ok:false,message:'မှတ်တမ်း သို့မဟုတ် version ID မမှန်ပါ။'});
+      }
+      const rows=await db`WITH source AS (
+          SELECT ec.id,v.id AS source_version,v.record_data
+          FROM educational_content ec
+          JOIN educational_content_versions v ON v.content_id=ec.id
+          WHERE ec.id=${id} AND v.id=${versionId}
+          FOR UPDATE OF ec
+        ), updated AS (
+          UPDATE educational_content ec SET
+            grade=(source.record_data->>'grade')::smallint,
+            category=source.record_data->>'category',
+            title=source.record_data->>'title',
+            chapter=source.record_data->>'chapter',
+            content=source.record_data->'content',
+            sort_order=(source.record_data->>'sortOrder')::integer,
+            active=(source.record_data->>'active')::boolean,
+            updated_at=now()
+          FROM source WHERE ec.id=source.id
+          RETURNING ec.id,ec.grade,ec.category,ec.title,ec.chapter,ec.content,
+            ec.sort_order,ec.active,ec.updated_at,source.source_version
+        ), version AS (
+          INSERT INTO educational_content_versions(content_id,record_data,change_type,restored_from,created_by)
+          SELECT id,jsonb_build_object('id',id,'grade',grade,'category',category,'title',title,
+              'chapter',chapter,'content',content,'sortOrder',sort_order,'active',active),
+            'restore',source_version,${user.id}
+          FROM updated
+          RETURNING id AS "versionId"
+        ), removed AS (
+          DELETE FROM educational_content_drafts
+          WHERE content_id=${id} AND EXISTS (SELECT 1 FROM version)
+          RETURNING content_id
+        )
+        SELECT updated.id,updated.grade,updated.category,updated.title,updated.chapter,
+          updated.content,updated.sort_order AS "sortOrder",updated.active,
+          updated.updated_at AS "updatedAt",version."versionId"
+        FROM updated CROSS JOIN version`;
+      if(!rows.length)return send(res,404,{ok:false,code:'VERSION_NOT_FOUND',message:'ရွေးထားသော version ကို မတွေ့ပါ။'});
       return send(res,200,{ok:true,record:rows[0]});
     }
     if (route === '/admin/educational-content' && req.method === 'DELETE') {
       const body=await readBody(req),id=String(body.id||'');
-      const rows=await db`DELETE FROM educational_content WHERE id=${id} RETURNING id`;
+      if(!UUID_PATTERN.test(id))return send(res,400,{ok:false,message:'သင်ခန်းစာမှတ်တမ်း ID မမှန်ပါ။'});
+      const rows=await db`WITH archived AS (
+          UPDATE educational_content SET active=false,updated_at=now() WHERE id=${id} RETURNING id
+        ), removed AS (
+          DELETE FROM educational_content_drafts
+          WHERE content_id=${id} AND EXISTS (SELECT 1 FROM archived)
+          RETURNING content_id
+        )
+        SELECT id FROM archived`;
       if(!rows.length)return send(res,404,{ok:false,message:'သင်ခန်းစာမှတ်တမ်းကို မတွေ့ပါ။'});
-      return send(res,200,{ok:true});
+      return send(res,200,{ok:true,archived:true});
     }
     if (route === '/orders' && req.method === 'GET') {
       const rows=await db`SELECT o.id,o.voucher_no,o.customer_name,o.phone,o.city_id,c.label AS city_label,o.address,o.delivery_service,o.payment_method,o.car_details,o.subtotal,o.delivery_fee,o.total,o.total_weight_kg,o.cash_collection,o.status,o.complete,o.created_at,o.updated_at,o.admin_data,o.royal_data

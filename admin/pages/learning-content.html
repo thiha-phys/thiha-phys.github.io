@@ -46,8 +46,14 @@
     .editor textarea{min-height:110px;resize:vertical;line-height:1.65}
     .editor input[readonly]{color:#63738c;background:#f4f7fb}
     .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .form-actions,.field-actions{display:flex;justify-content:flex-end;gap:8px}
+    .form-actions,.field-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
     .form-actions{position:sticky;bottom:-15px;z-index:2;padding:11px 0 0;border-top:1px solid #e8edf4;background:rgba(255,255,255,.97)}
+    .form-actions .publish-button{color:#fff;background:#16835f}
+    #discard-dialog{width:min(420px,calc(100% - 32px));border:1px solid #dce5f0;border-radius:16px;padding:18px;box-shadow:0 20px 60px rgba(27,42,63,.24)}
+    #discard-dialog::backdrop{background:rgba(20,32,49,.46)}
+    .discard-dialog{display:grid;gap:10px}
+    .discard-dialog h2{margin:0;color:#1d2a40;font-size:17px}
+    .discard-dialog p{margin:0;color:#52627b;font-size:13px;line-height:1.6}
     .content-fields{display:grid;gap:12px}
     .editor-guidance,.field-note{margin:0;color:#63738c;font-size:12px;line-height:1.65}
     .checkbox-field{display:flex!important;align-items:center;gap:8px!important}
@@ -60,9 +66,39 @@
     .question-row textarea{min-height:72px}
     .line-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:8px 0}
     .solution-editor{display:grid;gap:6px}
+    .editor-mode-bar{display:flex;gap:8px;flex-wrap:wrap}
+    .editor-mode-bar button{min-height:42px;border:1px solid #cddcf4;border-radius:10px;padding:8px 12px;color:#2459a8;background:#f1f6ff;font:inherit;font-weight:700}
+    .editor-block{display:grid;gap:8px;padding:12px;border:1px solid #dce5f0;border-radius:12px;background:#fbfcff}
+    .editor-block textarea{min-height:70px}
+    .editor-block-head{display:flex;align-items:center;justify-content:space-between;color:#2459a8;font-weight:700}
+    .editor-section{display:grid;gap:10px;padding:12px;border:1px solid #dce5f0;border-radius:12px;background:#fff}
+    .editor-section h3{margin:0;color:#1d2a40;font-size:15px}
+    .editor-section-blocks{display:grid;gap:8px}
+    .objective-option-editor{display:grid;gap:9px}
+    .objective-option-rows{display:grid;gap:8px}
+    .objective-option-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px}
+    .objective-option-letter{display:grid;place-items:center;min-height:40px;border-radius:9px;color:#2459a8;background:#edf3ff;font-weight:800}
+    .legacy-source{max-height:240px;overflow:auto;padding:12px;border:1px solid #e1e8f2;border-radius:10px;background:#f8faff;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace}
+    .compare-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .compare-preview>section{min-width:0;padding:12px;border:1px solid #dce5f0;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .compare-preview h4{margin:0 0 8px;color:#2459a8}
+    .draft-notice{padding:10px;border-radius:10px;color:#75520b;background:#fff7df}
+    .draft-workflow{display:grid;gap:10px;padding-top:10px;border-top:1px solid #e8edf4}
+    .draft-workflow h3{margin:0;color:#1d2a40;font-size:14px}
+    .draft-status{margin:0;padding:9px 10px;border-radius:9px;color:#43536a;background:#edf1f6;font-size:12px}
+    .workflow-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .workflow-actions button{min-height:40px;border:0;border-radius:9px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+    .workflow-actions .publish-button{color:#fff;background:#16835f}
+    .version-list{display:grid;gap:7px}
+    .version-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;border:1px solid #e1e8f2;border-radius:9px}
+    .version-item p{margin:0;color:#63738c;font-size:11px}
+    .preview-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .preview-actions button{min-height:38px;border:0;border-radius:9px;padding:7px 10px;color:#2459a8;background:#eaf1ff;font:inherit;font-size:12px;font-weight:700}
+    @media(max-width:600px){.compare-preview{grid-template-columns:1fr}}
     .customer-preview{padding:10px;border:1px solid #dce5f0;border-radius:12px;background:#f8faff}
     .customer-preview summary{color:#2459a8;font-size:13px;font-weight:700;cursor:pointer}
     .customer-preview-frame{display:block;width:100%;height:520px;margin-top:10px;border:1px solid #dce5f0;border-radius:9px;background:#f7f9fc}
+    .customer-preview-frame[hidden]{display:none}
     .empty{padding:28px;text-align:center;color:#72819a;background:#f8faff;border-radius:12px}
     @media(max-width:900px){.content-workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"editor" "browser"}.content-workspace:not(.has-editor){grid-template-areas:"browser"}.content-workspace.has-editor .editor{position:static;max-height:none;overflow:visible}.content-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.content-workspace:not(.has-editor) .editor{display:none}}
     @media(max-width:600px){.content-page{padding-top:13px;padding-bottom:70px}.content-head{gap:10px}.content-filters{grid-template-columns:1fr;padding:12px}.content-browser,.editor{padding:12px}.record-top{display:block}.record-actions{margin-top:9px}.form-grid,.question-row{grid-template-columns:1fr}.question-row button{justify-self:end}.content-toolbar{align-items:flex-start}.content-toolbar button{flex:0 0 auto}}
@@ -96,19 +132,51 @@
         <div class="editor-heading-copy"><h2 id="editor-heading">Edit content</h2><p id="editor-summary">Choose a record to edit.</p></div>
         <button class="editor-close" type="button" id="close-editor" aria-label="Close editor">×</button>
       </div>
+      <input type="hidden" id="edit-grade">
+      <input type="hidden" id="edit-category">
       <div class="form-grid">
-        <label>Grade<input id="edit-grade" type="number" min="10" max="12" required readonly></label>
-        <label>Content type<input id="edit-category-label" readonly></label>
-        <input type="hidden" id="edit-category">
         <label>Chapter / set<input id="edit-chapter" required></label>
         <label><span id="title-label">Title</span><input id="edit-title" required></label>
         <label>Sort order<input id="edit-order" type="number" step="1"></label>
         <label>Show to customers<select id="edit-active"><option value="true">Yes</option><option value="false">No</option></select></label>
       </div>
       <section id="content-fields" class="content-fields" aria-label="Content fields"></section>
-      <div class="form-actions"><button class="secondary" type="button" id="cancel">Cancel</button><button class="primary" type="submit">Save content</button></div>
+      <section class="draft-workflow" aria-label="Draft and publishing workflow">
+        <h3>မူရင်းနှင့် ပြင်ဆင်ထားသောစာသား</h3>
+        <div id="compare-preview" class="compare-preview">
+          <section><h4>Published original</h4><div id="original-content"></div></section>
+          <section><h4>Current draft</h4><div id="draft-content"></div></section>
+        </div>
+        <p id="draft-status" class="draft-status">Draft မသိမ်းရသေးပါ။ Customer တွင် မပြသသေးပါ။</p>
+        <div class="preview-actions">
+          <span class="field-note">Customer app ရဲ့ မူရင်း renderer နဲ့ preview ကြည့်ပါ။</span>
+          <button type="button" id="preview-draft">Customer preview ကြည့်ရန်</button>
+        </div>
+        <iframe id="customer-preview-frame" class="customer-preview-frame" title="Customer app content preview"
+          sandbox="allow-scripts" referrerpolicy="no-referrer" loading="lazy" hidden></iframe>
+        <details id="history-panel">
+          <summary>Published version history</summary>
+          <div id="version-list" class="version-list"></div>
+        </details>
+      </section>
+      <div class="form-actions">
+        <button class="secondary" type="button" id="cancel">Cancel</button>
+        <button class="primary" type="submit" id="save-draft">Save draft</button>
+        <button class="publish-button" type="button" id="publish-content">Publish</button>
+      </div>
     </form>
   </div>
 </main>
+<dialog id="discard-dialog">
+  <form method="dialog" class="discard-dialog">
+    <h2>Unsaved changes</h2>
+    <p>မသိမ်းရသေးသော ပြင်ဆင်ချက်များ ရှိနေပါသည်။ ဘာလုပ်မလဲ?</p>
+    <div class="workflow-actions">
+      <button type="button" data-discard-action="save">Save draft</button>
+      <button type="button" data-discard-action="discard">Discard changes</button>
+      <button type="button" data-discard-action="cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
 <script src="admin-nav.js"></script><script src="admin-api.js"></script><script src="learning-content.js"></script>
 </body></html>

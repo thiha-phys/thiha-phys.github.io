@@ -431,6 +431,14 @@ if (chapterList) {
             separateSubquestions,
             contentType === 'definitions' ? item.paragraphTranslations : undefined
         );
+        if (contentType === 'questions' && Array.isArray(item.questionTranslations)) {
+            item.questionTranslations.filter((translation) => String(translation).trim()).forEach((translation) => {
+                const paragraph = document.createElement('p');
+                paragraph.className = 'definition-translation';
+                appendParts(paragraph, translation);
+                questionOrDefinition.append(paragraph);
+            });
+        }
         card.append(questionOrDefinition);
 
         if (contentType === 'questions') {
