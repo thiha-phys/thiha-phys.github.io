@@ -1025,7 +1025,7 @@ function showEditor(row = {}) {
     document.getElementById('edit-chapter').value = row.chapter || chapter.value || 'Chapter 1';
     document.getElementById('edit-title').value = row.title || '';
     document.getElementById('edit-order').value = row.sortOrder ?? 0;
-    document.getElementById('edit-active').value = String(row.active !== false);
+    document.getElementById('edit-active').checked = row.active !== false;
     document.getElementById('editor-heading').textContent = row.id ? 'Edit content' : 'Add content';
     document.getElementById('editor-summary').textContent = row.id
         ? `${row.title} · Grade ${row.grade} · ${categoryLabels[row.category] || row.category} · ${row.chapter}`
@@ -1440,7 +1440,7 @@ function currentEditorRecord() {
         chapter: document.getElementById('edit-chapter').value.trim(),
         title: document.getElementById('edit-title').value.trim(),
         sortOrder: Number(document.getElementById('edit-order').value || 0),
-        active: document.getElementById('edit-active').value === 'true',
+        active: document.getElementById('edit-active').checked,
         content: createContent()
     };
 }

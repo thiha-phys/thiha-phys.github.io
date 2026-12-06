@@ -57,7 +57,7 @@
     .content-fields{display:grid;gap:12px}
     .editor-guidance,.field-note{margin:0;color:#63738c;font-size:12px;line-height:1.65}
     .checkbox-field{display:flex!important;align-items:center;gap:8px!important}
-    .editor .checkbox-field input{width:auto;min-height:0;padding:0}
+    .editor .checkbox-field input{width:18px;height:18px;min-height:0;padding:0;accent-color:#2766d8}
     .question-groups{display:grid;gap:12px}
     .question-group{padding:12px;border:1px solid #dce5f0;border-radius:12px;background:#f8faff}
     .question-group h4{margin:0 0 10px;font-size:14px}
@@ -138,7 +138,7 @@
         <label>Chapter / set<input id="edit-chapter" required></label>
         <label><span id="title-label">Title</span><input id="edit-title" required></label>
         <label>Sort order<input id="edit-order" type="number" step="1"></label>
-        <label>Show to customers<select id="edit-active"><option value="true">Yes</option><option value="false">No</option></select></label>
+        <label class="checkbox-field"><input id="edit-active" type="checkbox" checked><span>Show to customers</span></label>
       </div>
       <section id="content-fields" class="content-fields" aria-label="Content fields"></section>
       <section class="draft-workflow" aria-label="Draft and publishing workflow">
